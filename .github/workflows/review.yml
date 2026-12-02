@@ -5,8 +5,9 @@ name: review
 # for, whether rounds are turned on at all, and which model reviews. The per-round guidance is in
 # .github/review-instructions.md, read from the default branch and never from the pull request.
 #
-# A pull request opened ready gets one round unasked. One opened as a draft gets it when it is
-# marked ready. Every round after that is asked for by putting the ai-review label back on.
+# A pull request opened ready, or marked ready later, gets one round unasked. Automatic rounds
+# skip forks, bot pull requests, release-please branches and a head already reviewed. To ask for
+# another round, put the ai-review label back on or dispatch this workflow.
 on:
   workflow_dispatch:
     inputs:
