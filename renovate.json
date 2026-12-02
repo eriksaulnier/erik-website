@@ -1,0 +1,21 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>eriksaulnier/repo-standards"],
+  "packageRules": [
+    {
+      "description": "Next, React and the animation libraries are pinned on purpose (see .github/review-instructions.md). The Next upgrade is planned work, so no major update PRs for them.",
+      "matchPackageNames": [
+        "next",
+        "@next/bundle-analyzer",
+        "react",
+        "react-dom",
+        "framer-motion",
+        "react-tsparticles",
+        "tsparticles-slim",
+        "react-typed"
+      ],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    }
+  ]
+}
