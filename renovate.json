@@ -1,9 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>eriksaulnier/repo-standards"],
+  "extends": [
+    "github>eriksaulnier/repo-standards"
+  ],
   "packageRules": [
     {
-      "description": "Next, React and the animation libraries are pinned on purpose (see .github/review-instructions.md). The Next upgrade is planned work, so no major update PRs for them.",
+      "description": "Next, React and the animation libraries are pinned on purpose (see .github/review-instructions.md), and a minor Next release can break the CSS-retention workaround in pages/_app.js. The Next upgrade is planned work, so Renovate proposes no update for them.",
       "matchPackageNames": [
         "next",
         "@next/bundle-analyzer",
@@ -14,7 +16,6 @@
         "tsparticles-slim",
         "react-typed"
       ],
-      "matchUpdateTypes": ["major"],
       "enabled": false
     }
   ]
