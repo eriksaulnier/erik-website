@@ -1,3 +1,10 @@
+remotes:
+  - git_url: git@github.com:eriksaulnier/repo-standards
+    ref: main
+    refetch_frequency: 24h
+    configs:
+      - lefthook/commit-msg.yml
+
 pre-commit:
   jobs:
     - name: biome
