@@ -23,12 +23,19 @@ const TILE_COLORS = [
 const initials = (name) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
 
 // The tile repeats the name's link for pointer users, so Tab and screen readers skip it.
-function Tile({ link, color, icon, name }) {
-  const content = icon ? (
-    <Icon name={icon} fallback={initials(name)} />
-  ) : (
-    initials(name)
-  );
+function Tile({ link, color, icon, logo, name }) {
+  let content = initials(name);
+  if (logo) {
+    const mask = `url(${logo})`;
+    content = (
+      <span
+        className={styles.logo}
+        style={{ maskImage: mask, WebkitMaskImage: mask }}
+      />
+    );
+  } else if (icon) {
+    content = <Icon name={icon} fallback={initials(name)} />;
+  }
   const style = { backgroundColor: color };
   if (!link) {
     return (
@@ -93,6 +100,7 @@ export default function SoftwareBlock({ data: { title, categories } }) {
                     link={item.link}
                     color={colors.get(item)}
                     icon={item.icon}
+                    logo={item.logo}
                     name={item.name}
                   />
                   <div className={styles.text}>

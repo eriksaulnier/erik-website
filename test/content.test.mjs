@@ -75,3 +75,12 @@ test('about page ends with a callout that links to the uses page', async () => {
   const resolved = await resolveImages(callout.value.image, 'pages/about');
   assert.ok(resolved.width > 0);
 });
+
+test('uses page software has logos for Ghostty, Zen and Claude Code', async () => {
+  const { blocks } = await getPage('about/uses');
+  const items = blocks[1].value.categories.flatMap((c) => c.items);
+  for (const name of ['Ghostty', 'Zen', 'Claude Code']) {
+    const item = items.find((i) => i.name === name);
+    assert.match(item.logo, /^\/images\/pages\/about\/uses\/.+\.svg$/, name);
+  }
+});
