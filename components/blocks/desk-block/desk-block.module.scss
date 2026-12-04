@@ -121,8 +121,9 @@ $accent: #74c0fc;
 .card {
   margin-top: 1.25rem;
   padding: 1.5rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
   border-radius: 10px;
-  background-color: $dark-2;
+  background-color: $dark-card;
 }
 
 .cardInner {
