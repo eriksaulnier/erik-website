@@ -1,0 +1,176 @@
+@import './variables';
+@import './mixins';
+
+$ring: rgba(116, 192, 252, 0.85);
+$accent: #74c0fc;
+
+.deskBlock {
+  margin-bottom: 3rem;
+}
+
+.intro {
+  margin: -0.5rem 0 1.5rem;
+  font-size: 1.125rem;
+  color: #a9b1ba;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: $box-shadow-1;
+  line-height: 0;
+
+  img {
+    display: block;
+  }
+}
+
+.hotspot {
+  position: absolute;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, box-shadow 0.25s ease-out;
+
+  &:hover,
+  &:focus-visible,
+  &.selected {
+    outline: 2px solid $ring;
+    outline-offset: 3px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: rgba(116, 192, 252, 0.08);
+  }
+
+  // The huge spread dims everything outside the box; the stage clips it.
+  &.spotlight {
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: $accent;
+  animation: pulse 2.4s ease-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(116, 192, 252, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(116, 192, 252, 0);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+
+  @include mobile-up {
+    display: none;
+  }
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border: 1px solid $dark-3;
+  border-radius: 6px;
+  background-color: $dark-2;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: $primary;
+    background-color: $primary;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+}
+
+.card {
+  margin-top: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 10px;
+  background-color: $dark-2;
+}
+
+.cardInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: flex-start;
+}
+
+.summary {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.category {
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.name {
+  margin: 0.6rem 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #c3cad2;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 500;
+}
+
+.specs {
+  flex: 1 1 26rem;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1rem;
+
+  dt {
+    color: #8f98a1;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
