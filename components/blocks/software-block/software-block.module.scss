@@ -64,18 +64,7 @@
 }
 
 .category {
-  padding: 1.25rem 1.4rem;
-  border-radius: 10px;
-  background-color: $dark-2;
-
-  h3 {
-    margin: 0 0 0.9rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #8f98a1;
-  }
+  @include category-card;
 
   ul {
     display: flex;
