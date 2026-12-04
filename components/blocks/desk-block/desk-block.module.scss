@@ -90,6 +90,11 @@ $accent: #74c0fc;
   @media (min-width: 35em) and (hover: hover) and (pointer: fine) {
     display: none;
   }
+
+  // A touch laptop's main pointer is often the trackpad, so any touch input brings the chips back.
+  @media (any-pointer: coarse) {
+    display: flex;
+  }
 }
 
 .chip {
