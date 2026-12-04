@@ -265,6 +265,7 @@ export default config({
                   {
                     label: 'Items',
                     itemLabel: (props) => props.fields.name.value,
+                    validation: { length: { min: 1 } },
                   },
                 ),
               }),
