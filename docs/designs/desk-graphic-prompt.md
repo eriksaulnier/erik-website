@@ -59,7 +59,7 @@ For the illustration you just made, give me a bounding box for each item, as per
   boxes:
     - { x: 0, y: 0, width: 0, height: 0 }
 
-Names, in order: Desktop PC, Alienware AW3821DW, ASUS TUF Gaming VG27BQ, Logitech C922x, Logitech light, RØDE PodMic, RØDE mic arm, Elgato Wave XLR, Vanatoo Transparent Zero (two boxes), Headphones, Keychron K3 Pro, Logitech MX Vertical, Logitech G Pro X Superlight, Glorious Stitch Cloth XXL, Autonomous SmartDesk 2 Premium, Herman Miller Embody Gaming, APC battery backup, Yrsa.
+Names, in order: Desktop PC, Alienware AW3821DW, ASUS TUF Gaming VG27BQ, Logitech C922x, Logitech light, RØDE PodMic, RØDE mic arm, Elgato Wave XLR, Vanatoo Transparent Zero, Headphones, Keychron K3 Pro, Logitech MX Vertical, Logitech G Pro X Superlight, Glorious Stitch Cloth XXL, Autonomous SmartDesk 2 Premium, Herman Miller Embody Gaming, APC battery backup, Yrsa.
 ```
 
 Its boxes are a first guess. Expect to nudge a few.
