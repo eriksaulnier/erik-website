@@ -93,15 +93,6 @@
 
 .tile {
   flex: 0 0 40px;
-  transition: filter 0.2s ease-out;
-
-  &:after {
-    content: none;
-  }
-
-  &:is(a):hover {
-    filter: brightness(1.15);
-  }
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,6 +102,15 @@
   font-family: $font-heading;
   font-size: 0.95rem;
   font-weight: 700;
+
+  // A linked tile keeps its white glyph, because the global link hover color clashes with the tile colors.
+  &:hover {
+    color: $white;
+  }
+
+  &:after {
+    content: none;
+  }
 
   svg {
     width: 20px;
