@@ -10,10 +10,10 @@ export default function TechnologyBlock({ data: { title, categories } }) {
     >
       {title && <h2>{title}</h2>}
 
-      <div className={styles.grid}>
+      <div className={styles.panel}>
         {categories?.map((category, index) => (
           <motion.div
-            className={styles.category}
+            className={styles.row}
             key={index}
             variants={{
               initial: { y: 10, opacity: 0 },

@@ -1,15 +1,30 @@
 @import './variables';
 @import './mixins';
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
-  gap: 1.25rem;
-  align-items: start;
+.panel {
+  @include category-card;
   margin-top: 1rem;
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
 }
 
-.category {
-  @include category-card;
-  padding-bottom: 1.4rem;
+.row {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.1rem 0;
+
+  & + & {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  // Same height as a tag, so the label lines up with the first row of tags.
+  h3 {
+    margin: 0;
+    line-height: 1.6rem;
+  }
+
+  @include tablet-up {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
 }
