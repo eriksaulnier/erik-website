@@ -1,0 +1,123 @@
+@import './variables';
+@import './mixins';
+
+$ring: rgba(116, 192, 252, 0.55);
+$accent: #74c0fc;
+
+.calloutBlock {
+  margin: 3rem 0 1rem;
+}
+
+// The whole card is the link, so it drops the global link color and hover underline.
+.card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid $dark-3;
+  border-radius: 12px;
+  background: linear-gradient(135deg, $dark-card 0%, rgba(25, 113, 194, 0.18) 100%);
+  box-shadow: $box-shadow-1;
+  color: inherit;
+  font-weight: inherit;
+  transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out;
+
+  &:after {
+    content: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $ring;
+    box-shadow: 0 0 0 1px $ring, $box-shadow-1;
+    color: inherit;
+  }
+
+  @include tablet-up {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.media {
+  overflow: hidden;
+  line-height: 0;
+
+  img {
+    display: block;
+    transition: transform 0.4s ease-out;
+  }
+
+  .card:hover & img {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    .card:hover & img {
+      transform: none;
+    }
+  }
+}
+
+.text {
+  padding: 1.5rem 1.75rem 1.75rem;
+
+  @include tablet-up {
+    padding: 2rem 2.25rem;
+  }
+}
+
+.eyebrow {
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.title {
+  margin: 0.5rem 0 0.6rem;
+}
+
+.body {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #c3cad2;
+}
+
+.cta {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 1.1rem;
+  font-weight: 500;
+  color: $primary-light;
+
+  .card:hover & {
+    color: $primary-lighter;
+  }
+}
+
+.arrow {
+  transition: transform 0.25s ease-out;
+
+  .card:hover & {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    .card:hover & {
+      transform: none;
+    }
+  }
+}

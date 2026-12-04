@@ -216,6 +216,25 @@ export default config({
                 ),
               }),
             },
+            callout: {
+              label: 'Callout',
+              itemLabel: (props) => props.fields.title.value || 'Callout',
+              schema: fields.object({
+                eyebrow: fields.text({ label: 'Eyebrow' }),
+                title: fields.text({
+                  label: 'Title',
+                  validation: { isRequired: true },
+                }),
+                body: fields.text({ label: 'Body', multiline: true }),
+                link: fields.text({
+                  label: 'Link',
+                  description: 'A path on this site, for example /about/uses',
+                  validation: { isRequired: true },
+                }),
+                link_label: fields.text({ label: 'Link label' }),
+                image: image('Image', 'pages'),
+              }),
+            },
             desk: {
               label: 'Desk',
               itemLabel: (props) => props.fields.title.value || 'Desk',
