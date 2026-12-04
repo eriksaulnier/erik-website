@@ -8,6 +8,7 @@ import {
   listProjects,
 } from '../lib/content.mjs';
 import { decodeEmail } from '../lib/email.mjs';
+import { resolveImages } from '../lib/images.mjs';
 
 test('listPageSlugs returns every published page, including nested slugs', async () => {
   assert.deepEqual((await listPageSlugs()).sort(), ['about', 'about/uses']);
@@ -18,14 +19,26 @@ test('getPage returns null for a page that does not exist', async () => {
 });
 
 test('getPage turns Markdoc bodies into plain JSON trees', async () => {
-  const page = await getPage('about/uses');
+  const page = await getPage('about');
   const body = page.blocks[0].value.body;
   assert.ok(Array.isArray(body));
   assert.deepEqual(JSON.parse(JSON.stringify(body)), body);
-  const image = body
-    .flatMap((n) => [n, ...(n.children ?? [])])
-    .find((n) => n?.name === 'Image');
-  assert.equal(image.attributes.src, '/images/pages/about/uses/desk-2023.png');
+});
+
+test('uses page loads a desk block and a software block', async () => {
+  const { blocks } = await getPage('about/uses');
+  assert.deepEqual(
+    blocks.map((b) => b.discriminant),
+    ['desk', 'software'],
+  );
+  const { items } = blocks[0].value;
+  assert.equal(items.length, 18);
+  assert.equal(items[0].name, 'Desktop PC');
+  assert.equal(
+    items.find((i) => i.name === 'Vanatoo Transparent Zero').boxes.length,
+    2,
+  );
+  assert.equal(blocks[1].value.categories.length, 8);
 });
 
 test('listProjects with featuredOnly drops unfeatured projects and sorts newest first', async () => {
@@ -51,4 +64,23 @@ test('getGlobal exposes only the encoded footer email', async () => {
   assert.notEqual(email, 'hello@eriksaulnier.com');
   assert.ok(!email.includes('@'));
   assert.equal(decodeEmail(email), 'hello@eriksaulnier.com');
+});
+
+test('about page ends with a callout that links to the uses page', async () => {
+  const { blocks } = await getPage('about');
+  const callout = blocks.at(-1);
+  assert.equal(callout.discriminant, 'callout');
+  assert.equal(callout.value.link, '/about/uses');
+  assert.ok(callout.value.title);
+  const resolved = await resolveImages(callout.value.image, 'pages/about');
+  assert.ok(resolved.width > 0);
+});
+
+test('uses page software has logos for Ghostty, Zen and Claude Code', async () => {
+  const { blocks } = await getPage('about/uses');
+  const items = blocks[1].value.categories.flatMap((c) => c.items);
+  for (const name of ['Ghostty', 'Zen', 'Claude Code']) {
+    const item = items.find((i) => i.name === name);
+    assert.match(item.logo, /^\/images\/pages\/about\/uses\/.+\.svg$/, name);
+  }
 });

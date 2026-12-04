@@ -2,55 +2,270 @@ title: Uses
 heading: Stuff that I use
 draft: false
 blocks:
-  - discriminant: content
+  - discriminant: desk
     value:
-      body: |
-        {% image src="/images/pages/about/uses/desk-2023.png" alt="My current desk setup" /%}
-      aside_image: {}
-  - discriminant: content
+      title: ""
+      intro: Click anything on the desk.
+      image:
+        src: /images/pages/about/uses/blocks/0/value/image/src.svg
+        alt: Illustration of my desk setup
+      items:
+        - name: "Desktop PC"
+          category: "Computer"
+          description: "My gaming and dev machine, in an NZXT H5 Flow under the desk. Windows 11, with WSL2 for development."
+          link: ""
+          boxes:
+            - { x: 71.5, y: 70.91, width: 8.67, height: 20.0 }
+          specs:
+            - { label: "CPU", value: "AMD Ryzen 9 5900X" }
+            - { label: "GPU", value: "NVIDIA GeForce RTX 4080 SUPER" }
+            - { label: "Memory", value: "64 GB DDR4" }
+            - { label: "Board", value: "NZXT N7 B550" }
+            - {
+                label: "Storage",
+                value: "WD_BLACK SN850X 2 TB, Samsung 980 PRO 2 TB",
+              }
+            - { label: "Case", value: "NZXT H5 Flow" }
+        - name: "Alienware AW3821DW"
+          category: "Display"
+          description: '38" curved IPS, 3840 × 1600, 144 Hz. The main screen.'
+          link: "https://www.dell.com/en-us/shop/alienware-38-curved-gaming-monitor-aw3821dw/apd/210-axvg/monitors-monitor-accessories"
+          boxes:
+            - { x: 26.67, y: 21.21, width: 46.67, height: 26.06 }
+          specs: []
+        - name: "ASUS TUF Gaming VG27BQ"
+          category: "Display"
+          description: '27", 2560 × 1440, 165 Hz, turned vertical on an arm.'
+          link: "https://www.asus.com/us/Monitors/TUF-Gaming-VG27BQ/"
+          boxes:
+            - { x: 12.33, y: 11.82, width: 12.83, height: 38.48 }
+          specs: []
+        - name: "Logitech C922x"
+          category: "Camera and light"
+          description: "1080p webcam on top of the ultrawide."
+          link: "https://www.logitech.com/en-us/products/webcams/c922-pro-stream-webcam.html"
+          boxes:
+            - { x: 47.33, y: 19.7, width: 5.33, height: 3.64 }
+          specs: []
+        - name: "Logitech light"
+          category: "Camera and light"
+          description: ""
+          link: ""
+          boxes:
+            - { x: 23.67, y: 11.82, width: 15.17, height: 5.15 }
+          specs: []
+        - name: "RØDE PodMic"
+          category: "Audio"
+          description: "Dynamic broadcast mic."
+          link: "https://rode.com/en/microphones/broadcast/podmic"
+          boxes:
+            - { x: 79.33, y: 41.21, width: 6.67, height: 7.27 }
+          specs: []
+        - name: "RØDE mic arm"
+          category: "Audio"
+          description: "Low-profile arm that tucks the mic in under the monitor."
+          link: ""
+          boxes:
+            - { x: 70.0, y: 44.85, width: 9.17, height: 15.15 }
+          specs: []
+        - name: "Elgato Wave XLR"
+          category: "Audio"
+          description: "XLR interface with a digital mixer."
+          link: "https://www.elgato.com/en/wave-xlr"
+          boxes:
+            - { x: 73.0, y: 55.15, width: 5.5, height: 4.85 }
+          specs: []
+        - name: "Vanatoo Transparent Zero"
+          category: "Audio"
+          description: "Powered desktop speakers."
+          link: "https://vanatoo.com"
+          boxes:
+            - { x: 29.67, y: 48.48, width: 5.17, height: 11.52 }
+            - { x: 65.17, y: 48.48, width: 5.17, height: 11.52 }
+          specs: []
+        - name: "Headphones"
+          category: "Audio"
+          description: ""
+          link: ""
+          boxes:
+            - { x: 87.5, y: 69.39, width: 5.67, height: 12.12 }
+          specs: []
+        - name: "Keychron K3 Pro"
+          category: "Input"
+          description: "Low profile, Gateron Brown, NuPhy nSA shine-through keycaps."
+          link: "https://www.keychron.com/products/keychron-k3-pro-qmk-via-wireless-custom-mechanical-keyboard"
+          boxes:
+            - { x: 34.83, y: 60.91, width: 15.33, height: 6.06 }
+          specs: []
+        - name: "Logitech MX Vertical"
+          category: "Input"
+          description: "Ergonomic vertical mouse."
+          link: "https://www.logitech.com/en-us/products/mice/mx-vertical-ergonomic-mouse.910-005447.html"
+          boxes:
+            - { x: 54.0, y: 59.7, width: 4.17, height: 5.76 }
+          specs: []
+        - name: "Logitech G Pro X Superlight"
+          category: "Input"
+          description: "Lightweight wireless mouse."
+          link: "https://www.logitechg.com/en-us/products/gaming-mice/pro-x-superlight-wireless-mouse.html"
+          boxes:
+            - { x: 58.83, y: 59.7, width: 2.67, height: 3.33 }
+          specs: []
+        - name: "Glorious Stitch Cloth XXL"
+          category: "Input"
+          description: "Extended cloth mousepad."
+          link: "https://www.pcgamingrace.com/products/glorious-xxl-extended-18x36-stealth-edition"
+          boxes:
+            - { x: 27.5, y: 59.39, width: 43.33, height: 7.58 }
+          specs: []
+        - name: "Autonomous SmartDesk 2 Premium"
+          category: "Furniture"
+          description: "Standing desk."
+          link: "https://www.autonomous.ai/standing-desks/smartdesk-2-business"
+          boxes:
+            - { x: 8.33, y: 67.27, width: 83.33, height: 3.94 }
+          specs: []
+        - name: "Herman Miller Embody Gaming"
+          category: "Furniture"
+          description: "Chair."
+          link: "https://store.hermanmiller.com/gaming-chairs/embody-gaming-chair/2517590.html"
+          boxes:
+            - { x: 19.33, y: 70.0, width: 14.17, height: 29.39 }
+          specs: []
+        - name: "APC battery backup"
+          category: "Computer"
+          description: ""
+          link: ""
+          boxes:
+            - { x: 67.83, y: 78.79, width: 3.33, height: 12.12 }
+          specs: []
+        - name: "Yrsa"
+          category: "Supervisor"
+          description: "My cat. She is on the desk more often than not."
+          link: ""
+          boxes:
+            - { x: 78.67, y: 52.12, width: 7.67, height: 9.7 }
+          specs: []
+  - discriminant: software
     value:
-      body: |
-        ### Desktop
-
-        * Case: NZXT H710
-        * Processor: AMD Ryzen 9 5900X
-        * Cooler: NZXT Kraken X63 RGB
-        * Motherboard: NZXT N7 B550 AMD
-        * Memory: CORSAIR Vengeance RGB Pro 32GB (2 x 16GB)
-        * Storage: WD\_BLACK 2TB SN850X NVMe Gen4
-        * Video Card: MSI GeForce RTX 2070 SUPER DirectX 12
-        * Power Supply: NZXT C750 Bronze
-
-        ### Laptop
-
-        * 2021 16" MacBook Pro with M1 Pro chip, 32GB RAM, and 500GB SSD
-      title: Hardware
-      aside_image: {}
-  - discriminant: content
-    value:
-      body: |
-        ### Desk
-
-        * Desk: [Autonomous SmartDesk 2 Premium](https://www.autonomous.ai/standing-desks/smartdesk-2-business)
-        * Chair: [Herman Miller Embody Gaming Chair](https://store.hermanmiller.com/gaming-chairs/embody-gaming-chair/2517590.html)
-        * Standing Mat: [Ergodriven Topo](https://ergodriven.com/products/topo?variant=27365321411)
-
-        ### Peripherals
-
-        * Keyboard: [Keychron K3 Pro (Low Profile Gateron Brown)](https://www.keychron.com/products/keychron-k3-pro-qmk-via-wireless-custom-mechanical-keyboard?variant=40283619098713)
-          * w/ [Nuphy nSA Shine-through ABS Keycaps (Black)](https://nuphy.com/collections/keycaps/products/nsa-shine-through-abs-keycaps?variant=40286325768301)
-        * Mice:
-          * [Logitech MX Vertical](https://www.logitech.com/en-us/products/mice/mx-vertical-ergonomic-mouse.910-005447.html)
-          * [Logitech G Pro Wireless](https://www.logitechg.com/en-us/products/gaming-mice/pro-wireless-mouse.910-005270.html)
-        * Monitors:
-          * [ASUS TUF Gaming VG27BQ 27''](https://www.asus.com/us/Monitors/TUF-Gaming-VG27BQ/)
-          * [ASUS PB287Q 28''](https://www.asus.com/us/Commercial-Monitors/PB287Q/)
-        * Headphones:
-          * [Steelseries Arctis 7](https://steelseries.com/gaming-headsets/arctis-7)
-          * [Sony WH-1000XM3](https://www.sony.com/electronics/headband-headphones/wh-1000xm3)
-        * Mousepad: [Glorious Stitch Cloth Mousepad XXL Extended](https://www.pcgamingrace.com/products/glorious-xxl-extended-18x36-stealth-edition)
-        * Microphone: [RØDE PodMic](https://rode.com/en/microphones/broadcast/podmic)
-        * Mixer: [Elgato Wave XLR](https://www.elgato.com/en/wave-xlr)
-        * Webcam: [Logitech C922x](https://www.logitech.com/en-us/products/webcams/c922-pro-stream-webcam.html)
-      title: Accessories
-      aside_image: {}
+      title: Software
+      categories:
+        - label: "Editor"
+          items:
+            - name: "VS Code"
+              note: "Dank Mono, Synthwave Black, Material Icons"
+              icon: "SiVisualstudiocode"
+              link: "https://code.visualstudio.com"
+              platforms: [macos, windows]
+            - name: "Dank Mono"
+              note: "Ligatures in the editor, the Nerd Font build in the terminal"
+              icon: ""
+              link: "https://philpl.gumroad.com/l/dank-mono"
+              platforms: [macos, windows]
+        - label: "Terminal"
+          items:
+            - name: "Ghostty"
+              note: ""
+              icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/1/items/0/logo.svg"
+              link: "https://ghostty.org"
+              platforms: [macos]
+            - name: "Windows Terminal"
+              note: "DankMono Nerd Font, Tango Dark"
+              icon: "SiWindowsterminal"
+              link: "https://github.com/microsoft/terminal"
+              platforms: [windows]
+        - label: "Shell"
+          items:
+            - name: "zsh"
+              note: "zinit for plugins"
+              icon: "SiZsh"
+              link: "https://github.com/zdharma-continuum/zinit"
+              platforms: [macos, windows]
+            - name: "Starship"
+              note: "Pastel powerline prompt"
+              icon: "SiStarship"
+              link: "https://starship.rs"
+              platforms: [macos, windows]
+            - name: "tmux"
+              note: "Sessions that outlive the terminal"
+              icon: "SiTmux"
+              link: "https://github.com/tmux/tmux"
+              platforms: [macos, windows]
+        - label: "Command line"
+          items:
+            - name: "bat, eza, fd, ripgrep"
+              note: "Faster, friendlier cat, ls, find and grep"
+              icon: ""
+              link: ""
+              platforms: [macos, windows]
+            - name: "delta, lazygit"
+              note: "Diffs and a git TUI"
+              icon: ""
+              link: ""
+              platforms: [macos, windows]
+            - name: "zoxide, fzf"
+              note: "Jumping around and fuzzy finding"
+              icon: ""
+              link: ""
+              platforms: [macos, windows]
+        - label: "Environment"
+          items:
+            - name: "WSL2 Ubuntu"
+              note: "Linux dev environment on the desktop"
+              icon: "SiUbuntu"
+              link: "https://learn.microsoft.com/en-us/windows/wsl/"
+              platforms: [windows]
+            - name: "mise"
+              note: "Runtimes and tasks"
+              icon: ""
+              link: "https://mise.jdx.dev"
+              platforms: [macos, windows]
+            - name: "chezmoi"
+              note: "One dotfiles repo for both machines"
+              icon: ""
+              link: "https://chezmoi.io"
+              platforms: [macos, windows]
+        - label: "Browser"
+          items:
+            - name: "Zen"
+              note: ""
+              icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/5/items/0/logo.svg"
+              link: "https://zen-browser.app"
+              platforms: [macos, windows]
+        - label: "Agents"
+          items:
+            - name: "Orca"
+              note: "Worktrees and agent terminals"
+              icon: ""
+              link: "https://onorca.dev"
+              platforms: [macos, windows]
+            - name: "Claude Code"
+              note: "In the terminal"
+              icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/6/items/1/logo.svg"
+              link: "https://claude.com/claude-code"
+              platforms: [macos, windows]
+        - label: "Apps"
+          items:
+            - name: "Obsidian"
+              note: "Notes"
+              icon: "SiObsidian"
+              link: "https://obsidian.md"
+              platforms: [windows]
+            - name: "Shottr"
+              note: "Screenshots and quick annotations"
+              icon: ""
+              link: "https://shottr.cc"
+              platforms: [macos]
+            - name: "Flameshot"
+              note: "Screenshots and quick annotations"
+              icon: ""
+              link: "https://flameshot.org"
+              platforms: [windows]
+            - name: "Docker Desktop"
+              note: "Containers"
+              icon: "SiDocker"
+              link: "https://www.docker.com/products/docker-desktop/"
+              platforms: [windows]
