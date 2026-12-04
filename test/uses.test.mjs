@@ -14,6 +14,13 @@ test('validateDesk accepts a valid desk', () => {
   assert.doesNotThrow(() => validateDesk(desk, 'about/uses'));
 });
 
+test('validateDesk rejects a desk with no items', () => {
+  assert.throws(
+    () => validateDesk({ items: [] }, 'about/uses'),
+    /about\/uses.*at least one item/,
+  );
+});
+
 test('validateDesk rejects an item with no name', () => {
   const desk = {
     items: [
