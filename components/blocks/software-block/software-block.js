@@ -22,6 +22,37 @@ const TILE_COLORS = [
 
 const initials = (name) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
 
+// The tile repeats the name's link for pointer users, so Tab and screen readers skip it.
+function Tile({ link, color, icon, name }) {
+  const content = icon ? (
+    <Icon name={icon} fallback={initials(name)} />
+  ) : (
+    initials(name)
+  );
+  const style = { backgroundColor: color };
+  if (!link) {
+    return (
+      <span className={styles.tile} style={style} aria-hidden="true">
+        {content}
+      </span>
+    );
+  }
+  return (
+    <span className={styles.tileSlot} aria-hidden="true">
+      <a
+        className={styles.tile}
+        style={style}
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={-1}
+      >
+        {content}
+      </a>
+    </span>
+  );
+}
+
 export default function SoftwareBlock({ data: { title, categories } }) {
   const [platform, setPlatform] = useState('both');
   // Colors follow each item's place in the full list, so a filter does not recolor the tiles.
@@ -58,17 +89,12 @@ export default function SoftwareBlock({ data: { title, categories } }) {
             <ul>
               {category.items.map((item) => (
                 <li key={item.name} className={styles.item}>
-                  <span
-                    className={styles.tile}
-                    style={{ backgroundColor: colors.get(item) }}
-                    aria-hidden="true"
-                  >
-                    {item.icon ? (
-                      <Icon name={item.icon} fallback={initials(item.name)} />
-                    ) : (
-                      initials(item.name)
-                    )}
-                  </span>
+                  <Tile
+                    link={item.link}
+                    color={colors.get(item)}
+                    icon={item.icon}
+                    name={item.name}
+                  />
                   <div className={styles.text}>
                     <div className={styles.nameRow}>
                       {item.link ? (
