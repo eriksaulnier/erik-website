@@ -18,14 +18,26 @@ test('getPage returns null for a page that does not exist', async () => {
 });
 
 test('getPage turns Markdoc bodies into plain JSON trees', async () => {
-  const page = await getPage('about/uses');
+  const page = await getPage('about');
   const body = page.blocks[0].value.body;
   assert.ok(Array.isArray(body));
   assert.deepEqual(JSON.parse(JSON.stringify(body)), body);
-  const image = body
-    .flatMap((n) => [n, ...(n.children ?? [])])
-    .find((n) => n?.name === 'Image');
-  assert.equal(image.attributes.src, '/images/pages/about/uses/desk-2023.png');
+});
+
+test('uses page loads a desk block and a software block', async () => {
+  const { blocks } = await getPage('about/uses');
+  assert.deepEqual(
+    blocks.map((b) => b.discriminant),
+    ['desk', 'software'],
+  );
+  const { items } = blocks[0].value;
+  assert.equal(items.length, 18);
+  assert.equal(items[0].name, 'Desktop PC');
+  assert.equal(
+    items.find((i) => i.name === 'Vanatoo Transparent Zero').boxes.length,
+    2,
+  );
+  assert.equal(blocks[1].value.categories.length, 8);
 });
 
 test('listProjects with featuredOnly drops unfeatured projects and sorts newest first', async () => {

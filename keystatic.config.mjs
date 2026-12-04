@@ -17,6 +17,12 @@ const image = (label, area) =>
     { label },
   );
 
+const percent = (label) =>
+  fields.number({
+    label,
+    validation: { isRequired: true, min: 0, max: 100 },
+  });
+
 const technologies = fields.array(
   fields.object({
     label: fields.text({ label: 'Label', validation: { isRequired: true } }),
@@ -206,6 +212,102 @@ export default config({
                   {
                     label: 'Companies',
                     itemLabel: (props) => props.fields.name.value,
+                  },
+                ),
+              }),
+            },
+            desk: {
+              label: 'Desk',
+              itemLabel: (props) => props.fields.title.value || 'Desk',
+              schema: fields.object({
+                title: fields.text({ label: 'Title' }),
+                intro: fields.text({ label: 'Intro' }),
+                image: image('Image', 'pages'),
+                items: fields.array(
+                  fields.object({
+                    name: fields.text({
+                      label: 'Name',
+                      validation: { isRequired: true },
+                    }),
+                    category: fields.text({ label: 'Category' }),
+                    description: fields.text({
+                      label: 'Description',
+                      multiline: true,
+                    }),
+                    link: fields.url({ label: 'Link' }),
+                    boxes: fields.array(
+                      fields.object({
+                        x: percent('X'),
+                        y: percent('Y'),
+                        width: percent('Width'),
+                        height: percent('Height'),
+                      }),
+                      {
+                        label: 'Click boxes',
+                        description:
+                          'Percent of the image, from its top left corner',
+                        itemLabel: (props) =>
+                          `${props.fields.x.value}, ${props.fields.y.value}`,
+                        validation: { length: { min: 1 } },
+                      },
+                    ),
+                    specs: fields.array(
+                      fields.object({
+                        label: fields.text({ label: 'Label' }),
+                        value: fields.text({ label: 'Value' }),
+                      }),
+                      {
+                        label: 'Specs',
+                        itemLabel: (props) => props.fields.label.value,
+                      },
+                    ),
+                  }),
+                  {
+                    label: 'Items',
+                    itemLabel: (props) => props.fields.name.value,
+                  },
+                ),
+              }),
+            },
+            software: {
+              label: 'Software',
+              itemLabel: (props) => props.fields.title.value || 'Software',
+              schema: fields.object({
+                title: fields.text({ label: 'Title' }),
+                categories: fields.array(
+                  fields.object({
+                    label: fields.text({ label: 'Label' }),
+                    items: fields.array(
+                      fields.object({
+                        name: fields.text({
+                          label: 'Name',
+                          validation: { isRequired: true },
+                        }),
+                        note: fields.text({ label: 'Note' }),
+                        icon: fields.text({
+                          label: 'Icon',
+                          description:
+                            'react-icons name, for example SiDocker; blank shows initials',
+                        }),
+                        link: fields.url({ label: 'Link' }),
+                        platforms: fields.multiselect({
+                          label: 'Platforms',
+                          options: [
+                            { label: 'macOS', value: 'macos' },
+                            { label: 'Windows', value: 'windows' },
+                          ],
+                          defaultValue: ['macos', 'windows'],
+                        }),
+                      }),
+                      {
+                        label: 'Items',
+                        itemLabel: (props) => props.fields.name.value,
+                      },
+                    ),
+                  }),
+                  {
+                    label: 'Categories',
+                    itemLabel: (props) => props.fields.label.value,
                   },
                 ),
               }),
