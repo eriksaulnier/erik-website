@@ -12,7 +12,7 @@ blocks:
       items:
         - name: "Desktop PC"
           category: "Computer"
-          description: "NZXT H5 Flow, under the desk. Windows 11 with WSL2."
+          description: "My gaming and dev machine, in an NZXT H5 Flow under the desk. Windows 11, with WSL2 for development."
           link: ""
           boxes:
             - { x: 71.5, y: 70.91, width: 8.67, height: 20.0 }
