@@ -176,8 +176,8 @@ blocks:
               platforms: [windows]
         - label: "Shell"
           items:
-            - name: "zsh + zinit"
-              note: "Plugins load in turbo mode"
+            - name: "zsh"
+              note: "zinit for plugins"
               icon: "SiZsh"
               link: "https://github.com/zdharma-continuum/zinit"
               platforms: [macos, windows]
@@ -187,14 +187,14 @@ blocks:
               link: "https://starship.rs"
               platforms: [macos, windows]
             - name: "tmux"
-              note: "TPM and tmux-resurrect"
+              note: "Sessions that outlive the terminal"
               icon: "SiTmux"
               link: "https://github.com/tmux/tmux"
               platforms: [macos, windows]
         - label: "Command line"
           items:
             - name: "bat, eza, fd, ripgrep"
-              note: "Aliased over cat, ls, find and grep"
+              note: "Faster, friendlier cat, ls, find and grep"
               icon: ""
               link: ""
               platforms: [macos, windows]
