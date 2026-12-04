@@ -8,6 +8,9 @@
 
 **Tech Stack:** Next 13.3 (pages router), React 18, SCSS modules, Framer Motion 10, react-icons 4.8, Keystatic 0.6.10, `node --test`.
 
+> [!NOTE]
+> This is the pre-build plan, kept as a record. It shipped in PR #19, and review fixes changed parts of it: the spotlight is an SVG mask, not a box shadow, and `content/pages/about/uses.yaml` replaced the content fixture this plan copied. The code and the spec are current. This plan is not.
+
 **Spec:** `docs/designs/uses-page.md`. Read it before starting. The mockup the spec calls "A" is described there in enough detail. You do not need the canvas.
 
 ## Global Constraints

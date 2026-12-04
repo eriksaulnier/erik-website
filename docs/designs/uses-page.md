@@ -89,11 +89,11 @@ The first item is selected on load. Order the list with that in mind. The builde
 ### Behavior
 
 - Each item renders as a `<button>` that sits absolutely over the image at each of its `boxes`. Each button has `aria-label` set to the name and `aria-pressed` set to its selected state. Selecting an item updates the details card under the image.
-- **Selected highlight:** a spotlight. The rest of the image dims, using a `box-shadow` spread on the selected box inside an `overflow: hidden` stage, and the box gets a soft outline ring. This works on any image.
+- **Selected highlight:** a spotlight. An SVG mask over the image dims everything except the selected item's boxes, with one hole per box, and each box gets a soft outline ring. This works on any image, and an item with two boxes, such as the speakers, stays lit in both.
 - **Hover and focus:** an outline ring on the box, matching the mockup.
 - **Discoverability:** a small dot sits at the top center of the first box of each item that is not selected. The dot pulses, and the pulse stops under `prefers-reduced-motion`.
 - **Details card:** category label, name, description, an optional "Product page →" link, and the optional `specs` grid. Swapping the content cross-fades with Framer Motion. The fade is instant under reduced motion, through `lib/motion-preference.js`.
-- **Small screens:** a phone shrinks the boxes below a 44 px touch target. Below the site's mobile breakpoint, a row of item chips also appears under the image, and each chip selects its item. The boxes stay active. (Builder's call: the mockup has no chips. They are the accessible fallback.)
+- **Small screens:** a phone shrinks the boxes below a 44 px touch target. Below the site's mobile breakpoint, and on any touch screen, a row of item chips appears under the details card, and each chip selects its item. The boxes stay active. (Builder's call: the mockup has no chips. They are the accessible fallback.)
 
 - **Blank fields:** an empty `description`, `link` or `specs` is left out of the card, never shown as an empty row. Validation requires only `name` and at least one box.
 - **Intro line:** the block has an optional `intro` text field, shown above the image. Starting value: "Click anything on the desk."
