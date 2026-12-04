@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useAllowsMotion } from '@/lib/motion-preference';
-import { sortBoxesByArea } from '@/lib/uses.mjs';
+import { boxesToImageRects, sortBoxesByArea } from '@/lib/uses.mjs';
 import styles from './desk-block.module.scss';
 
 const percent = (value) => `${value}%`;
@@ -11,6 +11,10 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
   const [selected, setSelected] = useState(0);
   const allowsMotion = useAllowsMotion();
   const current = items[selected];
+  const maskId = `spotlight${useId().replace(/:/g, '')}`;
+  // The image's own units keep the cut-out corners round at any width.
+  const width = image?.width ?? 100;
+  const height = image?.height ?? 100;
 
   return (
     <section className={styles.deskBlock}>
@@ -25,17 +29,39 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             style={{ width: '100%', height: 'auto' }}
           />
         )}
+        {/* One mask with a hole per box, so every box of the selected item stays lit. */}
+        <svg
+          className={styles.spotlight}
+          viewBox={`0 0 ${width} ${height}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <mask id={maskId}>
+            <rect width={width} height={height} fill="white" />
+            {boxesToImageRects(current.boxes, width, height).map((rect) => (
+              <rect
+                key={`${rect.x}-${rect.y}`}
+                {...rect}
+                rx={width * 0.007}
+                fill="black"
+              />
+            ))}
+          </mask>
+          <rect
+            width={width}
+            height={height}
+            fill="black"
+            fillOpacity="0.55"
+            mask={`url(#${maskId})`}
+          />
+        </svg>
         {sortBoxesByArea(items).map(({ item, index, box, first }) => {
           const isSelected = index === selected;
           return (
             <button
               key={`${index}-${box.x}-${box.y}`}
               type="button"
-              className={[
-                styles.hotspot,
-                isSelected && styles.selected,
-                isSelected && first && styles.spotlight,
-              ]
+              className={[styles.hotspot, isSelected && styles.selected]
                 .filter(Boolean)
                 .join(' ')}
               style={{

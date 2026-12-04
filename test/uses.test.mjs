@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { filterSoftware, sortBoxesByArea, validateDesk } from '../lib/uses.mjs';
+import {
+  boxesToImageRects,
+  filterSoftware,
+  sortBoxesByArea,
+  validateDesk,
+} from '../lib/uses.mjs';
 
 test('validateDesk accepts a valid desk', () => {
   const desk = {
@@ -184,4 +189,21 @@ test('sortBoxesByArea puts small boxes last and marks first boxes', () => {
   assert.equal(result[0].item, firstItem);
   assert.equal(result[1].item, firstItem);
   assert.equal(result[2].item, secondItem);
+});
+
+test('boxesToImageRects turns percent boxes into image units, one per box', () => {
+  assert.deepEqual(
+    boxesToImageRects(
+      [
+        { x: 25, y: 10, width: 5, height: 20 },
+        { x: 70, y: 10, width: 5, height: 20 },
+      ],
+      1200,
+      600,
+    ),
+    [
+      { x: 300, y: 60, width: 60, height: 120 },
+      { x: 840, y: 60, width: 60, height: 120 },
+    ],
+  );
 });
