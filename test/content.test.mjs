@@ -8,6 +8,7 @@ import {
   listProjects,
 } from '../lib/content.mjs';
 import { decodeEmail } from '../lib/email.mjs';
+import { resolveImages } from '../lib/images.mjs';
 
 test('listPageSlugs returns every published page, including nested slugs', async () => {
   assert.deepEqual((await listPageSlugs()).sort(), ['about', 'about/uses']);
@@ -63,4 +64,14 @@ test('getGlobal exposes only the encoded footer email', async () => {
   assert.notEqual(email, 'hello@eriksaulnier.com');
   assert.ok(!email.includes('@'));
   assert.equal(decodeEmail(email), 'hello@eriksaulnier.com');
+});
+
+test('about page ends with a callout that links to the uses page', async () => {
+  const { blocks } = await getPage('about');
+  const callout = blocks.at(-1);
+  assert.equal(callout.discriminant, 'callout');
+  assert.equal(callout.value.link, '/about/uses');
+  assert.ok(callout.value.title);
+  const resolved = await resolveImages(callout.value.image, 'pages/about');
+  assert.ok(resolved.width > 0);
 });
