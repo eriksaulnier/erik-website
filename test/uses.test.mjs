@@ -233,3 +233,15 @@ test('validateSoftware accepts items with no logo or a logo that exists', () => 
     () => true,
   );
 });
+
+test('validateSoftware rejects a logo path that is not root-relative', () => {
+  assert.throws(
+    () =>
+      validateSoftware(
+        softwareWithLogo('images/ghostty.svg'),
+        'pages/about/uses',
+        () => true,
+      ),
+    /Ghostty in pages\/about\/uses: logo must start with \/: images\/ghostty\.svg/,
+  );
+});

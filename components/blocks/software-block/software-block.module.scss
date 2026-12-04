@@ -129,6 +129,9 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
+
+  // Forced colors would repaint this background to match the tile and hide the glyph.
+  forced-color-adjust: none;
 }
 
 .text {
