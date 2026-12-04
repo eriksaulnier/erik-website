@@ -19,7 +19,7 @@ test('resolveImages fills in size and blur for nested image objects and keeps al
         $$mdtype: 'Tag',
         name: 'Image',
         attributes: {
-          src: '/images/pages/about/uses/desk-2023.png',
+          src: '/images/pages/about/blocks/0/value/aside_image/src.png',
           alt: 'Desk',
         },
       },
