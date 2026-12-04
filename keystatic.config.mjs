@@ -309,6 +309,13 @@ export default config({
                           description:
                             'react-icons name, for example SiDocker; blank shows initials',
                         }),
+                        logo: fields.image({
+                          label: 'Logo',
+                          description:
+                            'One-color SVG with a transparent background. It shows in white on the tile and wins over Icon.',
+                          directory: 'public/images/pages',
+                          publicPath: '/images/pages/',
+                        }),
                         link: fields.url({ label: 'Link' }),
                         platforms: fields.multiselect({
                           label: 'Platforms',

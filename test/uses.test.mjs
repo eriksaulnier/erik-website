@@ -5,6 +5,7 @@ import {
   filterSoftware,
   sortBoxesByArea,
   validateDesk,
+  validateSoftware,
 } from '../lib/uses.mjs';
 
 test('validateDesk accepts a valid desk', () => {
@@ -205,5 +206,30 @@ test('boxesToImageRects turns percent boxes into image units, one per box', () =
       { x: 300, y: 60, width: 60, height: 120 },
       { x: 840, y: 60, width: 60, height: 120 },
     ],
+  );
+});
+
+const softwareWithLogo = (logo) => ({
+  categories: [{ label: 'Terminal', items: [{ name: 'Ghostty', logo }] }],
+});
+
+test('validateSoftware rejects a logo file that does not exist', () => {
+  assert.throws(
+    () =>
+      validateSoftware(
+        softwareWithLogo('/images/missing.svg'),
+        'pages/about/uses',
+        () => false,
+      ),
+    /Ghostty in pages\/about\/uses: logo not found: \/images\/missing\.svg/,
+  );
+});
+
+test('validateSoftware accepts items with no logo or a logo that exists', () => {
+  validateSoftware(softwareWithLogo(''), 'pages/about/uses', () => false);
+  validateSoftware(
+    softwareWithLogo('/images/ghostty.svg'),
+    'pages/about/uses',
+    () => true,
   );
 });

@@ -167,6 +167,7 @@ blocks:
             - name: "Ghostty"
               note: ""
               icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/1/items/0/logo.svg"
               link: "https://ghostty.org"
               platforms: [macos]
             - name: "Windows Terminal"
@@ -230,6 +231,7 @@ blocks:
             - name: "Zen"
               note: ""
               icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/5/items/0/logo.svg"
               link: "https://zen-browser.app"
               platforms: [macos, windows]
         - label: "Agents"
@@ -242,6 +244,7 @@ blocks:
             - name: "Claude Code"
               note: "In the terminal"
               icon: ""
+              logo: "/images/pages/about/uses/blocks/1/value/categories/6/items/1/logo.svg"
               link: "https://claude.com/claude-code"
               platforms: [macos, windows]
         - label: "Apps"
