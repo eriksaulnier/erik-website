@@ -44,9 +44,13 @@ $accent: #74c0fc;
     background-color: rgba(116, 192, 252, 0.08);
   }
 
-  // The huge spread dims everything outside the box; the stage clips it.
+  // The huge spread dims everything outside the box, and the stage clips it.
   &.spotlight {
     box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
   }
 }
 
@@ -82,7 +86,8 @@ $accent: #74c0fc;
   gap: 0.5rem;
   margin-top: 1.25rem;
 
-  @include mobile-up {
+  // Touch screens keep the chips at any width, because the smallest boxes are under 44 px.
+  @media (min-width: 35em) and (hover: hover) and (pointer: fine) {
     display: none;
   }
 }
