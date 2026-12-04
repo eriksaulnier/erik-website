@@ -64,7 +64,7 @@ export default function SoftwareBlock({ data: { title, categories } }) {
                     aria-hidden="true"
                   >
                     {item.icon ? (
-                      <Icon name={item.icon} />
+                      <Icon name={item.icon} fallback={initials(item.name)} />
                     ) : (
                       initials(item.name)
                     )}
