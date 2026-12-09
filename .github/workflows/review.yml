@@ -35,6 +35,8 @@ jobs:
       model: ${{ vars.REVIEW_MODEL }}
       # Fixed for good: a later round finds the previous one by this name.
       source: erik-website-review
+      # One review per pull request, edited in place each round, so the newest round is the one on top.
+      sticky: true
       provider: anthropic
       debug: ${{ vars.REVIEW_DEBUG == 'true' }}
       # The default 40 turns ran out on the 58-file migration PR, and a round that runs out publishes
