@@ -25,6 +25,9 @@ const FORK_SPEED_CAP = 600;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
 const EDGE = 30;
+// An outbound branch starts its return this long before it would cross the edge margin.
+const EDGE_LOOKAHEAD_S = 0.35;
+const U_TURN_RATE = 6;
 const BRANCH_COMMIT_SPACING = 80;
 
 export const COLORS = [
@@ -247,15 +250,39 @@ function moveBranch(state, b, dt) {
     const next = speed + (OUT_SPEED - speed) * (1 - Math.exp(-dt * 1.4));
     b.vx *= next / speed;
     b.vy *= next / speed;
-    if (age > b.outFor) b.state = 'back';
+    const { width: w, height: h } = state;
+    const nx = b.x + b.vx * EDGE_LOOKAHEAD_S;
+    const ny = b.y + b.vy * EDGE_LOOKAHEAD_S;
+    // The branch turns back before it reaches the edge, where a bounce would draw a sharp corner.
+    const leaving = nx < EDGE || nx > w - EDGE || ny < EDGE || ny > h - EDGE;
+    if (age > b.outFor || leaving) {
+      b.state = 'back';
+      b.outFor = Math.min(b.outFor, age);
+    }
   } else {
     const dx = head.x - b.x;
     const dy = head.y - b.y;
     const d = Math.hypot(dx, dy) || 1;
     const want = Math.min(BACK_SPEED_CAP, 340 + (age - b.outFor) * 500);
-    const k = 1 - Math.exp(-dt * 3.5);
-    b.vx += ((dx / d) * want - b.vx) * k;
-    b.vy += ((dy / d) * want - b.vy) * k;
+    const off = Math.atan2(b.vx * dy - b.vy * dx, b.vx * dx + b.vy * dy);
+    if (Math.abs(off) > 2) {
+      // Blending a velocity that points away from HEAD passes through zero and draws a spike.
+      // The branch makes a U-turn until HEAD is roughly ahead.
+      const turn = Math.sign(off || 1) * U_TURN_RATE * dt;
+      const c = Math.cos(turn);
+      const s = Math.sin(turn);
+      // It slows down as it turns, or a fast branch circles HEAD in a wide orbit.
+      const speed = Math.hypot(b.vx, b.vy) || 1;
+      const slow = (speed + (340 - speed) * (1 - Math.exp(-dt * 4))) / speed;
+      [b.vx, b.vy] = [
+        (b.vx * c - b.vy * s) * slow,
+        (b.vx * s + b.vy * c) * slow,
+      ];
+    } else {
+      const k = 1 - Math.exp(-dt * 3.5);
+      b.vx += ((dx / d) * want - b.vx) * k;
+      b.vy += ((dy / d) * want - b.vy) * k;
+    }
     if (d < MERGE_DISTANCE) {
       b.state = 'merged';
       addPoint(b, head.x, head.y, time);
@@ -276,16 +303,11 @@ function moveBranch(state, b, dt) {
       return;
     }
   }
-  // Only outbound branches bounce. A returning branch heads for HEAD, which may sit at the edge.
-  const { width: w, height: h } = state;
-  if (b.state === 'out') {
-    if ((b.x < EDGE && b.vx < 0) || (b.x > w - EDGE && b.vx > 0)) b.vx *= -1;
-    if ((b.y < EDGE && b.vy < 0) || (b.y > h - EDGE && b.vy > 0)) b.vy *= -1;
-  }
   const ox = b.x;
   const oy = b.y;
   b.x += b.vx * dt;
   b.y += b.vy * dt;
+  clampInto(b, state.width, state.height);
   b.dist += Math.hypot(b.x - ox, b.y - oy);
   addPoint(b, b.x, b.y, time);
   if (b.dist > BRANCH_COMMIT_SPACING) {

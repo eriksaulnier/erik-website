@@ -315,3 +315,29 @@ test('a merge names its branch the way git does', () => {
   }
   assert.match(text, /^Merge branch '[a-z]+\/[a-z0-9-]+'$/);
 });
+
+test('a branch turns back at the card edge without a sharp corner', () => {
+  for (const seed of [41, 42, 43, 44, 45]) {
+    const g = createGitGraph({ width: 800, height: 600, random: seeded(seed) });
+    const hold = { x: 700, y: 300, vx: 0, vy: 0, active: true };
+    run(g, 1, hold);
+    stepGitGraph(g, FRAME, { ...hold, vx: 2600, vy: 300 });
+    const b = g.branches[0];
+    assert.ok(b, 'the flick did not fork');
+    let sharpest = 0;
+    for (let i = 0; i < 4 * 60 && b.state !== 'merged'; i++) {
+      const before = Math.atan2(b.vy, b.vx);
+      stepGitGraph(g, FRAME, hold);
+      const turn = Math.atan2(b.vy, b.vx) - before;
+      sharpest = Math.max(
+        sharpest,
+        Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn))),
+      );
+      assert.ok(b.x >= 0 && b.x <= 800 && b.y >= 0 && b.y <= 600);
+    }
+    assert.ok(
+      sharpest < 0.5,
+      `seed ${seed}: turned ${sharpest} rad in a frame`,
+    );
+  }
+});
