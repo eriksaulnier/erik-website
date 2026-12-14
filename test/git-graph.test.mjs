@@ -361,30 +361,57 @@ test('a flick at a nearby edge forks into the card and does not merge at once', 
   assert.ok(Math.hypot(b.x - g.head.x, b.y - g.head.y) > 30);
 });
 
-test('a name skipped for a live branch comes back in the same pass', () => {
-  const g = createGitGraph({ width: 800, height: 600, random: seeded(2) });
-  const flick = (i) => ({
-    x: 400 + Math.cos(i / 9) * 250,
-    y: 300 + Math.sin(i / 7) * 200,
-    vx: 2600,
-    vy: 900,
-    active: true,
-  });
-  const names = [];
-  const seen = new Set();
-  for (let i = 0; names.length < NAMES.length * 3 && i < 600 * 60; i++) {
-    stepGitGraph(g, FRAME, flick(i));
-    for (const b of g.branches) {
-      if (!seen.has(b)) {
-        seen.add(b);
-        names.push(b.name);
+test('a flick on a phone-width card forks a branch that lives', () => {
+  for (const [vx, vy] of [
+    [6250, 0],
+    [-6250, 0],
+    [3000, 3000],
+  ]) {
+    const g = createGitGraph({ width: 358, height: 709, random: seeded(50) });
+    const hold = { x: 179, y: 200, vx: 0, vy: 0, active: true };
+    run(g, 1, hold);
+    stepGitGraph(g, FRAME, { ...hold, vx, vy });
+    const b = g.branches[0];
+    assert.ok(b, 'the flick did not fork');
+    let far = 0;
+    for (let i = 0; i < 20; i++) {
+      stepGitGraph(g, FRAME, hold);
+      assert.notEqual(b.state, 'merged', `merged on frame ${i}`);
+      far = Math.max(far, Math.hypot(b.x - g.head.x, b.y - g.head.y));
+    }
+    assert.ok(far > 30, `the branch only got ${far} px away`);
+  }
+});
+
+test('branch names are used evenly, whatever is live', () => {
+  for (const seed of [2, 27, 28, 29]) {
+    const g = createGitGraph({ width: 800, height: 600, random: seeded(seed) });
+    const flick = (i) => ({
+      x: 400 + Math.cos(i / 9) * 250,
+      y: 300 + Math.sin(i / 7) * 200,
+      vx: 2600,
+      vy: 900,
+      active: true,
+    });
+    const names = [];
+    const seen = new Set();
+    for (let i = 0; names.length < NAMES.length * 3 && i < 600 * 60; i++) {
+      stepGitGraph(g, FRAME, flick(i));
+      for (const b of g.branches) {
+        if (!seen.has(b)) {
+          seen.add(b);
+          names.push(b.name);
+        }
       }
     }
-  }
-  assert.equal(names.length, NAMES.length * 3);
-  for (let pass = 0; pass < 3; pass++) {
-    const used = names.slice(pass * NAMES.length, (pass + 1) * NAMES.length);
-    assert.equal(new Set(used).size, NAMES.length, `pass ${pass}: ${used}`);
+    assert.equal(names.length, NAMES.length * 3);
+    for (const name of NAMES) {
+      const count = names.filter((n) => n === name).length;
+      assert.ok(
+        count >= 2 && count <= 4,
+        `seed ${seed}: ${name} used ${count} times in 3 passes`,
+      );
+    }
   }
 });
 

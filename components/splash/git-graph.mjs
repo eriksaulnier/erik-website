@@ -22,6 +22,7 @@ const FLICK_SPEED = 1800;
 const FORK_GAP_MS = 450;
 const IDLE_FORK_GAP_MS = 3400;
 const FORK_SPEED_CAP = 600;
+const MIN_BRANCH_S = 0.3;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
 const EDGE = 30;
@@ -146,20 +147,25 @@ function placeHead(state) {
 }
 
 // Draws from a shuffled copy of the list, so nothing repeats until the whole list has been used.
-function draw(state, list) {
-  let bag = state.bags.get(list);
-  if (!bag?.items.length) {
-    const items = [...list];
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(state.random() * (i + 1));
-      [items[i], items[j]] = [items[j], items[i]];
+// `allowed` can refuse items. A refused item stays in the bag for a later draw.
+function draw(state, list, allowed = () => true) {
+  const bag = state.bags.get(list) ?? { items: [], last: undefined };
+  state.bags.set(list, bag);
+  let i = bag.items.findLastIndex(allowed);
+  if (i < 0) {
+    const fresh = [...list];
+    for (let k = fresh.length - 1; k > 0; k--) {
+      const j = Math.floor(state.random() * (k + 1));
+      [fresh[k], fresh[j]] = [fresh[j], fresh[k]];
     }
     // The next draw comes off the end. A refill must not start with the item just shown.
-    if (items.length > 1 && items.at(-1) === bag?.last) items.reverse();
-    bag = { items, last: bag?.last };
-    state.bags.set(list, bag);
+    if (!bag.items.length && fresh.length > 1 && fresh.at(-1) === bag.last) {
+      fresh.reverse();
+    }
+    bag.items = [...fresh, ...bag.items];
+    i = Math.max(bag.items.findLastIndex(allowed), 0);
   }
-  bag.last = bag.items.pop();
+  bag.last = bag.items.splice(i, 1)[0];
   return bag.last;
 }
 
@@ -167,15 +173,7 @@ function branchName(state) {
   const live = new Set(
     state.branches.filter((b) => b.state !== 'merged').map((b) => b.name),
   );
-  const skipped = [];
-  let name = draw(state, NAMES);
-  while (live.has(name) && skipped.length < NAMES.length) {
-    skipped.push(name);
-    name = draw(state, NAMES);
-  }
-  // A name in use goes back under the bag, so it still comes up once in this pass.
-  state.bags.get(NAMES).items.unshift(...skipped);
-  return name;
+  return draw(state, NAMES, (name) => !live.has(name));
 }
 
 export function commitGitGraph(state) {
@@ -201,7 +199,9 @@ export function commitGitGraph(state) {
 function fork(state, vx, vy) {
   const { head, time, random } = state;
   const speed = Math.hypot(vx, vy);
-  const scale = speed > FORK_SPEED_CAP ? FORK_SPEED_CAP / speed : 1;
+  // On a phone-width card the full speed would reach the far edge before the branch can turn.
+  const cap = Math.min(FORK_SPEED_CAP, Math.min(state.width, state.height));
+  const scale = speed > cap ? cap / speed : 1;
   // A fork aimed at a nearby edge would turn back at once and merge where it started. It leaves
   // on the mirrored heading, into the card.
   const { width: w, height: h } = state;
@@ -301,7 +301,8 @@ function moveBranch(state, b, dt) {
       b.vx += ((dx / d) * want - b.vx) * k;
       b.vy += ((dy / d) * want - b.vy) * k;
     }
-    if (d < MERGE_DISTANCE) {
+    // A branch that turns back right after its fork is still at HEAD. It must fly a loop first.
+    if (d < MERGE_DISTANCE && age > MIN_BRANCH_S) {
       b.state = 'merged';
       addPoint(b, head.x, head.y, time);
       state.main.commits.push({
