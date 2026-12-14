@@ -18,6 +18,8 @@ const TAP_SLOP = 6;
 const NARROW = 600;
 const INTRO_MS = 700;
 const HASH_S = 2.5;
+const POP_S = 0.18;
+const PULSE_S = 0.6;
 
 export default function GitGraph({ clearRefs }) {
   const canvasRef = useRef(null);
@@ -115,12 +117,14 @@ export default function GitGraph({ clearRefs }) {
       pointer.vx *= decay;
       pointer.vy *= decay;
       pointer.active = inside && performance.now() - lastMove < ACTIVE_MS;
-      const heading = unionRect(cardRects(card, clearRefsRef.current));
+      const zones = cardRects(card, clearRefsRef.current);
+      const heading = unionRect(zones);
       setAvoidRect(state, heading);
       stepGitGraph(state, dt, pointer);
       drawGitGraph(ctx, state, {
         dpr,
         heading,
+        zones,
         idleFloor: touchQuery.matches ? 0.8 : 0.6,
       });
       frame = requestAnimationFrame(loop);
@@ -193,7 +197,7 @@ function charWidth(ctx, size) {
   return charWidths.get(size);
 }
 
-function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
+function drawGitGraph(ctx, state, { dpr, heading, zones, idleFloor }) {
   const { time, main, branches, width } = state;
   const intro = Math.min(1, time / INTRO_MS);
   const soft = (idleFloor + (1 - idleFloor) * state.activity) * intro;
@@ -205,10 +209,14 @@ function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
 
   for (const b of branches) drawPath(ctx, b.pts, b.color, fade, soft);
   drawPath(ctx, main.pts, main.color, fade, soft);
+  // Under reduced motion a commit appears at full size, with no pulse.
+  const now = state.reducedMotion ? Number.POSITIVE_INFINITY : time;
   for (const b of branches) {
-    for (const c of b.commits) drawCommit(ctx, c, b.color, fade, soft);
+    for (const c of b.commits) drawCommit(ctx, c, b.color, fade, soft, now);
   }
-  for (const c of main.commits) drawCommit(ctx, c, main.color, fade, soft);
+  for (const c of main.commits) {
+    drawCommit(ctx, c, main.color, fade, soft, now);
+  }
 
   for (const b of branches) {
     if (b.state === 'merged') continue;
@@ -232,14 +240,14 @@ function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
   drawLabels(ctx, state, soft, heading);
   ctx.globalAlpha = 1;
 
-  if (heading) clearZone(ctx, heading, width < NARROW);
+  for (const zone of zones) clearZone(ctx, zone, width < NARROW);
 }
 
 // Labels in priority order. A label fades out where it would sit on a higher one or on the heading.
 function drawLabels(ctx, state, soft, heading) {
   const { time, head, main, branches, floaters, width } = state;
   const labels = [];
-  const add = (text, x, y, size, color, alpha, backed = true) => {
+  const add = (text, x, y, size, color, alpha, backed = true, dim = 0) => {
     if (alpha <= 0) return;
     const w = text.length * charWidth(ctx, size);
     // Keeps a label inside the card, so names near the right edge are not cut off.
@@ -250,6 +258,7 @@ function drawLabels(ctx, state, soft, heading) {
       color,
       alpha,
       backed,
+      dim,
       x: left,
       y: y - size,
       w,
@@ -261,7 +270,7 @@ function drawLabels(ctx, state, soft, heading) {
     const f = floaters[i];
     const age = (time - f.t) / 1000;
     const alpha = Math.min(1, (2.2 - age) / 0.7) * Math.min(1, age * 6) * 0.9;
-    add(f.text, f.x, f.y - age * 18, 12, f.color, alpha);
+    add(f.text, f.x, f.y - age * 18, 12, f.color, alpha, true, f.dim);
   }
   // After the floaters: the visitor's own commit message outranks the label that follows HEAD.
   add('HEAD -> main', head.x + 12, head.y + 20, 11, '#fff', 0.6);
@@ -288,13 +297,22 @@ function drawLabels(ctx, state, soft, heading) {
       ctx.font = `${font}px ${MONO}`;
     }
     if (l.backed) {
-      ctx.globalAlpha = Math.min(1, alpha * 1.2) * 0.8;
+      ctx.globalAlpha = Math.min(1, alpha * 1.2) * 0.9;
       ctx.fillStyle = BG;
       ctx.fillRect(l.x - 3, l.y, l.w + 6, l.size + 4);
     }
-    ctx.globalAlpha = alpha;
     ctx.fillStyle = l.color;
-    ctx.fillText(l.text, l.x, l.y + l.size);
+    // The hash of a commit message is quieter than the message, as in `git log --oneline`.
+    if (l.dim) {
+      ctx.globalAlpha = alpha * 0.55;
+      ctx.fillText(l.text.slice(0, l.dim), l.x, l.y + l.size);
+    }
+    ctx.globalAlpha = alpha;
+    ctx.fillText(
+      l.text.slice(l.dim),
+      l.x + l.dim * charWidth(ctx, l.size),
+      l.y + l.size,
+    );
   }
 }
 
@@ -328,30 +346,46 @@ function drawPath(ctx, pts, color, fade, soft) {
   ctx.globalAlpha = 1;
 }
 
-function drawCommit(ctx, c, color, fade, soft) {
+function drawCommit(ctx, c, color, fade, soft, now) {
   const alpha = fade(c.t) * 0.85 * soft;
   if (alpha <= 0) return;
+  const age = (now - c.t) / 1000;
+  const radius = c.merge ? 5 : c.big ? 6.5 : 3.5;
+  const stroke = c.merge ? '#fff' : color;
+  // A new commit pops in with a small overshoot. Without it the dot appears from nothing.
+  const p = Math.min(1, age / POP_S) - 1;
+  const pop = 1 + 2.4 * p * p * p + 1.4 * p * p;
+  ctx.lineWidth = 1.75;
+  if ((c.big || c.merge) && age < PULSE_S) {
+    const out = 1 - (1 - age / PULSE_S) ** 3;
+    ctx.globalAlpha = alpha * 0.6 * (1 - age / PULSE_S);
+    ctx.strokeStyle = c.merge ? c.color : stroke;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, radius + 3 + out * 20, 0, Math.PI * 2);
+    ctx.stroke();
+  }
   ctx.globalAlpha = alpha;
   ctx.beginPath();
-  ctx.arc(c.x, c.y, c.merge ? 5 : c.big ? 6.5 : 3.5, 0, Math.PI * 2);
+  ctx.arc(c.x, c.y, radius * pop, 0, Math.PI * 2);
   ctx.fillStyle = c.merge ? c.color : BG;
   ctx.fill();
-  ctx.strokeStyle = c.merge ? '#fff' : color;
-  ctx.lineWidth = 1.75;
+  ctx.strokeStyle = stroke;
   ctx.stroke();
   ctx.globalAlpha = 1;
 }
 
-// A soft elliptical hole behind the heading, so the graph never fights the text. On a narrow
-// card the heading spans the full width, so the hole is tighter and lighter or it erases the band.
+// A soft elliptical hole behind each heading line, so the graph never fights the text. The radii
+// scale with the line, or the ends of a long line fall on the faded rim. On a narrow card the text
+// spans the full width, so the hole is tighter and lighter or it erases the band.
 function clearZone(ctx, { x, y, w, h }, narrow) {
+  const strength = narrow ? 0.82 : 0.9;
   ctx.save();
   ctx.globalCompositeOperation = 'destination-out';
   ctx.translate(x + w / 2, y + h / 2);
-  ctx.scale(w / 2 + (narrow ? 24 : 70), h / 2 + (narrow ? 36 : 60));
+  ctx.scale(w * 0.6 + (narrow ? 16 : 60), h * 0.6 + (narrow ? 24 : 45));
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-  g.addColorStop(0, `rgba(0,0,0,${narrow ? 0.82 : 0.9})`);
-  g.addColorStop(0.7, `rgba(0,0,0,${narrow ? 0.72 : 0.8})`);
+  g.addColorStop(0, `rgba(0,0,0,${strength})`);
+  g.addColorStop(0.85, `rgba(0,0,0,${strength * 0.9})`);
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.fillRect(-1, -1, 2, 2);
