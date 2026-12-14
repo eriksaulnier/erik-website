@@ -5,9 +5,9 @@ name: review
 # for, whether rounds are turned on at all, and which model reviews. The per-round guidance is in
 # .github/review-instructions.md, read from the default branch and never from the pull request.
 #
-# A pull request opened ready, or marked ready later, gets one round unasked. Automatic rounds
-# skip forks, bot pull requests, release-please branches and a head already reviewed. To ask for
-# another round, put the ai-review label back on or dispatch this workflow.
+# A pull request opened ready, or marked ready later, gets a round unasked unless a bot opened it,
+# its branch is a release-please one, or its head was already reviewed. To ask for another round,
+# put the ai-review label back on or dispatch this workflow. A fork's pull request is never reviewed.
 on:
   workflow_dispatch:
     inputs:
@@ -35,6 +35,8 @@ jobs:
       model: ${{ vars.REVIEW_MODEL }}
       # Fixed for good: a later round finds the previous one by this name.
       source: erik-website-review
+      # One review per pull request, edited in place each round, so the newest round is the one on top.
+      sticky: true
       provider: anthropic
       debug: ${{ vars.REVIEW_DEBUG == 'true' }}
       # The default 40 turns ran out on the 58-file migration PR, and a round that runs out publishes
