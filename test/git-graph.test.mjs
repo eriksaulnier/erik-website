@@ -341,3 +341,36 @@ test('a branch turns back at the card edge without a sharp corner', () => {
     );
   }
 });
+
+test('HEAD cannot coast out of the card after a resize', () => {
+  const g = createGitGraph({
+    width: 800,
+    height: 600,
+    random: seeded(51),
+    reducedMotion: true,
+  });
+  run(g, 0.2, { x: 780, y: 580, vx: 0, vy: 0, active: true });
+  resizeGitGraph(g, 400, 300);
+  run(g, 5);
+  assert.ok(
+    g.head.x <= 400 && g.head.y <= 300,
+    `HEAD at ${g.head.x}, ${g.head.y}`,
+  );
+});
+
+test('reduced motion: an idle graph leaves no trail to redraw', () => {
+  const g = createGitGraph({
+    width: 800,
+    height: 600,
+    random: seeded(52),
+    reducedMotion: true,
+  });
+  run(g, 1, (i) => ({ x: 200 + i * 5, y: 300, vx: 0, vy: 0, active: true }));
+  let drawable = 0;
+  for (let i = 0; i < 20 * 60; i++) {
+    stepGitGraph(g, FRAME, idle);
+    if (i > 8 * 60 && g.main.pts.length >= 3) drawable++;
+  }
+  assert.equal(drawable, 0);
+  assert.ok(g.main.pts.length <= 1);
+});

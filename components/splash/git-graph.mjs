@@ -419,6 +419,11 @@ function moveHead(state, dt, pointer) {
   const oy = head.y;
   head.x += head.vx * dt;
   head.y += head.vy * dt;
+  // After a shrink HEAD still has its speed, and under reduced motion nothing pulls it back.
+  const { width: w, height: h } = state;
+  if ((head.x <= 0 && head.vx < 0) || (head.x >= w && head.vx > 0)) head.vx = 0;
+  if ((head.y <= 0 && head.vy < 0) || (head.y >= h && head.vy > 0)) head.vy = 0;
+  clampInto(head, w, h);
   head.dist += Math.hypot(head.x - ox, head.y - oy);
 }
 

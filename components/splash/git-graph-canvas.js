@@ -20,6 +20,8 @@ const INTRO_MS = 700;
 const HASH_S = 2.5;
 const POP_S = 0.18;
 const PULSE_S = 0.6;
+// A resting HEAD always keeps one trail point, so an empty trail is not the test for stillness.
+const DRAWABLE_PTS = 3;
 
 export default function GitGraph({ clearRefs }) {
   const canvasRef = useRef(null);
@@ -180,9 +182,11 @@ function isStill(state, pointer) {
     state.time > INTRO_MS &&
     state.activity < 0.001 &&
     state.floaters.length === 0 &&
-    state.main.pts.length === 0 &&
+    state.main.pts.length < DRAWABLE_PTS &&
     state.main.commits.length === 0 &&
-    state.branches.every((b) => b.pts.length === 0 && b.commits.length === 0)
+    state.branches.every(
+      (b) => b.pts.length < DRAWABLE_PTS && b.commits.length === 0,
+    )
   );
 }
 
@@ -342,7 +346,7 @@ function drawLabels(ctx, state, soft, heading) {
 
 // Quadratic curves through the midpoints, so the sampled trail reads as one smooth stroke.
 function drawPath(ctx, pts, color, fade, soft) {
-  if (pts.length < 3) return;
+  if (pts.length < DRAWABLE_PTS) return;
   ctx.strokeStyle = color;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'butt';
