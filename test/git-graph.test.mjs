@@ -8,6 +8,7 @@ import {
   LIFE_MS,
   MAX_IDLE_LIVE,
   MAX_LIVE,
+  MESSAGES,
   resizeGitGraph,
   setAvoidRect,
   stepGitGraph,
@@ -268,4 +269,49 @@ test('idle forks wait for main to draw a trail, then stay sparse', () => {
   }
   assert.ok(forked, 'no idle fork in 40 s');
   assert.ok(most <= MAX_IDLE_LIVE, `${most} live idle branches`);
+});
+
+test('commit messages do not repeat until the list is used up', () => {
+  const g = createGitGraph({ width: 800, height: 600, random: seeded(31) });
+  stepGitGraph(g, FRAME, idle);
+  const seen = [];
+  for (let i = 0; i < MESSAGES.length * 3; i++) {
+    commitGitGraph(g);
+    seen.push(g.floaters.at(-1).text.slice(9));
+  }
+  for (let i = 0; i < 3; i++) {
+    const round = seen.slice(i * MESSAGES.length, (i + 1) * MESSAGES.length);
+    assert.equal(new Set(round).size, MESSAGES.length);
+  }
+  for (let i = 1; i < seen.length; i++) {
+    assert.notEqual(seen[i], seen[i - 1], `"${seen[i]}" twice in a row`);
+  }
+});
+
+test('live branches never share a name', () => {
+  const g = createGitGraph({ width: 800, height: 600, random: seeded(32) });
+  const flick = (i) => ({
+    x: 400 + Math.cos(i / 9) * 250,
+    y: 300 + Math.sin(i / 7) * 200,
+    vx: 2600,
+    vy: 900,
+    active: true,
+  });
+  for (let i = 0; i < 60 * 60; i++) {
+    stepGitGraph(g, FRAME, flick(i));
+    const names = g.branches
+      .filter((b) => b.state !== 'merged')
+      .map((b) => b.name);
+    assert.equal(new Set(names).size, names.length, names.join(', '));
+  }
+});
+
+test('a merge names its branch the way git does', () => {
+  const g2 = createGitGraph({ width: 800, height: 600, random: seeded(33) });
+  let text;
+  for (let i = 0; i < 30 * 60 && !text; i++) {
+    stepGitGraph(g2, FRAME, idle);
+    text = g2.floaters.find((f) => f.text.startsWith('Merge'))?.text;
+  }
+  assert.match(text, /^Merge branch '[a-z]+\/[a-z0-9-]+'$/);
 });

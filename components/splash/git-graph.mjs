@@ -45,9 +45,17 @@ export const NAMES = [
   'hotfix/friday-deploy',
   'feat/cat-gifs',
   'fix/the-fix',
+  'fix/off-by-one',
+  'feat/one-more-thing',
+  'chore/rename-things',
+  'perf/premature',
+  'test/in-prod',
+  'revert/revert-revert',
+  'docs/someday',
 ];
 export const MESSAGES = [
   'fix typo',
+  'actually fix typo',
   'wip',
   'it works on my machine',
   'add tests (finally)',
@@ -55,8 +63,17 @@ export const MESSAGES = [
   'refactor everything',
   'bump deps',
   'please work',
-  'actually fix typo',
   'ship it',
+  'revert "ship it"',
+  'center the div',
+  'make the linter happy',
+  'fix flaky test (maybe)',
+  'address review comments',
+  'delete dead code',
+  'TODO: remove this',
+  'final_final_v2',
+  'blame the cache',
+  'tabs, not spaces',
 ];
 
 export function createGitGraph({
@@ -80,6 +97,7 @@ export function createGitGraph({
     lastFork: Number.NEGATIVE_INFINITY,
     avoid: null,
     placed: false,
+    bags: new Map(),
     colorIndex: 0,
   };
 }
@@ -117,7 +135,34 @@ function placeHead(state) {
   head.y = above >= below ? a.y / 2 : (a.y + a.h + h) / 2;
 }
 
-const pick = (random, list) => list[Math.floor(random() * list.length)];
+// Draws from a shuffled copy of the list, so nothing repeats until the whole list has been used.
+function draw(state, list) {
+  let bag = state.bags.get(list);
+  if (!bag?.items.length) {
+    const items = [...list];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(state.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    // The next draw comes off the end. A refill must not start with the item just shown.
+    if (items.length > 1 && items.at(-1) === bag?.last) items.reverse();
+    bag = { items, last: bag?.last };
+    state.bags.set(list, bag);
+  }
+  bag.last = bag.items.pop();
+  return bag.last;
+}
+
+function branchName(state) {
+  const live = new Set(
+    state.branches.filter((b) => b.state !== 'merged').map((b) => b.name),
+  );
+  let name = draw(state, NAMES);
+  for (let i = 0; i < NAMES.length && live.has(name); i++) {
+    name = draw(state, NAMES);
+  }
+  return name;
+}
 
 export function commitGitGraph(state) {
   const { head, time, random } = state;
@@ -133,7 +178,8 @@ export function commitGitGraph(state) {
     x: head.x + 12,
     y: head.y - 12,
     t: time,
-    text: `${id}  ${pick(random, MESSAGES)}`,
+    text: `${id}  ${draw(state, MESSAGES)}`,
+    dim: id.length,
     color: '#fff',
   });
 }
@@ -155,7 +201,7 @@ function fork(state, vx, vy) {
     vx: vx * scale,
     vy: vy * scale,
     color: COLORS[state.colorIndex++ % COLORS.length],
-    name: pick(random, NAMES),
+    name: branchName(state),
     born: time,
     outFor: 1 + random() * 1.1,
     seed: random() * 100,
@@ -224,7 +270,7 @@ function moveBranch(state, b, dt) {
         x: head.x + 12,
         y: head.y - 12,
         t: time,
-        text: `Merge '${b.name}'`,
+        text: `Merge branch '${b.name}'`,
         color: b.color,
       });
       return;
