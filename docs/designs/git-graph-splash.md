@@ -75,16 +75,18 @@ flowchart LR
 
 ```mermaid
 stateDiagram-v2
-  [*] --> out: fast flick, or every 2.6 s when idle
-  out --> back: after 1.0 to 2.1 s
+  [*] --> out: fast flick, or every 3.4 s when idle
+  out --> back: after 1.0 to 2.1 s, or near the card edge
   back --> merged: within 16 px of HEAD
   merged --> [*]: trail fades out
 ```
 
 - **out:** the branch starts at the flick velocity × 0.4, capped at 600 px/s. It wanders, and its speed eases toward 220 px/s.
-- **back:** the branch steers toward `HEAD`. Its speed rises with time in this state and MUST be capped at 1,400 px/s. The cap and the simulation clock below together prevent the hidden-tab speed-up.
-- **merged:** `main` gets a merge commit filled with the branch color, and the text "Merge '<name>'" floats up and fades.
+- **out → back at the edge:** a branch that would cross the 30 px edge margin within 0.35 s starts its return early. It MUST NOT bounce off the edge, because a bounce draws a sharp corner.
+- **back:** the branch steers toward `HEAD`. Its speed rises with time in this state and MUST be capped at 1,400 px/s. The cap and the simulation clock below together prevent the hidden-tab speed-up. A branch that points away from `HEAD` makes a U-turn at 6 rad/s and slows toward 340 px/s while it turns. Blending its velocity instead would pass through zero and draw a spike.
+- **merged:** `main` gets a merge commit filled with the branch color, and the text "Merge branch '<name>'" floats up and fades.
 - At most 5 branches live at once, and forks are at least 450 ms apart.
+- **Idle forks** start 2.4 s after the page loads, so `main` has a trail to fork from. Idle keeps at most 2 live branches.
 
 ### Behavior the prototype settled
 
@@ -93,9 +95,13 @@ The prototype file is the reference for every value. These are the ones that mat
 - **HEAD motion.** `HEAD` follows its target through a critically damped spring (ω = 9), so it eases in without overshooting. With the mouse in the card, the target is the pointer.
 - **Idle and leaving.** When the pointer has been still for 2.5 s or leaves the card, the target becomes a wanderer that starts at `HEAD`'s position and heading. It moves at 120 px/s, turns gently and steers away from a 90 px margin. `main` MUST continue from where the visitor left it and MUST NOT jump to another path.
 - **Trail.** `main` adds a point every 4 px and a commit every 90 px. Points and commits fade over 6 s. Each path is drawn as quadratic curves through the midpoints of its points, in two passes: a 7 px glow at alpha 0.07 and a 1.75 px line at alpha 0.8.
-- **Softness.** Every draw is multiplied by `0.5 + 0.5 × activity`. Activity rises toward 1 while the pointer moves and decays slowly to 0.
-- **Text.** Hashes on `main` commits fade over 2 s. Branch names sit at each live branch's head, and the label `HEAD -> main` follows `HEAD`. Click commits show a hash and a random joke message. The six branch colors stay.
-- **Clear zone.** A soft elliptical gradient erases about 80% of the graph behind the heading and the subheading, read from their rects every frame, because the typed subheading changes width.
+- **Softness.** Every draw is multiplied by `0.6 + 0.4 × activity`, or `0.8 + 0.2 × activity` on a device without hover. Activity rises toward 1 while the pointer moves and decays slowly to 0. The whole graph fades in over 0.7 s.
+- **First paint.** `HEAD` starts in the larger free band beside the heading, at 30% to 40% of the card width, and its first sweep runs toward the far side. At the card center it sat behind the clear zone, and the visitor saw almost nothing. A card with no free band keeps the centered start.
+- **Text.** Hashes on `main` commits fade over 2.5 s. Branch names sit at each live branch's head, and the label `HEAD -> main` follows `HEAD`. A click commit shows a dim hash and a joke message. The six branch colors stay.
+- **Label collisions.** Labels have a priority: commit and merge messages, then `HEAD -> main`, then branch names, then hashes. A label fades out within 14 px of a higher label or of the heading text. Labels MUST NOT move to dodge each other, because a label that changes position flickers. A label that does not fit to the right of its dot goes to the left of it. All but the hashes have a dark backing, so a line behind them does not cut the text. `components/splash/label-layout.mjs` holds the fade rule.
+- **Messages and names.** Each list is drawn from a shuffled bag. No item repeats until the list is used up, and no two live branches share a name.
+- **Feedback.** A new commit pops in over 0.18 s with a small overshoot. A click commit and a merge send out one ring over 0.6 s.
+- **Clear zone.** A soft elliptical gradient erases about 90% of the graph behind each heading line (about 80% on a narrow card). The radii scale with the line. The rects are the text boxes, read from a `Range` every frame, because the headings are full-width blocks and the typed subheading changes width.
 
 ### Time and lifecycle
 
@@ -114,8 +120,8 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 
 ### Calls the builder made
 
-- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer. The fade-outs stay.
-- *(builder's call)* Touch uses the same pointer events. The splash sets `touch-action: pan-y pinch-zoom`: a horizontal drag draws, a vertical swipe scrolls the page so the footer stays reachable, and a tap commits. On a phone the idle wanderer runs, so the card is not empty.
+- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer. The fade-outs stay. The commit pop and the rings are off. Once the graph has settled, the canvas is not drawn again until something changes.
+- *(builder's call)* Touch uses the same pointer events. The splash sets `touch-action: pinch-zoom`: a drag in any direction draws, a pinch still zooms, and a tap commits. The layout uses `100svh`, so the homepage fits the visible viewport and the footer needs no scroll. On a phone the idle wanderer runs, so the card is not empty.
 - *(builder's call)* The canvas sits in a wrapper `<div aria-hidden="true">` and is decoration only. Biome rejects `aria-hidden` on the canvas itself. The heading stays the accessible content.
 - *(builder's call)* Branch names, commit messages and colors are constants in `git-graph.mjs`. They do not go into Keystatic content.
 
@@ -127,6 +133,11 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 - When the pointer goes idle, `HEAD`'s next target starts at its last position. No jump larger than one frame of motion occurs.
 - Branches reach `merged`, and the live count never goes above 5.
 - Points and commits older than 6 simulated seconds are removed.
+- `HEAD` starts outside the heading, and the first idle fork waits for the trail.
+- Messages do not repeat within a pass of the list, and live branch names are unique.
+- A branch that reaches the card edge turns back with no sharp corner and stays inside the card.
+
+`test/label-layout.test.mjs` covers the label fade rule.
 
 The owner checks the look by hand in the dev server. The checklist: the trail is smooth, the heading is clear, the graph continues where it was after a tab switch, and it starts fresh after a page change.
 
