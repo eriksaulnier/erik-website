@@ -4,7 +4,9 @@ import {
   BACK_SPEED_CAP,
   commitGitGraph,
   createGitGraph,
+  FIRST_IDLE_FORK_MS,
   LIFE_MS,
+  MAX_IDLE_LIVE,
   MAX_LIVE,
   resizeGitGraph,
   setAvoidRect,
@@ -228,4 +230,42 @@ test('a short card keeps HEAD on screen while avoiding the heading', () => {
     if (x < 0 || x > 700 || y < 0 || y > 230) off++;
   }
   assert.equal(off, 0, `HEAD was off the card for ${off} frames`);
+});
+
+test('HEAD starts in the free band beside the heading, not behind it', () => {
+  const g = createGitGraph({ width: 1300, height: 760, random: seeded(21) });
+  const band = { x: 310, y: 310, w: 680, h: 150 };
+  setAvoidRect(g, band);
+  assert.ok(
+    g.head.y < band.y - 40 || g.head.y > band.y + band.h + 40,
+    `HEAD started at y=${g.head.y}`,
+  );
+  assert.ok(g.head.x > 90 && g.head.x < 1300 - 90);
+  // Later rects (the typed subheading changes width) must not move HEAD again.
+  const placed = { ...g.head };
+  run(g, 0.1);
+  setAvoidRect(g, { ...band, w: 700 });
+  assert.ok(Math.hypot(g.head.x - placed.x, g.head.y - placed.y) < 30);
+});
+
+test('a short card with no free band keeps the centered start', () => {
+  const g = createGitGraph({ width: 700, height: 230, random: seeded(22) });
+  setAvoidRect(g, { x: 150, y: 60, w: 400, h: 110 });
+  assert.deepEqual([g.head.x, g.head.y], [350, 115]);
+});
+
+test('idle forks wait for main to draw a trail, then stay sparse', () => {
+  const g = createGitGraph({ width: 1300, height: 760, random: seeded(23) });
+  run(g, FIRST_IDLE_FORK_MS / 1000 - 0.1);
+  assert.equal(g.branches.length, 0);
+  let most = 0;
+  let forked = false;
+  for (let i = 0; i < 40 * 60; i++) {
+    stepGitGraph(g, FRAME, idle);
+    const live = g.branches.filter((b) => b.state !== 'merged').length;
+    most = Math.max(most, live);
+    forked ||= live > 0;
+  }
+  assert.ok(forked, 'no idle fork in 40 s');
+  assert.ok(most <= MAX_IDLE_LIVE, `${most} live idle branches`);
 });

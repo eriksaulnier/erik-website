@@ -5,6 +5,9 @@
 export const MAX_DT = 0.05;
 export const LIFE_MS = 6000;
 export const MAX_LIVE = 5;
+export const MAX_IDLE_LIVE = 2;
+// The first idle fork waits until main has a trail to fork from.
+export const FIRST_IDLE_FORK_MS = 2400;
 export const BACK_SPEED_CAP = 1400;
 
 const SPRING = 9;
@@ -17,7 +20,7 @@ const AVOID_PAD = 40;
 const AVOID_ROOM = 60;
 const FLICK_SPEED = 1800;
 const FORK_GAP_MS = 450;
-const IDLE_FORK_GAP_MS = 2600;
+const IDLE_FORK_GAP_MS = 3400;
 const FORK_SPEED_CAP = 600;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
@@ -76,6 +79,7 @@ export function createGitGraph({
     floaters: [],
     lastFork: Number.NEGATIVE_INFINITY,
     avoid: null,
+    placed: false,
     colorIndex: 0,
   };
 }
@@ -96,6 +100,21 @@ export function resizeGitGraph(state, width, height) {
 
 export function setAvoidRect(state, rect) {
   state.avoid = rect;
+  if (rect && !state.placed) {
+    state.placed = true;
+    placeHead(state);
+  }
+}
+
+// HEAD starts in the larger free band beside the heading. At the card center it would spend the
+// first seconds behind the heading's clear zone, where the visitor cannot see it.
+function placeHead(state) {
+  const { head, avoid: a, width: w, height: h } = state;
+  const above = a.y - AVOID_PAD;
+  const below = h - (a.y + a.h) - AVOID_PAD;
+  if (Math.max(above, below) < AVOID_ROOM) return;
+  head.x = w * (0.3 + 0.1 * state.random());
+  head.y = above >= below ? a.y / 2 : (a.y + a.h + h) / 2;
 }
 
 const pick = (random, list) => list[Math.floor(random() * list.length)];
@@ -155,7 +174,12 @@ function maybeFork(state, pointer) {
     if (Math.hypot(pointer.vx, pointer.vy) > FLICK_SPEED) {
       fork(state, pointer.vx * 0.4, pointer.vy * 0.4);
     }
-  } else if (!state.reducedMotion && time - state.lastFork > IDLE_FORK_GAP_MS) {
+  } else if (
+    !state.reducedMotion &&
+    time > FIRST_IDLE_FORK_MS &&
+    liveCount < MAX_IDLE_LIVE &&
+    time - state.lastFork > IDLE_FORK_GAP_MS
+  ) {
     const side = random() < 0.5 ? 1 : -1;
     fork(
       state,
@@ -248,8 +272,12 @@ function wander(state, dt) {
     state.ghost = {
       x: head.x,
       y: head.y,
+      // From rest, the first sweep runs along the card toward its far side.
       ang:
-        speed > 5 ? Math.atan2(head.vy, head.vx) : state.random() * Math.PI * 2,
+        speed > 5
+          ? Math.atan2(head.vy, head.vx)
+          : (head.x < state.width / 2 ? 0 : Math.PI) +
+            (state.random() - 0.5) * 0.7,
       seed: state.random() * 100,
     };
   }
