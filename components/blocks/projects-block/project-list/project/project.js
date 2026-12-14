@@ -3,11 +3,13 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 import TagList from '@/components/tag-list';
 import Icon from '@/components/icon';
+import { HOVER_SPRING, useHoverLift } from '@/lib/motion-preference';
 import styles from './project.module.scss';
 
 export default function Project({ data }) {
   const project = data;
   const thumbnail = project.thumbnail;
+  const hoverLift = useHoverLift(4);
 
   return (
     <motion.div
@@ -26,16 +28,22 @@ export default function Project({ data }) {
         <p className={styles.date}>{project.publish_date.slice(0, 4)}</p>
         <motion.h4 className={styles.title}>{project.name}</motion.h4>
       </div>
-      <div className={styles.image}>
-        <Image
-          {...thumbnail}
-          alt={thumbnail.alt || project.name}
-          style={{
-            width: '100%',
-            height: 'auto',
-          }}
-        />
-      </div>
+      {thumbnail?.src && (
+        <motion.div
+          className={styles.image}
+          {...hoverLift}
+          transition={HOVER_SPRING}
+        >
+          <Image
+            {...thumbnail}
+            alt={thumbnail.alt || project.name}
+            style={{
+              width: '100%',
+              height: 'auto',
+            }}
+          />
+        </motion.div>
+      )}
       <div className={styles.content}>
         <p className={styles.description}>{project.description}</p>
 

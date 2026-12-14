@@ -1,0 +1,19 @@
+name: ci
+
+# Same gate as the lefthook hooks: Biome (as `biome ci` runs it in the build) and the tests.
+# Pull requests only, to save Actions minutes.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - run: mise exec -- pnpm install --frozen-lockfile
+      - run: mise run lint
+      - run: mise run test

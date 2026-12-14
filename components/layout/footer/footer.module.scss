@@ -9,40 +9,81 @@
   font-family: $font-heading;
 
   .container {
-    max-width: 1300px;
+    max-width: 1000px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
+    text-align: center;
   }
 
   p {
-    margin: 0.6rem 0;
+    margin: 0.3rem 0;
   }
 
   a:after {
     bottom: 0px;
   }
 
-  .poweredBy {
-    display: none;
+  // Invisible hit areas: the targets are one small line of text, so hovering
+  // near them should count without shifting the layout.
+  .email a::before {
+    content: '';
+    position: absolute;
+    inset: -0.6rem -0.9rem;
+  }
 
-    svg {
-      color: $yellow;
-      vertical-align: middle;
-    }
+  .origin {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    color: rgba($light-2, 0.55);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .originIcon {
+    display: inline-flex;
+  }
+}
+
+@include tablet-up {
+  .footer {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
 @include mobile-up {
   .footer {
     .container {
-      flex-direction: row;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: baseline;
+      column-gap: 1rem;
     }
-    
-    .poweredBy {
-      display: block;
+
+    p {
+      margin: 0.6rem 0;
+    }
+
+    .copyright {
+      justify-self: start;
+      text-align: left;
+    }
+
+    .origin {
+      justify-self: end;
+      text-align: right;
+
+      // Wide layouts only: stacked on a phone, this box would cover taps meant
+      // for the email link, and the lift is off for touch anyway.
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -0.6rem -0.9rem;
+      }
     }
   }
 }

@@ -1,10 +1,8 @@
 import { useEffect } from 'react';
-import { LayoutGroup, AnimatePresence } from 'framer-motion';
+import { LayoutGroup, AnimatePresence, MotionConfig } from 'framer-motion';
 import { Layout } from '@/components/layout';
 import dynamic from 'next/dynamic';
 import '@/styles/globals.scss';
-
-import appConfig from '../content/global.json';
 
 // The condition is a build-time constant, so production bundles drop the import entirely.
 const EditLink =
@@ -74,14 +72,23 @@ export const useNextCssRemovalPrevention = () => {
 
 export default function MyApp({ Component, pageProps, router }) {
   useNextCssRemovalPrevention();
+  // The client-side error fallback renders without getStaticProps, so it has no site config.
+  // scripts/build-sitemap.mjs fails the build if an exported page lost its layout this way.
+  if (!pageProps.site) return <Component {...pageProps} />;
+  // Reduced motion skips transform and layout animations (page slides, the nav highlight) by design.
   return (
-    <LayoutGroup>
-      <Layout appConfig={appConfig} pageTitle={pageProps?.tab_title || null}>
-        <AnimatePresence mode="wait">
-          <Component layout {...pageProps} key={router.asPath} />
-        </AnimatePresence>
-      </Layout>
-      <EditLink />
-    </LayoutGroup>
+    <MotionConfig reducedMotion="user">
+      <LayoutGroup>
+        <Layout
+          appConfig={pageProps.site}
+          pageTitle={pageProps?.tab_title || null}
+        >
+          <AnimatePresence mode="wait">
+            <Component layout {...pageProps} key={router.asPath} />
+          </AnimatePresence>
+        </Layout>
+        <EditLink />
+      </LayoutGroup>
+    </MotionConfig>
   );
 }
