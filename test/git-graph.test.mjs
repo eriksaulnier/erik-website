@@ -9,6 +9,7 @@ import {
   MAX_IDLE_LIVE,
   MAX_LIVE,
   MESSAGES,
+  NAMES,
   pointerActive,
   resizeGitGraph,
   setAvoidRect,
@@ -318,15 +319,17 @@ test('a merge names its branch the way git does', () => {
 });
 
 test('a branch turns back at the card edge without a sharp corner', () => {
-  for (const seed of [41, 42, 43, 44, 45]) {
+  let turnedAtEdge = 0;
+  for (const seed of [41, 42, 43, 44, 45, 46, 47, 48]) {
     const g = createGitGraph({ width: 800, height: 600, random: seeded(seed) });
-    const hold = { x: 700, y: 300, vx: 0, vy: 0, active: true };
+    const hold = { x: 520, y: 300, vx: 0, vy: 0, active: true };
     run(g, 1, hold);
     stepGitGraph(g, FRAME, { ...hold, vx: 2600, vy: 300 });
     const b = g.branches[0];
     assert.ok(b, 'the flick did not fork');
+    const planned = b.outFor;
     let sharpest = 0;
-    for (let i = 0; i < 4 * 60 && b.state !== 'merged'; i++) {
+    for (let i = 0; i < 6 * 60 && b.state !== 'merged'; i++) {
       const before = Math.atan2(b.vy, b.vx);
       stepGitGraph(g, FRAME, hold);
       const turn = Math.atan2(b.vy, b.vx) - before;
@@ -336,10 +339,52 @@ test('a branch turns back at the card edge without a sharp corner', () => {
       );
       assert.ok(b.x >= 0 && b.x <= 800 && b.y >= 0 && b.y <= 600);
     }
+    assert.equal(b.state, 'merged');
+    if (b.outFor < planned) turnedAtEdge++;
     assert.ok(
       sharpest < 0.5,
       `seed ${seed}: turned ${sharpest} rad in a frame`,
     );
+  }
+  assert.ok(turnedAtEdge > 0, 'no seed reached the edge');
+});
+
+test('a flick at a nearby edge forks into the card and does not merge at once', () => {
+  const g = createGitGraph({ width: 800, height: 600, random: seeded(49) });
+  const hold = { x: 760, y: 300, vx: 0, vy: 0, active: true };
+  run(g, 1, hold);
+  stepGitGraph(g, FRAME, { ...hold, vx: 2600, vy: 0 });
+  const b = g.branches[0];
+  assert.ok(b.vx < 0, 'the branch still heads out of the card');
+  run(g, 0.25, hold);
+  assert.notEqual(b.state, 'merged');
+  assert.ok(Math.hypot(b.x - g.head.x, b.y - g.head.y) > 30);
+});
+
+test('a name skipped for a live branch comes back in the same pass', () => {
+  const g = createGitGraph({ width: 800, height: 600, random: seeded(2) });
+  const flick = (i) => ({
+    x: 400 + Math.cos(i / 9) * 250,
+    y: 300 + Math.sin(i / 7) * 200,
+    vx: 2600,
+    vy: 900,
+    active: true,
+  });
+  const names = [];
+  const seen = new Set();
+  for (let i = 0; names.length < NAMES.length * 3 && i < 600 * 60; i++) {
+    stepGitGraph(g, FRAME, flick(i));
+    for (const b of g.branches) {
+      if (!seen.has(b)) {
+        seen.add(b);
+        names.push(b.name);
+      }
+    }
+  }
+  assert.equal(names.length, NAMES.length * 3);
+  for (let pass = 0; pass < 3; pass++) {
+    const used = names.slice(pass * NAMES.length, (pass + 1) * NAMES.length);
+    assert.equal(new Set(used).size, NAMES.length, `pass ${pass}: ${used}`);
   }
 });
 

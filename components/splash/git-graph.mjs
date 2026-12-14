@@ -167,10 +167,14 @@ function branchName(state) {
   const live = new Set(
     state.branches.filter((b) => b.state !== 'merged').map((b) => b.name),
   );
+  const skipped = [];
   let name = draw(state, NAMES);
-  for (let i = 0; i < NAMES.length && live.has(name); i++) {
+  while (live.has(name) && skipped.length < NAMES.length) {
+    skipped.push(name);
     name = draw(state, NAMES);
   }
+  // A name in use goes back under the bag, so it still comes up once in this pass.
+  state.bags.get(NAMES).items.unshift(...skipped);
   return name;
 }
 
@@ -198,6 +202,13 @@ function fork(state, vx, vy) {
   const { head, time, random } = state;
   const speed = Math.hypot(vx, vy);
   const scale = speed > FORK_SPEED_CAP ? FORK_SPEED_CAP / speed : 1;
+  // A fork aimed at a nearby edge would turn back at once and merge where it started. It leaves
+  // on the mirrored heading, into the card.
+  const { width: w, height: h } = state;
+  const nx = head.x + vx * scale * EDGE_LOOKAHEAD_S;
+  const ny = head.y + vy * scale * EDGE_LOOKAHEAD_S;
+  const flipX = nx < EDGE || nx > w - EDGE ? -1 : 1;
+  const flipY = ny < EDGE || ny > h - EDGE ? -1 : 1;
   state.lastFork = time;
   state.main.commits.push({
     x: head.x,
@@ -208,8 +219,8 @@ function fork(state, vx, vy) {
   state.branches.push({
     x: head.x,
     y: head.y,
-    vx: vx * scale,
-    vy: vy * scale,
+    vx: vx * scale * flipX,
+    vy: vy * scale * flipY,
     color: COLORS[state.colorIndex++ % COLORS.length],
     name: branchName(state),
     born: time,

@@ -304,7 +304,9 @@ function drawLabels(ctx, state, soft, heading) {
     const f = floaters[i];
     const age = (time - f.t) / 1000;
     const alpha = Math.min(1, (2.2 - age) / 0.7) * Math.min(1, age * 6) * 0.9;
-    add(f.text, f.x - 12, 12, f.y - age * 18, 12, f.color, alpha, true, f.dim);
+    // Under reduced motion a message fades in place.
+    const rise = state.reducedMotion ? 0 : age * 18;
+    add(f.text, f.x - 12, 12, f.y - rise, 12, f.color, alpha, true, f.dim);
   }
   // After the floaters: the visitor's own commit message outranks the label that follows HEAD.
   add('HEAD -> main', head.x, 12, head.y + 20, 11, '#fff', 0.6);

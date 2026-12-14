@@ -82,6 +82,7 @@ stateDiagram-v2
 ```
 
 - **out:** the branch starts at the flick velocity × 0.4, capped at 600 px/s. It wanders, and its speed eases toward 220 px/s.
+- **Fork at an edge:** a fork aimed at an edge less than 0.35 s away leaves on the mirrored heading, into the card. Otherwise it would turn back at once and merge where it started.
 - **out → back at the edge:** a branch that would cross the 30 px edge margin within 0.35 s starts its return early. It MUST NOT bounce off the edge, because a bounce draws a sharp corner.
 - **back:** the branch steers toward `HEAD`. Its speed rises with time in this state and MUST be capped at 1,400 px/s. The cap and the simulation clock below together prevent the hidden-tab speed-up. A branch that points away from `HEAD` makes a U-turn at 6 rad/s and slows toward 340 px/s while it turns. Blending its velocity instead would pass through zero and draw a spike.
 - **merged:** `main` gets a merge commit filled with the branch color, and the text "Merge branch '<name>'" floats up and fades.
@@ -120,7 +121,7 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 
 ### Calls the builder made
 
-- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer, and it stops 0.25 s after the pointer does, not after the usual 2.5 s. The fade-outs stay. The commit pop and the rings are off. Once the graph has settled, the canvas is not drawn again until something changes.
+- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer, and it stops 0.25 s after the pointer does, not after the usual 2.5 s. The fade-outs stay. The commit pop and the rings are off, and a message fades in place without rising. Once the graph has settled, the canvas is not drawn again until something changes.
 - *(builder's call)* Touch uses the same pointer events. The splash sets `touch-action: pinch-zoom`: a drag in any direction draws, a pinch still zooms, and a tap commits. The layout uses `100svh`, so the homepage fits the visible viewport and the footer needs no scroll. On a phone the idle wanderer runs, so the card is not empty.
 - *(builder's call)* The canvas sits in a wrapper `<div aria-hidden="true">` and is decoration only. Biome rejects `aria-hidden` on the canvas itself. The heading stays the accessible content.
 - *(builder's call)* Branch names, commit messages and colors are constants in `git-graph.mjs`. They do not go into Keystatic content.
