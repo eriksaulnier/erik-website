@@ -8,6 +8,7 @@ import {
   setAvoidRect,
   stepGitGraph,
 } from './git-graph.mjs';
+import { labelAlphas } from './label-layout.mjs';
 import styles from './splash.module.scss';
 
 const BG = '#1e2021';
@@ -15,6 +16,8 @@ const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
 const ACTIVE_MS = 2500;
 const TAP_SLOP = 6;
 const NARROW = 600;
+const INTRO_MS = 700;
+const HASH_S = 2.5;
 
 export default function GitGraph({ clearRefs }) {
   const canvasRef = useRef(null);
@@ -118,7 +121,7 @@ export default function GitGraph({ clearRefs }) {
       drawGitGraph(ctx, state, {
         dpr,
         heading,
-        idleFloor: touchQuery.matches ? 0.8 : 0.5,
+        idleFloor: touchQuery.matches ? 0.8 : 0.6,
       });
       frame = requestAnimationFrame(loop);
     };
@@ -150,11 +153,19 @@ export default function GitGraph({ clearRefs }) {
   );
 }
 
+// The headings are blocks as wide as the card. A range gives the box of the text alone, so the
+// graph and its labels keep the free space beside a short line.
+function textRect(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  return range.getBoundingClientRect();
+}
+
 function cardRects(card, refs) {
   const base = card.getBoundingClientRect();
   return (refs || [])
-    .map((ref) => ref?.current?.getBoundingClientRect())
-    .filter(Boolean)
+    .map((ref) => ref?.current && textRect(ref.current))
+    .filter((r) => r && r.width > 0)
     .map((r) => ({
       x: r.left - base.left,
       y: r.top - base.top,
@@ -172,15 +183,20 @@ function unionRect(rects) {
   return { x, y, w, h };
 }
 
-// Keeps a label inside the card, so names near the right edge are not cut off.
-function fitText(ctx, text, x, y, width) {
-  const max = width - ctx.measureText(text).width - 4;
-  ctx.fillText(text, Math.max(4, Math.min(x, max)), y);
+// The labels use one monospace stack, so one measured character gives every label's width.
+const charWidths = new Map();
+function charWidth(ctx, size) {
+  if (!charWidths.has(size)) {
+    ctx.font = `${size}px ${MONO}`;
+    charWidths.set(size, ctx.measureText('0').width);
+  }
+  return charWidths.get(size);
 }
 
 function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
-  const { time, main, branches, floaters, width } = state;
-  const soft = idleFloor + (1 - idleFloor) * state.activity;
+  const { time, main, branches, width } = state;
+  const intro = Math.min(1, time / INTRO_MS);
+  const soft = (idleFloor + (1 - idleFloor) * state.activity) * intro;
   const fade = (t) => Math.max(0, 1 - (time - t) / LIFE_MS) ** 0.6;
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -190,15 +206,10 @@ function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
   for (const b of branches) drawPath(ctx, b.pts, b.color, fade, soft);
   drawPath(ctx, main.pts, main.color, fade, soft);
   for (const b of branches) {
-    for (const c of b.commits) {
-      drawCommit(ctx, c, b.color, fade, soft, time, width);
-    }
+    for (const c of b.commits) drawCommit(ctx, c, b.color, fade, soft);
   }
-  for (const c of main.commits) {
-    drawCommit(ctx, c, main.color, fade, soft, time, width, true);
-  }
+  for (const c of main.commits) drawCommit(ctx, c, main.color, fade, soft);
 
-  ctx.font = `11px ${MONO}`;
   for (const b of branches) {
     if (b.state === 'merged') continue;
     ctx.globalAlpha = soft;
@@ -206,8 +217,6 @@ function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
     ctx.beginPath();
     ctx.arc(b.x, b.y, 3, 0, Math.PI * 2);
     ctx.fill();
-    ctx.globalAlpha = 0.7 * soft;
-    fitText(ctx, b.name, b.x + 9, b.y - 9, width);
   }
   const { head } = state;
   ctx.globalAlpha = soft;
@@ -219,21 +228,74 @@ function drawGitGraph(ctx, state, { dpr, heading, idleFloor }) {
   ctx.beginPath();
   ctx.arc(head.x, head.y, 2.5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.globalAlpha = 0.55 * soft;
-  ctx.fillStyle = '#fff';
-  fitText(ctx, 'HEAD -> main', head.x + 12, head.y + 20, width);
 
-  ctx.font = `12px ${MONO}`;
-  for (const f of floaters) {
-    const age = (time - f.t) / 1000;
-    ctx.globalAlpha =
-      Math.min(1, (2.2 - age) / 0.7) * Math.min(1, age * 6) * 0.85 * soft;
-    ctx.fillStyle = f.color;
-    fitText(ctx, f.text, f.x, f.y - age * 18, width);
-  }
+  drawLabels(ctx, state, soft, heading);
   ctx.globalAlpha = 1;
 
   if (heading) clearZone(ctx, heading, width < NARROW);
+}
+
+// Labels in priority order. A label fades out where it would sit on a higher one or on the heading.
+function drawLabels(ctx, state, soft, heading) {
+  const { time, head, main, branches, floaters, width } = state;
+  const labels = [];
+  const add = (text, x, y, size, color, alpha, backed = true) => {
+    if (alpha <= 0) return;
+    const w = text.length * charWidth(ctx, size);
+    // Keeps a label inside the card, so names near the right edge are not cut off.
+    const left = Math.max(4, Math.min(x, width - w - 4));
+    labels.push({
+      text,
+      size,
+      color,
+      alpha,
+      backed,
+      x: left,
+      y: y - size,
+      w,
+      h: size,
+    });
+  };
+
+  for (let i = floaters.length - 1; i >= 0; i--) {
+    const f = floaters[i];
+    const age = (time - f.t) / 1000;
+    const alpha = Math.min(1, (2.2 - age) / 0.7) * Math.min(1, age * 6) * 0.9;
+    add(f.text, f.x, f.y - age * 18, 12, f.color, alpha);
+  }
+  // After the floaters: the visitor's own commit message outranks the label that follows HEAD.
+  add('HEAD -> main', head.x + 12, head.y + 20, 11, '#fff', 0.6);
+  for (const b of branches) {
+    if (b.state !== 'merged') add(b.name, b.x + 9, b.y - 9, 11, b.color, 0.75);
+  }
+  for (let i = main.commits.length - 1; i >= 0; i--) {
+    const c = main.commits[i];
+    const age = (time - c.t) / 1000;
+    if (age >= HASH_S) break;
+    // A click commit shows its hash in the floater.
+    if (!c.hash || c.big) continue;
+    add(c.hash, c.x + 9, c.y + 4, 10, '#fff', 0.5 * (1 - age / HASH_S), false);
+  }
+
+  const alphas = labelAlphas(labels, heading);
+  let font = 0;
+  for (let i = 0; i < labels.length; i++) {
+    const l = labels[i];
+    const alpha = l.alpha * alphas[i] * soft;
+    if (alpha < 0.01) continue;
+    if (l.size !== font) {
+      font = l.size;
+      ctx.font = `${font}px ${MONO}`;
+    }
+    if (l.backed) {
+      ctx.globalAlpha = Math.min(1, alpha * 1.2) * 0.8;
+      ctx.fillStyle = BG;
+      ctx.fillRect(l.x - 3, l.y, l.w + 6, l.size + 4);
+    }
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = l.color;
+    ctx.fillText(l.text, l.x, l.y + l.size);
+  }
 }
 
 // Quadratic curves through the midpoints, so the sampled trail reads as one smooth stroke.
@@ -266,7 +328,7 @@ function drawPath(ctx, pts, color, fade, soft) {
   ctx.globalAlpha = 1;
 }
 
-function drawCommit(ctx, c, color, fade, soft, time, width, withHash = false) {
+function drawCommit(ctx, c, color, fade, soft) {
   const alpha = fade(c.t) * 0.85 * soft;
   if (alpha <= 0) return;
   ctx.globalAlpha = alpha;
@@ -277,13 +339,6 @@ function drawCommit(ctx, c, color, fade, soft, time, width, withHash = false) {
   ctx.strokeStyle = c.merge ? '#fff' : color;
   ctx.lineWidth = 1.75;
   ctx.stroke();
-  const age = (time - c.t) / 1000;
-  if (withHash && c.hash && age < 2) {
-    ctx.globalAlpha = alpha * 0.5 * (1 - age / 2);
-    ctx.fillStyle = '#fff';
-    ctx.font = `10px ${MONO}`;
-    fitText(ctx, c.hash, c.x + 9, c.y + 4, width);
-  }
   ctx.globalAlpha = 1;
 }
 
@@ -295,8 +350,8 @@ function clearZone(ctx, { x, y, w, h }, narrow) {
   ctx.translate(x + w / 2, y + h / 2);
   ctx.scale(w / 2 + (narrow ? 24 : 70), h / 2 + (narrow ? 36 : 60));
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-  g.addColorStop(0, `rgba(0,0,0,${narrow ? 0.7 : 0.85})`);
-  g.addColorStop(0.7, `rgba(0,0,0,${narrow ? 0.6 : 0.75})`);
+  g.addColorStop(0, `rgba(0,0,0,${narrow ? 0.82 : 0.9})`);
+  g.addColorStop(0.7, `rgba(0,0,0,${narrow ? 0.72 : 0.8})`);
   g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g;
   ctx.fillRect(-1, -1, 2, 2);
