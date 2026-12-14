@@ -4,6 +4,7 @@ import {
   createGitGraph,
   LIFE_MS,
   MAX_DT,
+  pointerActive,
   resizeGitGraph,
   setAvoidRect,
   stepGitGraph,
@@ -13,7 +14,6 @@ import styles from './splash.module.scss';
 
 const BG = '#1e2021';
 const MONO = 'ui-monospace, SFMono-Regular, Menlo, monospace';
-const ACTIVE_MS = 2500;
 const TAP_SLOP = 6;
 const NARROW = 600;
 const INTRO_MS = 700;
@@ -37,6 +37,7 @@ export default function GitGraph({ clearRefs }) {
     // Without hover the graph is idle most of the time, so it must not sit at half strength.
     const touchQuery = window.matchMedia('(hover: none)');
     let dpr = 1;
+    let drawnStill = null;
     const state = createGitGraph({
       width: card.clientWidth,
       height: card.clientHeight,
@@ -47,7 +48,6 @@ export default function GitGraph({ clearRefs }) {
     let lastMove = Number.NEGATIVE_INFINITY;
     let lastEvent = 0;
     let press = null;
-    let drawnStill = null;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -56,6 +56,8 @@ export default function GitGraph({ clearRefs }) {
       canvas.width = Math.ceil(w * dpr);
       canvas.height = Math.ceil(h * dpr);
       resizeGitGraph(state, w, h);
+      // Setting the canvas size clears it, even to the same size.
+      drawnStill = null;
     };
     resize();
     const observer = new ResizeObserver(resize);
@@ -119,7 +121,11 @@ export default function GitGraph({ clearRefs }) {
       const decay = Math.exp(-dt * 6);
       pointer.vx *= decay;
       pointer.vy *= decay;
-      pointer.active = inside && performance.now() - lastMove < ACTIVE_MS;
+      pointer.active = pointerActive(
+        state,
+        inside,
+        performance.now() - lastMove,
+      );
       const zones = cardRects(card, clearRefsRef.current);
       const heading = unionRect(zones);
       setAvoidRect(state, heading);

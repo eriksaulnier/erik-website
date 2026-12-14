@@ -110,6 +110,13 @@ const clampInto = (p, w, h) => {
   p.y = Math.min(Math.max(p.y, 0), h);
 };
 
+// HEAD keeps following a pointer that has just stopped, so a pause does not hand the graph to the
+// idle wanderer. Under reduced motion that grace is short: branches must not keep moving after
+// the visitor has stopped.
+export function pointerActive(state, inside, sinceMoveMs) {
+  return inside && sinceMoveMs < (state.reducedMotion ? 250 : 2500);
+}
+
 export function resizeGitGraph(state, width, height) {
   state.width = width;
   state.height = height;

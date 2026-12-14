@@ -9,6 +9,7 @@ import {
   MAX_IDLE_LIVE,
   MAX_LIVE,
   MESSAGES,
+  pointerActive,
   resizeGitGraph,
   setAvoidRect,
   stepGitGraph,
@@ -373,4 +374,22 @@ test('reduced motion: an idle graph leaves no trail to redraw', () => {
   }
   assert.equal(drawable, 0);
   assert.ok(g.main.pts.length <= 1);
+});
+
+test('the pointer stays active for a moment after it stops', () => {
+  const g = createGitGraph({ width: 800, height: 600, random: seeded(61) });
+  assert.equal(pointerActive(g, true, 2000), true);
+  assert.equal(pointerActive(g, true, 3000), false);
+  assert.equal(pointerActive(g, false, 10), false);
+});
+
+test('reduced motion: the graph stops as soon as the pointer does', () => {
+  const g = createGitGraph({
+    width: 800,
+    height: 600,
+    random: seeded(62),
+    reducedMotion: true,
+  });
+  assert.equal(pointerActive(g, true, 100), true);
+  assert.equal(pointerActive(g, true, 400), false);
 });

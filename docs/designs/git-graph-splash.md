@@ -120,7 +120,7 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 
 ### Calls the builder made
 
-- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer. The fade-outs stay. The commit pop and the rings are off. Once the graph has settled, the canvas is not drawn again until something changes.
+- *(builder's call)* With `prefers-reduced-motion: reduce`, the idle wanderer and its automatic forks are off. The graph moves only while the visitor moves the pointer, and it stops 0.25 s after the pointer does, not after the usual 2.5 s. The fade-outs stay. The commit pop and the rings are off. Once the graph has settled, the canvas is not drawn again until something changes.
 - *(builder's call)* Touch uses the same pointer events. The splash sets `touch-action: pinch-zoom`: a drag in any direction draws, a pinch still zooms, and a tap commits. The layout uses `100svh`, so the homepage fits the visible viewport and the footer needs no scroll. On a phone the idle wanderer runs, so the card is not empty.
 - *(builder's call)* The canvas sits in a wrapper `<div aria-hidden="true">` and is decoration only. Biome rejects `aria-hidden` on the canvas itself. The heading stays the accessible content.
 - *(builder's call)* Branch names, commit messages and colors are constants in `git-graph.mjs`. They do not go into Keystatic content.
