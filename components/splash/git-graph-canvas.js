@@ -45,6 +45,7 @@ export default function GitGraph({ clearRefs }) {
     let lastMove = Number.NEGATIVE_INFINITY;
     let lastEvent = 0;
     let press = null;
+    let drawnStill = null;
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -121,12 +122,19 @@ export default function GitGraph({ clearRefs }) {
       const heading = unionRect(zones);
       setAvoidRect(state, heading);
       stepGitGraph(state, dt, pointer);
-      drawGitGraph(ctx, state, {
-        dpr,
-        heading,
-        zones,
-        idleFloor: touchQuery.matches ? 0.8 : 0.6,
-      });
+      // Under reduced motion the settled graph does not change, so the frame is not drawn again.
+      const still = isStill(state, pointer)
+        ? `${canvas.width},${canvas.height},${zones.map((z) => [z.x, z.y, z.w, z.h].map(Math.round))}`
+        : null;
+      if (still === null || still !== drawnStill) {
+        drawGitGraph(ctx, state, {
+          dpr,
+          heading,
+          zones,
+          idleFloor: touchQuery.matches ? 0.8 : 0.6,
+        });
+      }
+      drawnStill = still;
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);
@@ -163,6 +171,19 @@ function textRect(el) {
   const range = document.createRange();
   range.selectNodeContents(el);
   return range.getBoundingClientRect();
+}
+
+function isStill(state, pointer) {
+  return (
+    state.reducedMotion &&
+    !pointer.active &&
+    state.time > INTRO_MS &&
+    state.activity < 0.001 &&
+    state.floaters.length === 0 &&
+    state.main.pts.length === 0 &&
+    state.main.commits.length === 0 &&
+    state.branches.every((b) => b.pts.length === 0 && b.commits.length === 0)
+  );
 }
 
 function cardRects(card, refs) {
@@ -245,13 +266,16 @@ function drawGitGraph(ctx, state, { dpr, heading, zones, idleFloor }) {
 
 // Labels in priority order. A label fades out where it would sit on a higher one or on the heading.
 function drawLabels(ctx, state, soft, heading) {
-  const { time, head, main, branches, floaters, width } = state;
+  const { time, head, main, branches, floaters, width, height } = state;
   const labels = [];
-  const add = (text, x, y, size, color, alpha, backed = true, dim = 0) => {
+  const add = (text, ax, dx, y, size, color, alpha, backed = true, dim = 0) => {
     if (alpha <= 0) return;
     const w = text.length * charWidth(ctx, size);
-    // Keeps a label inside the card, so names near the right edge are not cut off.
+    // A label that does not fit to the right of its anchor goes to the left of it. Clamping it
+    // into the card would put it on top of its own dot.
+    const x = ax + dx + w > width - 4 ? ax - dx - w : ax + dx;
     const left = Math.max(4, Math.min(x, width - w - 4));
+    const top = Math.max(4, Math.min(y - size, height - size - 8));
     labels.push({
       text,
       size,
@@ -260,7 +284,7 @@ function drawLabels(ctx, state, soft, heading) {
       backed,
       dim,
       x: left,
-      y: y - size,
+      y: top,
       w,
       h: size,
     });
@@ -270,12 +294,12 @@ function drawLabels(ctx, state, soft, heading) {
     const f = floaters[i];
     const age = (time - f.t) / 1000;
     const alpha = Math.min(1, (2.2 - age) / 0.7) * Math.min(1, age * 6) * 0.9;
-    add(f.text, f.x, f.y - age * 18, 12, f.color, alpha, true, f.dim);
+    add(f.text, f.x - 12, 12, f.y - age * 18, 12, f.color, alpha, true, f.dim);
   }
   // After the floaters: the visitor's own commit message outranks the label that follows HEAD.
-  add('HEAD -> main', head.x + 12, head.y + 20, 11, '#fff', 0.6);
+  add('HEAD -> main', head.x, 12, head.y + 20, 11, '#fff', 0.6);
   for (const b of branches) {
-    if (b.state !== 'merged') add(b.name, b.x + 9, b.y - 9, 11, b.color, 0.75);
+    if (b.state !== 'merged') add(b.name, b.x, 9, b.y - 9, 11, b.color, 0.75);
   }
   for (let i = main.commits.length - 1; i >= 0; i--) {
     const c = main.commits[i];
@@ -283,7 +307,7 @@ function drawLabels(ctx, state, soft, heading) {
     if (age >= HASH_S) break;
     // A click commit shows its hash in the floater.
     if (!c.hash || c.big) continue;
-    add(c.hash, c.x + 9, c.y + 4, 10, '#fff', 0.5 * (1 - age / HASH_S), false);
+    add(c.hash, c.x, 9, c.y + 4, 10, '#fff', 0.5 * (1 - age / HASH_S), false);
   }
 
   const alphas = labelAlphas(labels, heading);
