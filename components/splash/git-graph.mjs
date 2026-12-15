@@ -34,6 +34,7 @@ const MAX_SWING = 0.3;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
 const EDGE = 30;
+const EDGE_SOFT = 140;
 // An outbound branch starts its return this long before it would cross the edge margin.
 const EDGE_LOOKAHEAD_S = 0.35;
 const U_TURN_RATE = 6;
@@ -311,15 +312,23 @@ function moveBranch(state, b, dt) {
     // A branch that still chases HEAD after a while gives its lane up and flies straight at it.
     const keep = Math.min(1, Math.max(0, LANE_S + 1 - (age - b.outFor)));
     const offset = (LANE_OFFSET * near * keep * b.lane) / d;
-    const dx = hx + hy * offset;
-    const dy = hy - hx * offset;
+    // The aim stays in the card. Beside a HEAD at the edge it would lead the branch into the edge,
+    // where the clamp draws it as a flat line along the border.
+    const { width: w, height: h } = state;
+    const dx = Math.min(Math.max(b.x + hx + hy * offset, EDGE), w - EDGE) - b.x;
+    const dy = Math.min(Math.max(b.y + hy - hx * offset, EDGE), h - EDGE) - b.y;
     const aim = Math.hypot(dx, dy) || 1;
     const want = Math.min(BACK_SPEED_CAP, 340 + (age - b.outFor) * 500);
     const off = Math.atan2(b.vx * dy - b.vy * dx, b.vx * dx + b.vy * dy);
     if (Math.abs(off) > 2) {
       // Blending a velocity that points away from HEAD passes through zero and draws a spike.
       // The branch makes a U-turn until HEAD is roughly ahead.
-      const turn = Math.sign(off || 1) * U_TURN_RATE * dt;
+      // Near an edge it turns toward the inside of the card, whichever side HEAD is on.
+      const near = (gap) => Math.max(0, 1 - gap / EDGE_SOFT);
+      const nx = near(b.x) - near(w - b.x);
+      const ny = near(b.y) - near(h - b.y);
+      const inward = Math.sign(b.vx * ny - b.vy * nx);
+      const turn = (inward || Math.sign(off || 1)) * U_TURN_RATE * dt;
       const c = Math.cos(turn);
       const s = Math.sin(turn);
       // It slows down as it turns, or a fast branch circles HEAD in a wide orbit.
