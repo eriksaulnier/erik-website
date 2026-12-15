@@ -60,7 +60,20 @@ export default function GitGraph({ clearRefs }) {
       drawnStill = null;
     };
     resize();
-    const observer = new ResizeObserver(resize);
+    const paint = (zones) => {
+      drawGitGraph(ctx, state, {
+        dpr,
+        heading: unionRect(zones),
+        zones,
+        idleFloor: touchQuery.matches ? 0.8 : 0.6,
+      });
+    };
+    // The observer runs after the frame is drawn and before it is shown. A card that changes
+    // width on every frame would show the cleared canvas each time, so the resize draws it again.
+    const observer = new ResizeObserver(() => {
+      resize();
+      paint(cardRects(card, clearRefsRef.current));
+    });
     observer.observe(card);
 
     const local = (e) => {
@@ -135,12 +148,7 @@ export default function GitGraph({ clearRefs }) {
         ? `${canvas.width},${canvas.height},${zones.map((z) => [z.x, z.y, z.w, z.h].map(Math.round))}`
         : null;
       if (still === null || still !== drawnStill) {
-        drawGitGraph(ctx, state, {
-          dpr,
-          heading,
-          zones,
-          idleFloor: touchQuery.matches ? 0.8 : 0.6,
-        });
+        paint(zones);
       }
       drawnStill = still;
       frame = requestAnimationFrame(loop);
