@@ -33,6 +33,7 @@ const LANE_S = 2;
 const MAX_SWING = 0.3;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
+const MERGE_REACH_S = 0.02;
 const EDGE = 30;
 const EDGE_SOFT = 140;
 // An outbound branch starts its return this long before it would cross the edge margin.
@@ -315,8 +316,11 @@ function moveBranch(state, b, dt) {
     // The aim stays in the card. Beside a HEAD at the edge it would lead the branch into the edge,
     // where the clamp draws it as a flat line along the border.
     const { width: w, height: h } = state;
-    const dx = Math.min(Math.max(b.x + hx + hy * offset, EDGE), w - EDGE) - b.x;
-    const dy = Math.min(Math.max(b.y + hy - hx * offset, EDGE), h - EDGE) - b.y;
+    // The bounds reach out to a HEAD that sits at the edge, or the branch could never merge.
+    const into = (v, at, size) =>
+      Math.min(Math.max(v, Math.min(EDGE, at)), Math.max(size - EDGE, at));
+    const dx = into(b.x + hx + hy * offset, head.x, w) - b.x;
+    const dy = into(b.y + hy - hx * offset, head.y, h) - b.y;
     const aim = Math.hypot(dx, dy) || 1;
     const want = Math.min(BACK_SPEED_CAP, 340 + (age - b.outFor) * 500);
     const off = Math.atan2(b.vx * dy - b.vy * dx, b.vx * dx + b.vy * dy);
@@ -366,9 +370,10 @@ function moveBranch(state, b, dt) {
     const along =
       ((head.x - ox) * sx + (head.y - oy) * sy) / (sx * sx + sy * sy || 1);
     const t = Math.max(0, Math.min(1, along));
-    if (
-      Math.hypot(ox + sx * t - head.x, oy + sy * t - head.y) < MERGE_DISTANCE
-    ) {
+    // A fast branch that just misses HEAD overshoots into the card edge behind it, so the catch
+    // distance grows with the speed.
+    const reach = MERGE_DISTANCE + Math.hypot(b.vx, b.vy) * MERGE_REACH_S;
+    if (Math.hypot(ox + sx * t - head.x, oy + sy * t - head.y) < reach) {
       merge(state, b);
       return;
     }
