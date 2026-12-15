@@ -36,6 +36,7 @@ const MERGE_DISTANCE = 16;
 const MERGE_REACH_S = 0.02;
 const EDGE = 30;
 const EDGE_SOFT = 140;
+const EDGE_BIAS = 200;
 // An outbound branch starts its return this long before it would cross the edge margin.
 const EDGE_LOOKAHEAD_S = 0.35;
 const U_TURN_RATE = 6;
@@ -319,8 +320,17 @@ function moveBranch(state, b, dt) {
     // The bounds reach out to a HEAD that sits at the edge, or the branch could never merge.
     const into = (v, at, size) =>
       Math.min(Math.max(v, Math.min(EDGE, at)), Math.max(size - EDGE, at));
-    const dx = into(b.x + hx + hy * offset, head.x, w) - b.x;
-    const dy = into(b.y + hy - hx * offset, head.y, h) - b.y;
+    // A branch that chases a fast HEAD along an edge cuts the corner into the border. The nearer
+    // it is to an edge than HEAD is, the further inside it aims.
+    const soft = (gap) => Math.max(0, 1 - gap / EDGE_SOFT);
+    const inside = (at, to, size) =>
+      (Math.max(0, soft(at) - soft(to)) -
+        Math.max(0, soft(size - at) - soft(size - to))) *
+      EDGE_BIAS;
+    const dx =
+      into(b.x + hx + hy * offset, head.x, w) - b.x + inside(b.x, head.x, w);
+    const dy =
+      into(b.y + hy - hx * offset, head.y, h) - b.y + inside(b.y, head.y, h);
     const aim = Math.hypot(dx, dy) || 1;
     const want = Math.min(BACK_SPEED_CAP, 340 + (age - b.outFor) * 500);
     const off = Math.atan2(b.vx * dy - b.vy * dx, b.vx * dx + b.vy * dy);
