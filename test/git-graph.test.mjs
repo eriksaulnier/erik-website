@@ -517,3 +517,34 @@ test('branches on opposite sides return to HEAD in separate lanes', () => {
   assert.equal(a.state, 'merged');
   assert.equal(twin.state, 'merged');
 });
+
+test('a branch merges at 20 fps on a phone-width card', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const g = createGitGraph({ width: 358, height: 709, random: seeded(seed) });
+    const hold = { x: 179, y: 354, vx: 0, vy: 0, active: true };
+    for (let i = 0; i < 20; i++) stepGitGraph(g, 0.05, hold);
+    stepGitGraph(g, 0.05, { ...hold, vx: 2600, vy: 0 });
+    const b = g.branches[0];
+    assert.ok(b, 'the flick did not fork');
+    for (let i = 0; i < 20 * 12 && b.state !== 'merged'; i++) {
+      stepGitGraph(g, 0.05, hold);
+    }
+    assert.equal(b.state, 'merged', `seed ${seed}: no merge in 12 s`);
+  }
+});
+
+test('idle branches keep merging at 20 fps', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const g = createGitGraph({ width: 358, height: 709, random: seeded(seed) });
+    const born = new Map();
+    let worst = 0;
+    for (let i = 0; i < 20 * 120; i++) {
+      stepGitGraph(g, 0.05, idle);
+      for (const b of g.branches) {
+        if (!born.has(b)) born.set(b, i);
+        if (b.state !== 'merged') worst = Math.max(worst, i - born.get(b));
+      }
+    }
+    assert.ok(worst < 20 * 15, `seed ${seed}: a branch lived ${worst / 20} s`);
+  }
+});

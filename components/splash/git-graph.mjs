@@ -334,29 +334,11 @@ function moveBranch(state, b, dt) {
       const vy = b.vy + ((dy / aim) * want - b.vy) * k;
       // A slow branch that blends toward a fast aim can swing round in one frame.
       const swing = Math.atan2(b.vx * vy - b.vy * vx, b.vx * vx + b.vy * vy);
-      const fix = Math.max(-MAX_SWING, Math.min(MAX_SWING, swing)) - swing;
+      // The limit goes with the lane. At a low frame rate it would hold a branch in orbit.
+      const most = keep > 0 ? MAX_SWING : Math.PI;
+      const fix = Math.max(-most, Math.min(most, swing)) - swing;
       b.vx = vx * Math.cos(fix) - vy * Math.sin(fix);
       b.vy = vx * Math.sin(fix) + vy * Math.cos(fix);
-    }
-    // A branch that turns back right after its fork is still at HEAD. It must fly a loop first.
-    if (d < MERGE_DISTANCE && age > MIN_BRANCH_S) {
-      b.state = 'merged';
-      addPoint(b, head.x, head.y, time);
-      state.main.commits.push({
-        x: head.x,
-        y: head.y,
-        t: time,
-        merge: true,
-        color: b.color,
-      });
-      state.floaters.push({
-        x: head.x + 12,
-        y: head.y - 12,
-        t: time,
-        text: `Merge branch '${b.name}'`,
-        color: b.color,
-      });
-      return;
     }
   }
   const ox = b.x;
@@ -364,12 +346,48 @@ function moveBranch(state, b, dt) {
   b.x += b.vx * dt;
   b.y += b.vy * dt;
   clampInto(b, state.width, state.height);
+  // A branch that turns back right after its fork is still at HEAD. It must fly a loop first.
+  if (b.state === 'back' && age > MIN_BRANCH_S) {
+    // A fast branch covers more than the merge distance in one frame, so the whole step counts.
+    // A branch that steps over HEAD would circle back at a higher speed and miss again.
+    const sx = b.x - ox;
+    const sy = b.y - oy;
+    const along =
+      ((head.x - ox) * sx + (head.y - oy) * sy) / (sx * sx + sy * sy || 1);
+    const t = Math.max(0, Math.min(1, along));
+    if (
+      Math.hypot(ox + sx * t - head.x, oy + sy * t - head.y) < MERGE_DISTANCE
+    ) {
+      merge(state, b);
+      return;
+    }
+  }
   b.dist += Math.hypot(b.x - ox, b.y - oy);
   addPoint(b, b.x, b.y, time);
   if (b.dist > BRANCH_COMMIT_SPACING) {
     b.dist = 0;
     b.commits.push({ x: b.x, y: b.y, t: time });
   }
+}
+
+function merge(state, b) {
+  const { head, time } = state;
+  b.state = 'merged';
+  addPoint(b, head.x, head.y, time);
+  state.main.commits.push({
+    x: head.x,
+    y: head.y,
+    t: time,
+    merge: true,
+    color: b.color,
+  });
+  state.floaters.push({
+    x: head.x + 12,
+    y: head.y - 12,
+    t: time,
+    text: `Merge branch '${b.name}'`,
+    color: b.color,
+  });
 }
 
 function hash(random) {

@@ -86,8 +86,8 @@ stateDiagram-v2
 - **Fork angle:** a flick runs along `main`, so a branch on the same heading would be drawn on top of it. A flick fork leaves 0.6 rad off the flick, on alternating sides. That side is the branch's lane.
 - **out → back at the edge:** a branch that would cross the 30 px edge margin within 0.35 s starts its return early. It MUST NOT bounce off the edge, because a bounce draws a sharp corner.
 - **back:** the branch steers toward `HEAD`. Its speed rises with time in this state and MUST be capped at 1,400 px/s. The cap and the simulation clock below together prevent the hidden-tab speed-up. A branch that points away from `HEAD` makes a U-turn at 6 rad/s and slows toward 340 px/s while it turns. Blending its velocity instead would pass through zero and draw a spike.
-- **Return lanes:** a returning branch aims up to 70 px beside `HEAD`, on its lane's side, so branches do not share one approach line. The offset fades out within 320 px of `HEAD` and is gone at 120 px, where the branch steers harder to merge. A branch that still chases `HEAD` 3 s after it turned back gives its lane up and flies straight at it. One frame MUST NOT turn a returning branch more than 0.3 rad.
-- **merged:** a branch merges only after it has lived 0.3 s, so a branch that turns back right after its fork flies a loop first. `main` gets a merge commit filled with the branch color, and the text "Merge branch '<name>'" floats up and fades.
+- **Return lanes:** a returning branch aims up to 70 px beside `HEAD`, on its lane's side, so branches do not share one approach line. The offset fades out within 320 px of `HEAD` and is gone at 120 px, where the branch steers harder to merge. A branch that still chases `HEAD` 3 s after it turned back gives its lane up and flies straight at it. While a branch keeps its lane, one frame MUST NOT turn it more than 0.3 rad.
+- **merged:** a branch merges only after it has lived 0.3 s, so a branch that turns back right after its fork flies a loop first. The merge test covers the whole step of a frame, not only its end point: a fast branch moves more than the 16 px merge distance in one frame, and one that steps over `HEAD` would circle back faster and miss again. `main` gets a merge commit filled with the branch color, and the text "Merge branch '<name>'" floats up and fades.
 - At most 5 branches live at once, and forks are at least 450 ms apart.
 - **Idle forks** start 2.4 s after the page loads, so `main` has a trail to fork from. Idle keeps at most 2 live branches.
 
@@ -140,6 +140,7 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 - Messages do not repeat within a pass of the list, live branch names are unique, and names are used evenly.
 - A flick on a phone-width card, or at a nearby edge, forks a branch that does not merge at once.
 - A flick fork leaves `main` at an angle on alternating sides, and branches on opposite sides return in separate lanes.
+- Branches still merge at 20 fps, after a flick and while idle.
 - A branch that reaches the card edge turns back with no sharp corner and stays inside the card.
 
 `test/label-layout.test.mjs` covers the label fade rule.
