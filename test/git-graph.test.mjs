@@ -589,6 +589,7 @@ test('returning branches do not run along the card edge', () => {
   let frames = 0;
   for (let seed = 1; seed <= 12; seed++) {
     const g = createGitGraph({ width: w, height: h, random: seeded(seed) });
+    const runs = new Map();
     for (let i = 0; i < 60 * 60; i++) {
       const t = i / 60;
       const flick = i % 70 < 3 ? 2400 : 0;
@@ -599,16 +600,50 @@ test('returning branches do not run along the card edge', () => {
         vy: flick * Math.sin(seed + i),
         active: true,
       });
+      const inside =
+        Math.min(g.head.x, g.head.y, w - g.head.x, h - g.head.y) > 40;
       for (const b of g.branches) {
         if (b.state === 'merged') continue;
         frames++;
-        if (b.x <= 0 || b.y <= 0 || b.x >= w || b.y >= h) onEdge++;
+        const on = b.x <= 0 || b.y <= 0 || b.x >= w || b.y >= h;
+        if (on) onEdge++;
+        const run = on ? (runs.get(b) ?? 0) + 1 : 0;
+        runs.set(b, run);
+        assert.ok(
+          run < 6 || !inside,
+          `seed ${seed}, frame ${i}: a branch ran along the edge`,
+        );
       }
     }
   }
   assert.ok(frames > 20000, `only ${frames} branch frames`);
   assert.ok(
-    onEdge / frames < 0.003,
+    onEdge / frames < 0.001,
     `${onEdge} of ${frames} branch frames were on the edge`,
   );
+});
+
+test('a branch merges into a HEAD that sits at the card edge', () => {
+  for (const seed of [15, 16, 17, 18]) {
+    for (const [x, y, vx, vy] of [
+      [2, 80, 0, -2500],
+      [328, 300, 2500, 0],
+      [165, 598, 1800, 1800],
+    ]) {
+      const g = createGitGraph({
+        width: 330,
+        height: 600,
+        random: seeded(seed),
+      });
+      const hold = { x, y, vx: 0, vy: 0, active: true };
+      run(g, 1, hold);
+      stepGitGraph(g, FRAME, { ...hold, vx, vy });
+      const b = g.branches[0];
+      assert.ok(b, 'the flick did not fork');
+      for (let i = 0; i < 12 * 60 && b.state !== 'merged'; i++) {
+        stepGitGraph(g, FRAME, hold);
+      }
+      assert.equal(b.state, 'merged', `seed ${seed} at ${x},${y}: no merge`);
+    }
+  }
 });
