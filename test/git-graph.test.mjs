@@ -581,3 +581,34 @@ test('idle drift returns to the middle band from the edge of a wide card', () =>
   assert.ok(g.head.x < 1600, `HEAD is still at x=${g.head.x}`);
   assert.ok(jump < 8, `HEAD jumped ${jump} px in one frame`);
 });
+
+test('returning branches do not run along the card edge', () => {
+  const w = 330;
+  const h = 600;
+  let onEdge = 0;
+  let frames = 0;
+  for (let seed = 1; seed <= 12; seed++) {
+    const g = createGitGraph({ width: w, height: h, random: seeded(seed) });
+    for (let i = 0; i < 60 * 60; i++) {
+      const t = i / 60;
+      const flick = i % 70 < 3 ? 2400 : 0;
+      stepGitGraph(g, FRAME, {
+        x: w * (0.5 + 0.42 * Math.sin(t * 0.9 + seed)),
+        y: h * (0.5 + 0.42 * Math.cos(t * 0.7)),
+        vx: flick * Math.cos(seed + i),
+        vy: flick * Math.sin(seed + i),
+        active: true,
+      });
+      for (const b of g.branches) {
+        if (b.state === 'merged') continue;
+        frames++;
+        if (b.x <= 0 || b.y <= 0 || b.x >= w || b.y >= h) onEdge++;
+      }
+    }
+  }
+  assert.ok(frames > 20000, `only ${frames} branch frames`);
+  assert.ok(
+    onEdge / frames < 0.003,
+    `${onEdge} of ${frames} branch frames were on the edge`,
+  );
+});
