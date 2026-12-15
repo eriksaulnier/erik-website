@@ -548,3 +548,36 @@ test('idle branches keep merging at 20 fps', () => {
     assert.ok(worst < 20 * 15, `seed ${seed}: a branch lived ${worst / 20} s`);
   }
 });
+
+test('on a wide card the idle graph stays in the middle band', () => {
+  for (const seed of [3, 4, 5, 6]) {
+    const g = createGitGraph({
+      width: 1900,
+      height: 900,
+      random: seeded(seed),
+    });
+    setAvoidRect(g, { x: 650, y: 380, w: 600, h: 140 });
+    assert.ok(g.head.x > 300 && g.head.x < 1600, `HEAD starts at ${g.head.x}`);
+    for (let i = 0; i < 90 * 60; i++) {
+      stepGitGraph(g, FRAME, idle);
+      assert.ok(
+        g.head.x > 300 && g.head.x < 1600,
+        `seed ${seed}: HEAD drifted to x=${g.head.x}`,
+      );
+    }
+  }
+});
+
+test('idle drift returns to the middle band from the edge of a wide card', () => {
+  const g = createGitGraph({ width: 1900, height: 900, random: seeded(8) });
+  run(g, 1, { x: 1850, y: 200, vx: 0, vy: 0, active: true });
+  assert.ok(g.head.x > 1700);
+  let jump = 0;
+  for (let i = 0; i < 20 * 60; i++) {
+    const before = g.head.x;
+    stepGitGraph(g, FRAME, idle);
+    jump = Math.max(jump, Math.abs(g.head.x - before));
+  }
+  assert.ok(g.head.x < 1600, `HEAD is still at x=${g.head.x}`);
+  assert.ok(jump < 8, `HEAD jumped ${jump} px in one frame`);
+});

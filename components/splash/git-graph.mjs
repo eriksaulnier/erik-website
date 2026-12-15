@@ -16,6 +16,7 @@ const MAIN_COMMIT_SPACING = 90;
 const FLOATER_MS = 2200;
 const GHOST_SPEED = 120;
 const GHOST_MARGIN = 90;
+const IDLE_BAND = 1300;
 const AVOID_PAD = 40;
 const AVOID_ROOM = 60;
 const FLICK_SPEED = 1800;
@@ -149,7 +150,8 @@ function placeHead(state) {
   const above = a.y - AVOID_PAD;
   const below = h - (a.y + a.h) - AVOID_PAD;
   if (Math.max(above, below) < AVOID_ROOM) return;
-  head.x = w * (0.3 + 0.1 * state.random());
+  const band = Math.min(w, IDLE_BAND);
+  head.x = (w - band) / 2 + band * (0.3 + 0.1 * state.random());
   head.y = above >= below ? a.y / 2 : (a.y + a.h + h) / 2;
 }
 
@@ -451,9 +453,11 @@ function wander(state, dt) {
   // ghost back into the heading.
   const homeY =
     side === 'above' ? a.y / 2 : side === 'below' ? (a.y + a.h + h) / 2 : h / 2;
+  // On a wide card the idle graph stays near the heading. Only the pointer takes it to the sides.
+  const inset = Math.max(0, (w - IDLE_BAND) / 2) + GHOST_MARGIN;
   if (
-    g.x < GHOST_MARGIN ||
-    g.x > w - GHOST_MARGIN ||
+    g.x < inset ||
+    g.x > w - inset ||
     g.y < GHOST_MARGIN ||
     g.y > h - GHOST_MARGIN
   ) {

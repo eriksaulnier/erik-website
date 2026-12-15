@@ -8,7 +8,7 @@
 
 - **Subject:** the homepage splash background, now a tsParticles network, becomes a git graph that the visitor draws with the mouse.
 - **Pick:** "Git v2 (polished)" from the prototype at [git-graph-splash-prototype.html](git-graph-splash-prototype.html), tab 2. It is one plain canvas 2D component with no new dependencies, and two tsParticles packages are removed.
-- **Size:** a small change, about half a day. It touches `components/splash/` and adds one module and one test file. It also damps the heading entry spring, which jitters today.
+- **Size:** a small change, about half a day. It touches `components/splash/` and adds one module and one test file. The splash card also widens on the home route, which touches `components/layout/`. It also damps the heading entry spring, which jitters today.
 - **Open:** nothing blocks the build. The calls the builder made are marked *(builder's call)* so the owner can check them.
 - **Decision:** approved by the owner on 2026-11-20. The implementation plan follows.
 
@@ -99,7 +99,8 @@ The prototype file is the reference for every value. These are the ones that mat
 - **Idle and leaving.** When the pointer has been still for 2.5 s or leaves the card, the target becomes a wanderer that starts at `HEAD`'s position and heading. It moves at 120 px/s, turns gently and steers away from a 90 px margin. `main` MUST continue from where the visitor left it and MUST NOT jump to another path.
 - **Trail.** `main` adds a point every 4 px and a commit every 90 px. Points and commits fade over 6 s. Each path is drawn as quadratic curves through the midpoints of its points, in two passes: a 7 px glow at alpha 0.07 and a 1.75 px line at alpha 0.8.
 - **Softness.** Every draw is multiplied by `0.6 + 0.4 × activity`, or `0.8 + 0.2 × activity` on a device without hover. Activity rises toward 1 while the pointer moves and decays slowly to 0. The whole graph fades in over 0.7 s.
-- **First paint.** `HEAD` starts in the larger free band beside the heading, at 30% to 40% of the card width, and its first sweep runs toward the far side. At the card center it sat behind the clear zone, and the visitor saw almost nothing. A card with no free band keeps the centered start.
+- **Card width.** On the home route the layout column widens from 1300 px to 1900 px, so the card runs to the screen edges with the page padding. The header and footer contents stay in their own column and do not move. The column animates its width over 0.45 s when the route changes, while the pages cross-fade. Under reduced motion the width changes at once. The cap is there because on an ultrawide screen an uncapped card leaves the heading alone in the middle. The idle wanderer stays in the middle 1300 px of a wider card, so the idle graph stays near the heading. Only the pointer takes `HEAD` to the sides.
+- **First paint.** `HEAD` starts in the larger free band beside the heading, at 30% to 40% of the middle band (see **Card width**), and its first sweep runs toward the far side. At the card center it sat behind the clear zone, and the visitor saw almost nothing. A card with no free band keeps the centered start.
 - **Text.** Hashes on `main` commits fade over 2.5 s. Branch names sit at each live branch's head, and the label `HEAD -> main` follows `HEAD`. A click commit shows a dim hash and a joke message. The six branch colors stay.
 - **Label collisions.** Labels have a priority: commit and merge messages, then `HEAD -> main`, then branch names, then hashes. A label fades out within 14 px of a higher label or of the heading text. Labels MUST NOT move to dodge each other, because a label that changes position flickers. A label that does not fit to the right of its dot goes to the left of it. All but the hashes have a dark backing, so a line behind them does not cut the text. `components/splash/label-layout.mjs` holds the fade rule.
 - **Messages and names.** Each list is drawn from a shuffled bag, so a message does not repeat until the list is used up. No two live branches share a name. A name that is in use stays in the bag for a later fork.
@@ -141,6 +142,7 @@ The heading letters and the subheading use `{ type: 'spring', stiffness: 300 }` 
 - A flick on a phone-width card, or at a nearby edge, forks a branch that does not merge at once.
 - A flick fork leaves `main` at an angle on alternating sides, and branches on opposite sides return in separate lanes.
 - Branches still merge at 20 fps, after a flick and while idle.
+- On a wide card the idle graph starts and stays in the middle band, and comes back to it from an edge without a jump.
 - A branch that reaches the card edge turns back with no sharp corner and stays inside the card.
 
 `test/label-layout.test.mjs` covers the label fade rule.
