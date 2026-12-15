@@ -1,11 +1,14 @@
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import Header from './header';
 import Footer from './footer';
 import styles from './layout.module.scss';
 
 export default function Layout({ appConfig, pageTitle, children }) {
+  // The splash runs the width of the screen. Every other page keeps the reading column.
+  const wide = useRouter().pathname === '/';
   return (
-    <div className={styles.layout}>
+    <div className={wide ? `${styles.layout} ${styles.wide}` : styles.layout}>
       <Head>
         <link
           rel="apple-touch-icon"

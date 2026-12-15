@@ -3,12 +3,25 @@
 
 .layout {
   min-height: 100vh;
+  // 100vh is the large viewport on phones, which pushes the footer under the browser toolbar.
+  min-height: 100svh;
   padding: 0 1rem;
   display: flex;
   flex-direction: column;
   max-width: 1300px;
   margin: 0 auto;
-  transition: padding 0.3s ease-out;
+  // The card changes width with the route while the pages cross-fade.
+  transition:
+    padding 0.3s ease-out,
+    max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.wide {
+    max-width: 1900px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 
   .content {
     position: relative;

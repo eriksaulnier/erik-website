@@ -10,8 +10,6 @@
         "react",
         "react-dom",
         "framer-motion",
-        "react-tsparticles",
-        "tsparticles-slim",
         "react-typed"
       ],
       "enabled": false
