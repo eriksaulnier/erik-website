@@ -1,6 +1,6 @@
 # Git Graph Splash Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Superseded.** This plan built the first version and is kept as a record. Later polish changed many of its values, among them the idle fork timing, the edge behavior, the merge text, the softness floor, the clear zone and the name and message lists. [git-graph-splash.md](git-graph-splash.md) and the code are current, and they win wherever this plan differs.
 
 **Goal:** Replace the homepage tsParticles background with the interactive git graph from the approved prototype, and damp the jittery heading entry spring.
 
