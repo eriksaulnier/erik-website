@@ -465,3 +465,55 @@ test('reduced motion: the graph stops as soon as the pointer does', () => {
   assert.equal(pointerActive(g, true, 100), true);
   assert.equal(pointerActive(g, true, 400), false);
 });
+
+test('a flick fork leaves main at an angle, on alternating sides', () => {
+  const g = createGitGraph({ width: 1300, height: 760, random: seeded(71) });
+  const sides = [];
+  for (let n = 0; n < 2; n++) {
+    run(g, 0.6, (i) => ({
+      x: 200 + n * 300 + i * 6,
+      y: 380,
+      vx: 360,
+      vy: 0,
+      active: true,
+    }));
+    const before = g.branches.length;
+    stepGitGraph(g, FRAME, {
+      x: 200 + n * 300 + 36 * 6,
+      y: 380,
+      vx: 2600,
+      vy: 0,
+      active: true,
+    });
+    const b = g.branches[before];
+    assert.ok(b, 'the flick did not fork');
+    const angle = Math.atan2(b.vy, b.vx);
+    assert.ok(Math.abs(angle) > 0.4, `fork ${n} left at ${angle} rad`);
+    sides.push(Math.sign(angle));
+  }
+  assert.notEqual(sides[0], sides[1]);
+});
+
+test('branches on opposite sides return to HEAD in separate lanes', () => {
+  const g = createGitGraph({ width: 1300, height: 760, random: seeded(72) });
+  const hold = { x: 400, y: 380, vx: 0, vy: 0, active: true };
+  run(g, 1, hold);
+  stepGitGraph(g, FRAME, { ...hold, vx: 2600, vy: 0 });
+  const a = g.branches[0];
+  const twin = { ...a, lane: -a.lane, pts: [], commits: [] };
+  g.branches.push(twin);
+  for (const b of [a, twin]) {
+    Object.assign(b, { x: 800, y: 380, vx: -340, vy: 0, state: 'back' });
+    b.outFor = 0;
+  }
+  let apart = 0;
+  for (let i = 0; i < 5 * 60; i++) {
+    stepGitGraph(g, FRAME, hold);
+    if (a.state === 'back' && twin.state === 'back') {
+      apart = Math.max(apart, Math.hypot(a.x - twin.x, a.y - twin.y));
+    }
+  }
+  assert.ok(apart > 40, `the two branches were at most ${apart} px apart`);
+  assert.equal(a.state, 'merged');
+  assert.equal(twin.state, 'merged');
+});

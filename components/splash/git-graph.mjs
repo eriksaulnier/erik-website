@@ -23,6 +23,13 @@ const FORK_GAP_MS = 450;
 const IDLE_FORK_GAP_MS = 3400;
 const FORK_SPEED_CAP = 600;
 const MIN_BRANCH_S = 0.3;
+const FORK_ANGLE = 0.6;
+const LANE_OFFSET = 70;
+const LANE_NEAR = 120;
+const LANE_FADE = 200;
+const LANE_STEER = 5;
+const LANE_S = 2;
+const MAX_SWING = 0.3;
 const OUT_SPEED = 220;
 const MERGE_DISTANCE = 16;
 const EDGE = 30;
@@ -196,7 +203,8 @@ export function commitGitGraph(state) {
   });
 }
 
-function fork(state, vx, vy) {
+// `lane` is the side of main the branch keeps to: 1 or -1, the sign of its turn off main.
+function fork(state, vx, vy, lane) {
   const { head, time, random } = state;
   const speed = Math.hypot(vx, vy);
   // On a phone-width card the full speed would reach the far edge before the branch can turn.
@@ -221,6 +229,8 @@ function fork(state, vx, vy) {
     y: head.y,
     vx: vx * scale * flipX,
     vy: vy * scale * flipY,
+    // A mirrored heading is on the other side of main.
+    lane: lane * flipX * flipY,
     color: COLORS[state.colorIndex++ % COLORS.length],
     name: branchName(state),
     born: time,
@@ -239,7 +249,18 @@ function maybeFork(state, pointer) {
   if (time - state.lastFork <= FORK_GAP_MS || liveCount >= MAX_LIVE) return;
   if (pointer.active) {
     if (Math.hypot(pointer.vx, pointer.vy) > FLICK_SPEED) {
-      fork(state, pointer.vx * 0.4, pointer.vy * 0.4);
+      // A flick runs along main. A branch on the same heading would be drawn on top of it, so
+      // each fork leaves at an angle, on alternating sides.
+      state.lane = -(state.lane ?? -1);
+      const a = FORK_ANGLE * state.lane;
+      const vx = pointer.vx * 0.4;
+      const vy = pointer.vy * 0.4;
+      fork(
+        state,
+        vx * Math.cos(a) - vy * Math.sin(a),
+        vx * Math.sin(a) + vy * Math.cos(a),
+        state.lane,
+      );
     }
   } else if (
     !state.reducedMotion &&
@@ -252,6 +273,7 @@ function maybeFork(state, pointer) {
       state,
       -head.vy * side * 0.8 + (random() - 0.5) * 120,
       head.vx * side * 0.8 + (random() - 0.5) * 120,
+      side,
     );
   }
 }
@@ -278,9 +300,18 @@ function moveBranch(state, b, dt) {
       b.outFor = Math.min(b.outFor, age);
     }
   } else {
-    const dx = head.x - b.x;
-    const dy = head.y - b.y;
-    const d = Math.hypot(dx, dy) || 1;
+    const hx = head.x - b.x;
+    const hy = head.y - b.y;
+    const d = Math.hypot(hx, hy) || 1;
+    // Branches that all steer straight at HEAD share one approach line. Each aims beside HEAD,
+    // on its own side. The offset is gone near HEAD, where a side aim would orbit and not merge.
+    const near = Math.min(1, Math.max(0, (d - LANE_NEAR) / LANE_FADE));
+    // A branch that still chases HEAD after a while gives its lane up and flies straight at it.
+    const keep = Math.min(1, Math.max(0, LANE_S + 1 - (age - b.outFor)));
+    const offset = (LANE_OFFSET * near * keep * b.lane) / d;
+    const dx = hx + hy * offset;
+    const dy = hy - hx * offset;
+    const aim = Math.hypot(dx, dy) || 1;
     const want = Math.min(BACK_SPEED_CAP, 340 + (age - b.outFor) * 500);
     const off = Math.atan2(b.vx * dy - b.vy * dx, b.vx * dx + b.vy * dy);
     if (Math.abs(off) > 2) {
@@ -297,9 +328,15 @@ function moveBranch(state, b, dt) {
         (b.vx * s + b.vy * c) * slow,
       ];
     } else {
-      const k = 1 - Math.exp(-dt * 3.5);
-      b.vx += ((dx / d) * want - b.vx) * k;
-      b.vy += ((dy / d) * want - b.vy) * k;
+      // It steers harder on the last stretch, or it comes in from the side, misses and circles.
+      const k = 1 - Math.exp(-dt * (3.5 + LANE_STEER * (1 - near) * keep));
+      const vx = b.vx + ((dx / aim) * want - b.vx) * k;
+      const vy = b.vy + ((dy / aim) * want - b.vy) * k;
+      // A slow branch that blends toward a fast aim can swing round in one frame.
+      const swing = Math.atan2(b.vx * vy - b.vy * vx, b.vx * vx + b.vy * vy);
+      const fix = Math.max(-MAX_SWING, Math.min(MAX_SWING, swing)) - swing;
+      b.vx = vx * Math.cos(fix) - vy * Math.sin(fix);
+      b.vy = vx * Math.sin(fix) + vy * Math.cos(fix);
     }
     // A branch that turns back right after its fork is still at HEAD. It must fly a loop first.
     if (d < MERGE_DISTANCE && age > MIN_BRANCH_S) {
