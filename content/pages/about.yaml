@@ -133,3 +133,13 @@ blocks:
               icon: SiWordpress
             - label: 'Firebase'
               icon: SiFirebase
+  - discriminant: callout
+    value:
+      eyebrow: Uses
+      title: My desk and setup
+      body: Click around my desk to see the hardware, then the editor, terminal and apps I use on macOS and Windows.
+      link: /about/uses
+      link_label: Take the tour
+      image:
+        src: /images/pages/about/blocks/3/value/image/src.svg
+        alt: ''

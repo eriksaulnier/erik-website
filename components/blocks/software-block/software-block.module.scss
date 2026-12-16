@@ -1,0 +1,180 @@
+@import './variables';
+@import './mixins';
+
+.softwareBlock {
+  margin-top: 4rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pill {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid $dark-3;
+  border-radius: 22px;
+  color: #c3cad2;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+
+  &[aria-pressed='true'] {
+    border-color: $primary;
+    background-color: $primary;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #74c0fc;
+    outline-offset: 2px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.category {
+  @include category-card;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+
+  &:before {
+    content: none;
+  }
+}
+
+.tileSlot {
+  display: flex;
+  flex: 0 0 40px;
+}
+
+.tile {
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  border-radius: 9px;
+  color: $white;
+  font-family: $font-heading;
+  font-size: 0.95rem;
+  font-weight: 700;
+
+  // A linked tile keeps its white glyph, because the global link hover color clashes with the tile colors.
+  &:hover {
+    color: $white;
+  }
+
+  &:after {
+    content: none;
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// The logo file only supplies the shape, so every logo takes the tile's white like the icon glyphs.
+.logo {
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  // Forced colors would repaint this background to match the tile, so paint it the system text color instead.
+  forced-color-adjust: none;
+
+  @media (forced-colors: active) {
+    background-color: CanvasText;
+  }
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.name {
+  font-weight: 500;
+  color: $white;
+}
+
+// Hovering the tile lights up the name's underline, because both open the same link.
+.item:has(a.tile:hover) a.name {
+  color: $primary-lighter;
+
+  &:after {
+    width: 100%;
+  }
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: $dark-3;
+  font-size: 0.75rem;
+  color: #d0d6dc;
+}
+
+.note {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #a9b1ba;
+}
