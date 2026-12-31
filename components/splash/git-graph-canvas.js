@@ -384,6 +384,9 @@ function drawPath(ctx, pts, color, fade, soft) {
           (pts[m].y + pts[m + 1].y) / 2,
         );
       }
+      // The curve stops at the last midpoint. A merge can add its final point some way off, and
+      // the stroke has to reach the merge commit.
+      if (end === pts.length - 1) ctx.lineTo(pts[end].x, pts[end].y);
       ctx.stroke();
     }
   }
