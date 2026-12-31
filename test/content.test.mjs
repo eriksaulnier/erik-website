@@ -7,6 +7,7 @@ import {
   getPage,
   listPageSlugs,
   listProjects,
+  isPublicFile,
   publicFile,
 } from '../lib/content.mjs';
 import { decodeEmail } from '../lib/email.mjs';
@@ -99,6 +100,18 @@ test('publicFile rejects a path that is not root-relative', () => {
     () => publicFile('images/logo.svg'),
     /images\/logo\.svg must start with \//,
   );
+});
+
+test('publicFile rejects a protocol-relative path', () => {
+  assert.throws(
+    () => publicFile('//cdn.example.com/logo.svg'),
+    /\/\/cdn\.example\.com\/logo\.svg loads from another host/,
+  );
+});
+
+test('isPublicFile is false for a folder in public/', () => {
+  assert.equal(isPublicFile('/images'), false);
+  assert.equal(isPublicFile('/images/'), false);
 });
 
 test('publicFile rejects public/ itself', () => {
