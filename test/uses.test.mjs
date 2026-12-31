@@ -179,16 +179,17 @@ test('orderHotspots keeps item order and layers smaller boxes on top', () => {
   const result = orderHotspots([firstItem, secondItem]);
 
   assert.deepEqual(
-    result.map(({ index, first, box, layer }) => ({
+    result.map(({ index, boxIndex, first, box, layer }) => ({
       index,
+      boxIndex,
       first,
       area: box.width * box.height,
       layer,
     })),
     [
-      { index: 0, first: true, area: 100, layer: 2 },
-      { index: 0, first: false, area: 400, layer: 1 },
-      { index: 1, first: true, area: 50, layer: 3 },
+      { index: 0, boxIndex: 0, first: true, area: 100, layer: 2 },
+      { index: 0, boxIndex: 1, first: false, area: 400, layer: 1 },
+      { index: 1, boxIndex: 0, first: true, area: 50, layer: 3 },
     ],
   );
   assert.equal(result[0].item, firstItem);
@@ -348,4 +349,57 @@ test('outlinePath pads each box and rounds every corner', () => {
 test('outlinePath shrinks the radius to fit a short edge', () => {
   const d = outlinePath([rect(0, 0, 4, 40)], { radius: 10 });
   assert.match(d, /^M2 0 /);
+});
+
+test('unionLoops merges edge-sharing boxes despite scaling drift', () => {
+  const rects = boxesToImageRects(
+    [
+      { x: 0.1, y: 10, width: 0.5, height: 10 },
+      { x: 0.6, y: 10, width: 10, height: 10 },
+    ],
+    1536,
+    1024,
+  );
+  assert.equal(unionLoops(rects).length, 1);
+});
+
+const subpaths = (d) => d.match(/M/g).length;
+const corners = (d) => d.match(/Q/g).length;
+
+test('outlinePath draws overlapping boxes as one outline', () => {
+  const d = outlinePath([rect(0, 0, 10, 10), rect(5, 5, 10, 10)], {
+    radius: 1,
+  });
+  assert.equal(subpaths(d), 1);
+  assert.equal(corners(d), 8);
+});
+
+test('outlinePath draws separate boxes as separate subpaths', () => {
+  const d = outlinePath([rect(0, 0, 10, 10), rect(30, 0, 10, 10)], {
+    radius: 1,
+  });
+  assert.equal(subpaths(d), 2);
+  assert.equal(corners(d), 8);
+});
+
+test('outlinePath bridges a gap smaller than twice the pad', () => {
+  const boxes = [rect(0, 0, 10, 10), rect(13, 0, 10, 10)];
+  assert.equal(subpaths(outlinePath(boxes)), 2);
+  const d = outlinePath(boxes, { pad: 2 });
+  assert.equal(subpaths(d), 1);
+  assert.match(d, /^M-2 -2 /);
+});
+
+test('outlinePath draws a ring of boxes as an outer and an inner loop', () => {
+  const ring = [
+    rect(0, 0, 30, 10),
+    rect(0, 20, 30, 10),
+    rect(0, 10, 10, 10),
+    rect(20, 10, 10, 10),
+  ];
+  const d = outlinePath(ring);
+  assert.equal(subpaths(d), 2);
+  assert.equal(corners(d), 8);
+  assert.match(d, /M0 0 /);
+  assert.match(d, /M10 10 /);
 });

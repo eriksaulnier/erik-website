@@ -13,20 +13,30 @@ const contentFiles = (dir) =>
     return /\.(ya?ml|json)$/.test(entry.name) ? [path] : [];
   });
 
+// An unknown family prefix has no module, which counts as a missing icon.
+const findIcon = (name) => {
+  try {
+    return require(`react-icons/${name.slice(0, 2).toLowerCase()}/index.js`)[
+      name
+    ];
+  } catch {
+    return undefined;
+  }
+};
+
 // components/icon.js picks the family from the first two letters, so a typo only shows as a blank icon.
 test('every icon name in content exists in react-icons', () => {
   const missing = [];
   let checked = 0;
   for (const path of contentFiles('content')) {
     const text = readFileSync(path, 'utf8');
-    for (const [, name] of text.matchAll(
-      /["']?icon["']?\s*:\s*["']?([A-Za-z0-9]+)/g,
+    // Whole values of icon keys only, so a trailing typo fails and favicon: is skipped.
+    for (const [, , name] of text.matchAll(
+      /^[ \t]*(?:-[ \t]+)?["']?icon["']?[ \t]*:[ \t]*(["']?)(.*?)\1[ \t]*,?[ \t]*$/gm,
     )) {
-      const family = name.slice(0, 2).toLowerCase();
+      if (!name) continue;
       checked += 1;
-      if (!require(`react-icons/${family}/index.js`)[name]) {
-        missing.push(`${name} in ${path}`);
-      }
+      if (!findIcon(name)) missing.push(`${name} in ${path}`);
     }
   }
   assert.ok(checked > 0, 'found no icon names in content');

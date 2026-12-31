@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import sharp from 'sharp';
-import { getPage } from '../lib/content.mjs';
+import { getPage, publicFile } from '../lib/content.mjs';
 import {
   alphaBounds,
   boxFromBounds,
@@ -12,8 +12,14 @@ import {
   readDeskSpecs,
 } from '../lib/desk-art.mjs';
 
-const USES_SVG = 'public/images/pages/about/uses/blocks/0/value/image/src.svg';
-const CALLOUT_SVG = 'public/images/pages/about/blocks/3/value/image/src.svg';
+const blockOf = async (slug, discriminant) =>
+  (await getPage(slug)).blocks.find(
+    (block) => block.discriminant === discriminant,
+  ).value;
+
+const desk = await blockOf('about/uses', 'desk');
+const USES_SVG = publicFile(desk.image.src);
+const CALLOUT_SVG = publicFile((await blockOf('about', 'callout')).image.src);
 
 const render = async (svg) => {
   const { data, info } = await sharp(Buffer.from(svg))
@@ -96,6 +102,26 @@ test('boxFromBounds turns pixels into percent and applies a region', () => {
   });
 });
 
+test('boxFromBounds keeps a box that reaches the edge inside 100', () => {
+  const box = boxFromBounds(
+    { x: 48, y: 32, width: 1488, height: 992 },
+    { width: 1536, height: 1024 },
+  );
+  assert.equal(box.x + box.width, 100);
+  assert.equal(box.y + box.height, 100);
+});
+
+test('measureDesk fails when the render size differs from the metadata canvas', async () => {
+  const half = async (svg) => {
+    const { data, width, height } = await render(svg);
+    return { data, width: width / 2, height };
+  };
+  await assert.rejects(
+    measureDesk(tinySvg(tinyMetadata), half),
+    /rendered at 100x100 but desk-metadata says 200x100/,
+  );
+});
+
 test('measureDesk renders each part alone, hidden click areas included', async () => {
   assert.deepEqual(await measureDesk(tinySvg(tinyMetadata), render), [
     {
@@ -126,7 +152,7 @@ test('the uses and callout desk SVGs are byte-identical', () => {
 
 test('the desk SVG items match the uses.yaml items', async () => {
   const svg = readFileSync(USES_SVG, 'utf8');
-  const { items } = (await getPage('about/uses')).blocks[0].value;
+  const { items } = desk;
   const fromSpecs = readDeskSpecs(svg).specs.map((spec) => spec.name);
   const fromParts = [
     ...new Set([...svg.matchAll(/data-item="([^"]+)"/g)].map((m) => m[1])),
@@ -138,7 +164,7 @@ test('the desk SVG items match the uses.yaml items', async () => {
 
 test('every uses.yaml box matches the measured SVG bounds', async () => {
   const svg = readFileSync(USES_SVG, 'utf8');
-  const { items } = (await getPage('about/uses')).blocks[0].value;
+  const { items } = desk;
   const measured = await measureDesk(svg, render);
   for (const [i, item] of items.entries()) {
     assert.equal(item.boxes.length, measured[i].boxes.length, item.name);

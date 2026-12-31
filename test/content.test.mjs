@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import {
   getGlobal,
@@ -6,6 +7,7 @@ import {
   getPage,
   listPageSlugs,
   listProjects,
+  publicFile,
 } from '../lib/content.mjs';
 import { decodeEmail } from '../lib/email.mjs';
 import { resolveImages } from '../lib/images.mjs';
@@ -83,4 +85,18 @@ test('uses page software has logos for Ghostty, Zen and Claude Code', async () =
     const item = items.find((i) => i.name === name);
     assert.match(item.logo, /^\/images\/pages\/about\/uses\/.+\.svg$/, name);
   }
+});
+
+test('publicFile resolves a root-relative path inside public/', () => {
+  assert.equal(
+    publicFile('/images/logo.svg'),
+    join(process.cwd(), 'public', 'images', 'logo.svg'),
+  );
+});
+
+test('publicFile rejects a path that escapes public/', () => {
+  assert.throws(
+    () => publicFile('/../package.json'),
+    /\/\.\.\/package\.json resolves outside public\//,
+  );
 });
