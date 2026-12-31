@@ -9,3 +9,19 @@
 @mixin desktop-up {
   @media (min-width: 75em) { @content; }
 }
+
+@mixin category-card {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  background-color: $dark-card;
+
+  h3 {
+    margin: 0 0 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8f98a1;
+  }
+}

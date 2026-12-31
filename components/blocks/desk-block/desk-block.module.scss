@@ -1,0 +1,240 @@
+@import './variables';
+@import './mixins';
+
+$ring: rgba(116, 192, 252, 0.85);
+$accent: #74c0fc;
+
+.deskBlock {
+  margin-bottom: 3rem;
+}
+
+.intro {
+  margin: -0.5rem 0 1.5rem;
+  font-size: 1.125rem;
+  color: #a9b1ba;
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  line-height: 0;
+  // The hotspot layers must not stack against the rest of the page.
+  isolation: isolate;
+
+  img {
+    display: block;
+  }
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ring {
+  fill: none;
+  stroke: $ring;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+
+  @media (forced-colors: active) {
+    stroke: Highlight;
+  }
+}
+
+.selectedRing {
+  opacity: 1;
+}
+
+.hotspot {
+  position: absolute;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out;
+
+  // The smallest parts draw under 24 px, so the hit area grows past the drawn box without moving it.
+  @include mobile-up {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 24px);
+      height: max(100%, 24px);
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &:focus-visible {
+    background-color: rgba(116, 192, 252, 0.08);
+  }
+
+  // Focus needs its own look, or a keyboard user cannot tell it from the selected item.
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: $accent;
+  // Two pulses end before 5 seconds, so the hint does not keep moving.
+  animation: pulse 2.4s ease-out 2;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  // High contrast themes repaint the background to match the art, which would hide the dot.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(116, 192, 252, 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(116, 192, 252, 0);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+
+  // Touch screens keep the chips at any width, because the smallest boxes are under 44 px.
+  @media (min-width: 35em) and (hover: hover) and (pointer: fine) {
+    display: none;
+  }
+
+  // A touch laptop's main pointer is often the trackpad, so any touch input brings the chips back.
+  @media (any-pointer: coarse) {
+    display: flex;
+  }
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 0.85rem;
+  // 3.49:1 on $dark-2, so the unpressed chip's edge meets the 3:1 control contrast.
+  border: 1px solid #6c757d;
+  border-radius: 6px;
+  background-color: $dark-2;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: $primary;
+    background-color: $primary;
+    color: $white;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $accent;
+    outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    &[aria-pressed='true'] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}
+
+.card {
+  margin-top: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  background-color: $dark-card;
+}
+
+.cardInner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: flex-start;
+}
+
+.hint {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #a9b1ba;
+}
+
+.summary {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.category {
+  font-family: $font-heading;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.name {
+  margin: 0.6rem 0 0.5rem;
+  font-size: 1.75rem;
+}
+
+.description {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #c3cad2;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-weight: 500;
+}
+
+.specs {
+  flex: 1 1 26rem;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.spec {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 1rem;
+
+  dt {
+    color: #8f98a1;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

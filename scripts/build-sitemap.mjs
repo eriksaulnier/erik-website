@@ -28,14 +28,9 @@ for (const file of htmlFiles) {
   }
 }
 
-// Reachable only by direct link, on purpose.
-const UNLISTED = new Set(['about/uses']);
-
 const paths = [
   '/',
-  ...(await listPageSlugs())
-    .filter((slug) => !UNLISTED.has(slug))
-    .map((slug) => `/${slug}`),
+  ...(await listPageSlugs()).map((slug) => `/${slug}`),
   '/projects',
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
