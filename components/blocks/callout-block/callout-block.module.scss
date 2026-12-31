@@ -22,6 +22,8 @@ $accent: #74c0fc;
   &:has(.link:focus-visible) {
     border-color: $ring;
     box-shadow: 0 0 0 1px $ring, $box-shadow-1;
+    // Forced colors drop the shadow, and a transparent outline is what they repaint as the focus ring.
+    outline: 2px solid transparent;
   }
 
   @include tablet-up {

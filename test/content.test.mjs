@@ -94,6 +94,21 @@ test('publicFile resolves a root-relative path inside public/', () => {
   );
 });
 
+test('publicFile rejects a path that is not root-relative', () => {
+  assert.throws(
+    () => publicFile('images/logo.svg'),
+    /images\/logo\.svg must start with \//,
+  );
+});
+
+test('publicFile rejects public/ itself', () => {
+  assert.throws(() => publicFile('/'), /\/ does not name a file in public\//);
+  assert.throws(
+    () => publicFile('/images/..'),
+    /\/images\/\.\. does not name a file in public\//,
+  );
+});
+
 test('publicFile rejects a path that escapes public/', () => {
   assert.throws(
     () => publicFile('/../package.json'),

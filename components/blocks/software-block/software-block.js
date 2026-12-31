@@ -70,7 +70,9 @@ export default function SoftwareBlock({ data: { title, categories } }) {
     const count = filterSoftware(categories, value).flatMap(
       (category) => category.items,
     ).length;
-    setStatus(`Showing ${count} ${count === 1 ? 'item' : 'items'}`);
+    // The label keeps every switch a new message, even when two filters show the same count.
+    const { label } = PLATFORMS.find((option) => option.value === value);
+    setStatus(`${label}: ${count} ${count === 1 ? 'item' : 'items'}`);
   };
   // Colors follow each item's place in the full list, so a filter does not recolor the tiles.
   const colors = new Map(
