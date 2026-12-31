@@ -3,13 +3,14 @@ import { test } from 'node:test';
 import {
   boxesToImageRects,
   filterSoftware,
-  sortBoxesByArea,
+  orderHotspots,
   validateDesk,
   validateSoftware,
 } from '../lib/uses.mjs';
 
 test('validateDesk accepts a valid desk', () => {
   const desk = {
+    image: { src: '/images/desk.svg' },
     items: [
       {
         name: 'PC',
@@ -161,7 +162,7 @@ test('filterSoftware does not mutate input', () => {
   assert.deepEqual(categories, snapshot);
 });
 
-test('sortBoxesByArea puts small boxes last and marks first boxes', () => {
+test('orderHotspots keeps item order and layers smaller boxes on top', () => {
   const firstItem = {
     name: 'Speakers',
     boxes: [
@@ -173,23 +174,35 @@ test('sortBoxesByArea puts small boxes last and marks first boxes', () => {
     name: 'Mouse',
     boxes: [{ x: 50, y: 50, width: 5, height: 10 }],
   };
-  const result = sortBoxesByArea([firstItem, secondItem]);
+  const result = orderHotspots([firstItem, secondItem]);
 
   assert.deepEqual(
-    result.map((entry) => entry.box.width * entry.box.height),
-    [400, 100, 50],
-  );
-  assert.deepEqual(
-    result.map((entry) => ({ index: entry.index, first: entry.first })),
+    result.map(({ index, first, box, layer }) => ({
+      index,
+      first,
+      area: box.width * box.height,
+      layer,
+    })),
     [
-      { index: 0, first: false },
-      { index: 0, first: true },
-      { index: 1, first: true },
+      { index: 0, first: true, area: 100, layer: 2 },
+      { index: 0, first: false, area: 400, layer: 1 },
+      { index: 1, first: true, area: 50, layer: 3 },
     ],
   );
   assert.equal(result[0].item, firstItem);
-  assert.equal(result[1].item, firstItem);
   assert.equal(result[2].item, secondItem);
+});
+
+test('orderHotspots gives equal boxes their own layers in item order', () => {
+  const box = { x: 0, y: 0, width: 10, height: 10 };
+  const result = orderHotspots([
+    { name: 'A', boxes: [box] },
+    { name: 'B', boxes: [box] },
+  ]);
+  assert.deepEqual(
+    result.map((entry) => entry.layer),
+    [1, 2],
+  );
 });
 
 test('boxesToImageRects turns percent boxes into image units, one per box', () => {
@@ -243,5 +256,37 @@ test('validateSoftware rejects a logo path that is not root-relative', () => {
         () => true,
       ),
     /Ghostty in pages\/about\/uses: logo must start with \/: images\/ghostty\.svg/,
+  );
+});
+
+const deskWith = (overrides) => ({
+  image: { src: '/images/desk.svg' },
+  items: [{ name: 'PC', boxes: [{ x: 10, y: 10, width: 20, height: 20 }] }],
+  ...overrides,
+});
+
+test('validateDesk rejects a desk with no image', () => {
+  assert.throws(
+    () => validateDesk(deskWith({ image: { src: '' } }), 'about/uses'),
+    /Desk in about\/uses needs an image/,
+  );
+  assert.throws(
+    () => validateDesk(deskWith({ image: undefined }), 'about/uses'),
+    /Desk in about\/uses needs an image/,
+  );
+});
+
+test('validateDesk rejects two items with the same name', () => {
+  const box = { x: 10, y: 10, width: 20, height: 20 };
+  const desk = deskWith({
+    items: [
+      { name: 'Mouse', boxes: [box] },
+      { name: 'PC', boxes: [box] },
+      { name: 'Mouse', boxes: [box] },
+    ],
+  });
+  assert.throws(
+    () => validateDesk(desk, 'about/uses'),
+    /Desk item 3 \(Mouse\) in about\/uses: has the same name as item 1/,
   );
 });

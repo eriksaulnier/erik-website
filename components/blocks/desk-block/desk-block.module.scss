@@ -20,6 +20,8 @@ $accent: #74c0fc;
   border-radius: 10px;
   box-shadow: $box-shadow-1;
   line-height: 0;
+  // The hotspot layers must not stack against the rest of the page.
+  isolation: isolate;
 
   img {
     display: block;
@@ -40,8 +42,20 @@ $accent: #74c0fc;
   cursor: pointer;
   transition: background-color 0.2s ease-out;
 
+  // The smallest parts draw under 24 px, so the hit area grows past the drawn box without moving it.
+  @include mobile-up {
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 24px);
+      height: max(100%, 24px);
+      transform: translate(-50%, -50%);
+    }
+  }
+
   &:hover,
-  &:focus-visible,
   &.selected {
     outline: 2px solid $ring;
     outline-offset: 3px;
@@ -50,6 +64,12 @@ $accent: #74c0fc;
   &:hover,
   &:focus-visible {
     background-color: rgba(116, 192, 252, 0.08);
+  }
+
+  // Focus needs its own look, or a keyboard user cannot tell it from the selected item.
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -66,7 +86,8 @@ $accent: #74c0fc;
   margin-left: -5px;
   border-radius: 50%;
   background: $accent;
-  animation: pulse 2.4s ease-out infinite;
+  // Two pulses end before 5 seconds, so the hint does not keep moving.
+  animation: pulse 2.4s ease-out 2;
 
   @media (prefers-reduced-motion: reduce) {
     animation: none;
@@ -118,6 +139,13 @@ $accent: #74c0fc;
   &:focus-visible {
     outline: 2px solid $accent;
     outline-offset: 2px;
+  }
+
+  @media (forced-colors: active) {
+    &[aria-pressed='true'] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
   }
 }
 

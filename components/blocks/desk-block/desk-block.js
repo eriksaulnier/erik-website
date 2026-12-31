@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import { useId, useState } from 'react';
 import { useAllowsMotion } from '@/lib/motion-preference';
-import { boxesToImageRects, sortBoxesByArea } from '@/lib/uses.mjs';
+import { boxesToImageRects, orderHotspots } from '@/lib/uses.mjs';
 import styles from './desk-block.module.scss';
 
 const percent = (value) => `${value}%`;
@@ -18,7 +18,8 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
 
   return (
     <section className={styles.deskBlock}>
-      {title && <h2>{title}</h2>}
+      {/* Without a visible title the outline would jump from the page h1 to the card's h3. */}
+      {title ? <h2>{title}</h2> : <h2 className="sr-only">Desk</h2>}
       {intro && <p className={styles.intro}>{intro}</p>}
 
       <div className={styles.stage}>
@@ -55,7 +56,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             mask={`url(#${maskId})`}
           />
         </svg>
-        {sortBoxesByArea(items).map(({ item, index, box, first }) => {
+        {orderHotspots(items).map(({ item, index, box, first, layer }) => {
           const isSelected = index === selected;
           return (
             <button
@@ -69,6 +70,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
                 top: percent(box.y),
                 width: percent(box.width),
                 height: percent(box.height),
+                zIndex: layer,
               }}
               aria-label={item.name}
               aria-pressed={isSelected}
@@ -110,7 +112,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Product page →
+                  Product page <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>

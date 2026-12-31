@@ -20,6 +20,7 @@ const image = (label, area) =>
 const percent = (label) =>
   fields.number({
     label,
+    step: 0.01,
     validation: { isRequired: true, min: 0, max: 100 },
   });
 

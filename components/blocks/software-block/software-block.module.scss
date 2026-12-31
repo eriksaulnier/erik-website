@@ -55,6 +55,13 @@
     outline: 2px solid #74c0fc;
     outline-offset: 2px;
   }
+
+  @media (forced-colors: active) {
+    &[aria-pressed='true'] {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
 }
 
 .grid {
