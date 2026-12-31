@@ -39,7 +39,8 @@
 .pill {
   min-height: 44px;
   padding: 0 1.1rem;
-  border: 1px solid $dark-3;
+  // 3.49:1 on $dark-2, so the unpressed pill's edge meets the 3:1 control contrast.
+  border: 1px solid #6c757d;
   border-radius: 22px;
   color: #c3cad2;
   cursor: pointer;

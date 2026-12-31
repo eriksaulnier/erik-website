@@ -101,6 +101,12 @@ $accent: #74c0fc;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
+
+  // High contrast themes repaint the background to match the art, which would hide the dot.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
 
 @keyframes pulse {
@@ -133,7 +139,8 @@ $accent: #74c0fc;
 .chip {
   min-height: 44px;
   padding: 0 0.85rem;
-  border: 1px solid $dark-3;
+  // 3.49:1 on $dark-2, so the unpressed chip's edge meets the 3:1 control contrast.
+  border: 1px solid #6c757d;
   border-radius: 6px;
   background-color: $dark-2;
   font-size: 0.9rem;

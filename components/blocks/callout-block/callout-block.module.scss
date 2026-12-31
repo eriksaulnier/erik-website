@@ -8,27 +8,20 @@ $accent: #74c0fc;
   margin: 3rem 0 1rem;
 }
 
-// The whole card is the link, so it drops the global link color and hover underline.
 .card {
+  position: relative;
   display: grid;
   overflow: hidden;
   border: 1px solid $dark-3;
   border-radius: 12px;
   background: linear-gradient(135deg, $dark-card 0%, rgba(25, 113, 194, 0.18) 100%);
   box-shadow: $box-shadow-1;
-  color: inherit;
-  font-weight: inherit;
   transition: border-color 0.25s ease-out, box-shadow 0.25s ease-out;
 
-  &:after {
-    content: none;
-  }
-
   &:hover,
-  &:focus-visible {
+  &:has(.link:focus-visible) {
     border-color: $ring;
     box-shadow: 0 0 0 1px $ring, $box-shadow-1;
-    color: inherit;
   }
 
   @include tablet-up {
@@ -84,6 +77,33 @@ $accent: #74c0fc;
 
 .title {
   margin: 0.5rem 0 0.6rem;
+}
+
+// The heading names the link, and its ::after stretches over the card so the whole card stays clickable.
+.link {
+  position: static;
+  display: inline;
+  color: inherit;
+  font-weight: inherit;
+
+  &:after,
+  &:hover:after {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    background: none;
+    transition: none;
+  }
+
+  &:hover {
+    color: inherit;
+  }
+
+  // The card draws the focus ring, so the heading does not draw a second one.
+  &:focus-visible {
+    outline: none;
+  }
 }
 
 .body {

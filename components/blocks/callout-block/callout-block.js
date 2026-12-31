@@ -7,7 +7,7 @@ export default function CalloutBlock({
 }) {
   return (
     <section className={styles.calloutBlock}>
-      <Link href={link} className={styles.card}>
+      <div className={styles.card}>
         {image?.src && (
           <div className={styles.media}>
             <Image
@@ -19,7 +19,11 @@ export default function CalloutBlock({
         )}
         <div className={styles.text}>
           {eyebrow && <div className={styles.eyebrow}>{eyebrow}</div>}
-          <h2 className={styles.title}>{title}</h2>
+          <h2 className={styles.title}>
+            <Link href={link} className={styles.link}>
+              {title}
+            </Link>
+          </h2>
           {body && <p className={styles.body}>{body}</p>}
           <span className={styles.cta}>
             {link_label || 'Read more'}
@@ -28,7 +32,7 @@ export default function CalloutBlock({
             </span>
           </span>
         </div>
-      </Link>
+      </div>
     </section>
   );
 }

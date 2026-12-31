@@ -1,16 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import { useEffect, useId, useRef, useState } from 'react';
-import { useAllowsMotion } from '@/lib/motion-preference';
+import { useAllowsMotion, useMediaQuery } from '@/lib/motion-preference';
 import { boxesToImageRects, orderHotspots, outlinePath } from '@/lib/uses.mjs';
 import styles from './desk-block.module.scss';
 
 const percent = (value) => `${value}%`;
 
+// The inverse of the rules that hide .chips in desk-block.module.scss, so the two stay in step.
+const CHIPS_SHOWN =
+  'not all and (min-width: 35em) and (hover: hover) and (pointer: fine), (any-pointer: coarse)';
+
 export default function DeskBlock({ data: { title, intro, image, items } }) {
   const [selected, setSelected] = useState(null);
   const [hovered, setHovered] = useState(null);
   const allowsMotion = useAllowsMotion();
+  // While the chips show, the hotspots would repeat every control, so only the chips stay reachable.
+  const chipsShown = useMediaQuery(CHIPS_SHOWN);
   const sectionRef = useRef(null);
   // The dim fades out after a reset, so the mask keeps the last item's hole until it is gone.
   const lastLit = useRef(null);
@@ -35,8 +41,15 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
     const reset = (event) => {
       if (!sectionRef.current?.contains(event.target)) setSelected(null);
     };
+    // The card's link unmounts on reset, so focus moves to the item's control instead of the page top.
     const onEscape = (event) => {
-      if (event.key === 'Escape') setSelected(null);
+      if (event.key !== 'Escape') return;
+      const section = sectionRef.current;
+      if (section?.contains(document.activeElement)) {
+        const control = chipsShown ? 'data-chip' : 'data-hotspot';
+        section.querySelector(`[${control}="${selected}"]`)?.focus();
+      }
+      setSelected(null);
     };
     document.addEventListener('pointerdown', reset);
     document.addEventListener('keydown', onEscape);
@@ -44,7 +57,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
       document.removeEventListener('pointerdown', reset);
       document.removeEventListener('keydown', onEscape);
     };
-  }, [selected]);
+  }, [selected, chipsShown]);
 
   return (
     <section ref={sectionRef} className={styles.deskBlock}>
@@ -106,39 +119,43 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             />
           )}
         </svg>
-        {orderHotspots(items).map(({ item, index, box, first, layer }) => {
-          const isSelected = index === selected;
-          return (
-            <button
-              key={`${index}-${box.x}-${box.y}`}
-              type="button"
-              className={styles.hotspot}
-              style={{
-                left: percent(box.x),
-                top: percent(box.y),
-                width: percent(box.width),
-                height: percent(box.height),
-                zIndex: layer,
-              }}
-              aria-label={item.name}
-              aria-pressed={isSelected}
-              // Extra boxes repeat the first, so screen readers and Tab skip them.
-              tabIndex={first ? undefined : -1}
-              aria-hidden={first ? undefined : true}
-              onClick={() => toggle(index)}
-              onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse') setHovered(index);
-              }}
-              onPointerLeave={() =>
-                setHovered((value) => (value === index ? null : value))
-              }
-            >
-              {first && !isSelected && (
-                <span className={styles.dot} aria-hidden="true" />
-              )}
-            </button>
-          );
-        })}
+        {orderHotspots(items).map(
+          ({ item, index, boxIndex, box, first, layer }) => {
+            const isSelected = index === selected;
+            const reachable = first && !chipsShown;
+            return (
+              <button
+                key={`${index}-${boxIndex}`}
+                data-hotspot={first ? index : undefined}
+                type="button"
+                className={styles.hotspot}
+                style={{
+                  left: percent(box.x),
+                  top: percent(box.y),
+                  width: percent(box.width),
+                  height: percent(box.height),
+                  zIndex: layer,
+                }}
+                aria-label={item.name}
+                aria-pressed={isSelected}
+                // Extra boxes repeat the first, so screen readers and Tab skip them.
+                tabIndex={reachable ? undefined : -1}
+                aria-hidden={reachable ? undefined : true}
+                onClick={() => toggle(index)}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === 'mouse') setHovered(index);
+                }}
+                onPointerLeave={() =>
+                  setHovered((value) => (value === index ? null : value))
+                }
+              >
+                {first && !isSelected && (
+                  <span className={styles.dot} aria-hidden="true" />
+                )}
+              </button>
+            );
+          },
+        )}
       </div>
 
       <div className={styles.card} aria-live="polite">
@@ -167,6 +184,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
           <button
             key={item.name}
             type="button"
+            data-chip={index}
             className={styles.chip}
             aria-pressed={index === selected}
             onClick={() => toggle(index)}

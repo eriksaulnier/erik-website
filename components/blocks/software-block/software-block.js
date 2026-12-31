@@ -9,15 +9,16 @@ const PLATFORMS = [
   { value: 'windows', label: 'Windows' },
 ];
 
+// Each color holds at least 4.5:1 against the white monogram.
 const TILE_COLORS = [
   '#1971c2',
-  '#0c8599',
-  '#2f9e44',
-  '#e8590c',
+  '#0b7f92',
+  '#298539',
+  '#c94c0a',
   '#ae3ec9',
   '#c2255c',
-  '#5c7cfa',
-  '#868e96',
+  '#4263eb',
+  '#6c757d',
 ];
 
 const initials = (name) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
@@ -26,7 +27,7 @@ const initials = (name) => name.replace(/[^A-Za-z]/g, '').slice(0, 2);
 function Tile({ link, color, icon, logo, name }) {
   let content = initials(name);
   if (logo) {
-    const mask = `url(${logo})`;
+    const mask = `url(${JSON.stringify(logo)})`;
     content = (
       <span
         className={styles.logo}
@@ -62,6 +63,15 @@ function Tile({ link, color, icon, logo, name }) {
 
 export default function SoftwareBlock({ data: { title, categories } }) {
   const [platform, setPlatform] = useState('both');
+  // Empty until the first filter change, so the page load announces nothing.
+  const [status, setStatus] = useState('');
+  const pick = (value) => {
+    setPlatform(value);
+    const count = filterSoftware(categories, value).flatMap(
+      (category) => category.items,
+    ).length;
+    setStatus(`Showing ${count} ${count === 1 ? 'item' : 'items'}`);
+  };
   // Colors follow each item's place in the full list, so a filter does not recolor the tiles.
   const colors = new Map(
     categories
@@ -81,12 +91,15 @@ export default function SoftwareBlock({ data: { title, categories } }) {
               type="button"
               className={styles.pill}
               aria-pressed={platform === value}
-              onClick={() => setPlatform(value)}
+              onClick={() => pick(value)}
             >
               {label}
             </button>
           ))}
         </fieldset>
+        <p className={styles.srOnly} role="status">
+          {status}
+        </p>
       </div>
 
       <div className={styles.grid}>
