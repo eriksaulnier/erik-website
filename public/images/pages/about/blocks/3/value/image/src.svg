@@ -1149,15 +1149,14 @@
         <ellipse cx="606" cy="990" rx="12" ry="16" fill="#30343A" />
         <ellipse cx="595" cy="990" rx="15" ry="16" fill="#505359" />
       </g>
+      <g id="chair-rear-caster">
+        <ellipse id="chair-rear-caster-left" cx="519" cy="962" rx="11" ry="15" fill="#2B2E33" />
+        <ellipse id="chair-rear-caster-right" cx="530" cy="962" rx="13" ry="15" fill="#3D4046" />
+      </g>
       <g id="chair-gas-lift">
         <path d="M511 858 L539 858 L539 912 Q537 919 525 919 Q513 919 511 912 Z" fill="#565A61" />
         <path d="M512 907 Q525 913 538 907 L542 927 L537 941 L538 959 Q526 966 513 959 L514 941 L509 927 Z" fill="#41454B" />
         <path d="M514 870 Q526 874 537 870" stroke="#2B2F34" />
-      </g>
-      <g id="chair-rear-caster">
-        <path id="chair-rear-caster-fork" d="M514 958 Q525 951 536 958 L538 972 L512 972 Z" fill="#30343A" />
-        <ellipse id="chair-rear-caster-left" cx="519" cy="976" rx="12" ry="17" fill="#34373D" />
-        <ellipse id="chair-rear-caster-right" cx="531" cy="976" rx="14" ry="17" fill="#4A4D53" />
       </g>
     </g>
     <g id="chair-seat" transform="translate(0 -23)">
