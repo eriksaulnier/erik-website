@@ -1,28 +1,65 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useAllowsMotion } from '@/lib/motion-preference';
-import { boxesToImageRects, orderHotspots } from '@/lib/uses.mjs';
+import { boxesToImageRects, orderHotspots, outlinePath } from '@/lib/uses.mjs';
 import styles from './desk-block.module.scss';
 
 const percent = (value) => `${value}%`;
 
 export default function DeskBlock({ data: { title, intro, image, items } }) {
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(null);
+  const [hovered, setHovered] = useState(null);
   const allowsMotion = useAllowsMotion();
-  const current = items[selected];
+  const sectionRef = useRef(null);
+  // The dim fades out after a reset, so the mask keeps the last item's hole until it is gone.
+  const lastLit = useRef(null);
+  if (selected !== null) lastLit.current = selected;
+  const lit = items[selected ?? lastLit.current];
+  const current = selected === null ? null : items[selected];
   const maskId = `spotlight${useId().replace(/:/g, '')}`;
   // The image's own units keep the cut-out corners round at any width.
   const width = image?.width ?? 100;
   const height = image?.height ?? 100;
+  const radius = width * 0.007;
+  const ring = (item) =>
+    outlinePath(boxesToImageRects(item.boxes, width, height), {
+      pad: width * 0.0025,
+      radius: radius * 1.3,
+    });
+  const toggle = (index) =>
+    setSelected((value) => (value === index ? null : index));
+
+  useEffect(() => {
+    if (selected === null) return;
+    const reset = (event) => {
+      if (!sectionRef.current?.contains(event.target)) setSelected(null);
+    };
+    const onEscape = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    document.addEventListener('pointerdown', reset);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('pointerdown', reset);
+      document.removeEventListener('keydown', onEscape);
+    };
+  }, [selected]);
 
   return (
-    <section className={styles.deskBlock}>
+    <section ref={sectionRef} className={styles.deskBlock}>
       {/* Without a visible title the outline would jump from the page h1 to the card's h3. */}
       {title ? <h2>{title}</h2> : <h2 className="sr-only">Desk</h2>}
       {intro && <p className={styles.intro}>{intro}</p>}
 
-      <div className={styles.stage}>
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: Escape is the keyboard reset. */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: a click on the art outside every hotspot resets the selection. */}
+      <div
+        className={styles.stage}
+        onClick={(event) => {
+          if (!event.target.closest('button')) setSelected(null);
+        }}
+      >
         {image?.src && (
           <Image
             {...image}
@@ -30,31 +67,44 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             style={{ width: '100%', height: 'auto' }}
           />
         )}
-        {/* One mask with a hole per box, so every box of the selected item stays lit. */}
         <svg
           className={styles.spotlight}
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <mask id={maskId}>
-            <rect width={width} height={height} fill="white" />
-            {boxesToImageRects(current.boxes, width, height).map((rect) => (
-              <rect
-                key={`${rect.x}-${rect.y}`}
-                {...rect}
-                rx={width * 0.007}
+          {lit && (
+            <>
+              {/* One hole for the item's merged boxes, so every part stays lit as one shape. */}
+              <mask id={maskId}>
+                <rect width={width} height={height} fill="white" />
+                <path
+                  d={outlinePath(boxesToImageRects(lit.boxes, width, height), {
+                    radius,
+                  })}
+                  fill="black"
+                />
+              </mask>
+              <motion.rect
+                width={width}
+                height={height}
                 fill="black"
+                mask={`url(#${maskId})`}
+                initial={{ fillOpacity: 0 }}
+                animate={{ fillOpacity: current ? 0.55 : 0 }}
+                transition={{ duration: allowsMotion ? 0.25 : 0 }}
               />
-            ))}
-          </mask>
-          <rect
-            width={width}
-            height={height}
-            fill="black"
-            fillOpacity="0.55"
-            mask={`url(#${maskId})`}
-          />
+            </>
+          )}
+          {hovered !== null && hovered !== selected && (
+            <path className={styles.ring} d={ring(items[hovered])} />
+          )}
+          {current && (
+            <path
+              className={[styles.ring, styles.selectedRing].join(' ')}
+              d={ring(current)}
+            />
+          )}
         </svg>
         {orderHotspots(items).map(({ item, index, box, first, layer }) => {
           const isSelected = index === selected;
@@ -62,9 +112,7 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             <button
               key={`${index}-${box.x}-${box.y}`}
               type="button"
-              className={[styles.hotspot, isSelected && styles.selected]
-                .filter(Boolean)
-                .join(' ')}
+              className={styles.hotspot}
               style={{
                 left: percent(box.x),
                 top: percent(box.y),
@@ -77,7 +125,13 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
               // Extra boxes repeat the first, so screen readers and Tab skip them.
               tabIndex={first ? undefined : -1}
               aria-hidden={first ? undefined : true}
-              onClick={() => setSelected(index)}
+              onClick={() => toggle(index)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse') setHovered(index);
+              }}
+              onPointerLeave={() =>
+                setHovered((value) => (value === index ? null : value))
+              }
             >
               {first && !isSelected && (
                 <span className={styles.dot} aria-hidden="true" />
@@ -90,41 +144,19 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
       <div className={styles.card} aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
-            key={selected}
+            key={selected ?? 'none'}
             className={styles.cardInner}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: allowsMotion ? 0.15 : 0 }}
           >
-            <div className={styles.summary}>
-              {current.category && (
-                <div className={styles.category}>{current.category}</div>
-              )}
-              <h3 className={styles.name}>{current.name}</h3>
-              {current.description && (
-                <p className={styles.description}>{current.description}</p>
-              )}
-              {current.link && (
-                <a
-                  className={styles.link}
-                  href={current.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Product page <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </div>
-            {current.specs?.length > 0 && (
-              <dl className={styles.specs}>
-                {current.specs.map(({ label, value }) => (
-                  <div key={label} className={styles.spec}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-              </dl>
+            {current ? (
+              <ItemDetails item={current} />
+            ) : (
+              <p className={styles.hint}>
+                Pick anything on the desk to see what it is.
+              </p>
             )}
           </motion.div>
         </AnimatePresence>
@@ -137,12 +169,48 @@ export default function DeskBlock({ data: { title, intro, image, items } }) {
             type="button"
             className={styles.chip}
             aria-pressed={index === selected}
-            onClick={() => setSelected(index)}
+            onClick={() => toggle(index)}
           >
             {item.name}
           </button>
         ))}
       </div>
     </section>
+  );
+}
+
+function ItemDetails({ item }) {
+  return (
+    <>
+      <div className={styles.summary}>
+        {item.category && (
+          <div className={styles.category}>{item.category}</div>
+        )}
+        <h3 className={styles.name}>{item.name}</h3>
+        {item.description && (
+          <p className={styles.description}>{item.description}</p>
+        )}
+        {item.link && (
+          <a
+            className={styles.link}
+            href={item.link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Product page <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+      {item.specs?.length > 0 && (
+        <dl className={styles.specs}>
+          {item.specs.map(({ label, value }) => (
+            <div key={label} className={styles.spec}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
   );
 }

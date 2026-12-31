@@ -4,6 +4,8 @@ import {
   boxesToImageRects,
   filterSoftware,
   orderHotspots,
+  outlinePath,
+  unionLoops,
   validateDesk,
   validateSoftware,
 } from '../lib/uses.mjs';
@@ -289,4 +291,61 @@ test('validateDesk rejects two items with the same name', () => {
     () => validateDesk(desk, 'about/uses'),
     /Desk item 3 \(Mouse\) in about\/uses: has the same name as item 1/,
   );
+});
+
+const rect = (x, y, width, height) => ({ x, y, width, height });
+
+test('unionLoops traces one box as one clockwise loop', () => {
+  assert.deepEqual(unionLoops([rect(0, 0, 10, 5)]), [
+    [
+      [0, 0],
+      [10, 0],
+      [10, 5],
+      [0, 5],
+    ],
+  ]);
+});
+
+test('unionLoops merges overlapping boxes into one outline', () => {
+  const loops = unionLoops([rect(0, 0, 10, 10), rect(5, 5, 10, 10)]);
+  assert.equal(loops.length, 1);
+  assert.deepEqual(loops[0], [
+    [0, 0],
+    [10, 0],
+    [10, 5],
+    [15, 5],
+    [15, 15],
+    [5, 15],
+    [5, 10],
+    [0, 10],
+  ]);
+});
+
+test('unionLoops merges boxes that only share an edge', () => {
+  const loops = unionLoops([rect(0, 0, 10, 10), rect(10, 0, 10, 10)]);
+  assert.deepEqual(loops, [
+    [
+      [0, 0],
+      [20, 0],
+      [20, 10],
+      [0, 10],
+    ],
+  ]);
+});
+
+test('unionLoops keeps separate boxes as separate loops', () => {
+  assert.equal(unionLoops([rect(0, 0, 10, 10), rect(30, 0, 10, 10)]).length, 2);
+});
+
+test('outlinePath pads each box and rounds every corner', () => {
+  const d = outlinePath([rect(10, 10, 20, 10)], { pad: 2, radius: 3 });
+  assert.equal(d.match(/M/g).length, 1);
+  assert.equal(d.match(/Q/g).length, 4);
+  assert.match(d, /^M11 8 /);
+  assert.match(d, /Z$/);
+});
+
+test('outlinePath shrinks the radius to fit a short edge', () => {
+  const d = outlinePath([rect(0, 0, 4, 40)], { radius: 10 });
+  assert.match(d, /^M2 0 /);
 });
