@@ -88,18 +88,19 @@ flowchart LR
           - { label: CPU, value: AMD Ryzen 9 5900X }
 ```
 
-The first item is selected on load. Order the list with that in mind. The builder sets the starting order, with the PC first because its build table makes the best first impression.
+Nothing is selected on load. The details card shows a hint instead: "Pick anything on the desk to see what it is." The list order sets the Tab order and the chip order. The builder sets the starting order, with the PC first.
 
 ### Behavior
 
 - Each item renders as a `<button>` that sits absolutely over the image at each of its `boxes`. Each button has `aria-label` set to the name and `aria-pressed` set to its selected state. Selecting an item updates the details card under the image.
-- **Selected highlight:** a spotlight. An SVG mask over the image dims everything except the selected item's boxes, with one hole per box, and each box gets a soft outline ring. This works on any image, and an item with two boxes, such as the speakers, stays lit in both.
+- **Selected highlight:** a spotlight. The dim fades in when an item is picked. An SVG mask over the image dims everything except the item. The item's boxes merge into one hole, and one outline ring follows the merged shape. `outlinePath` in `lib/uses.mjs` draws both. This works on any image, and an item with two boxes, such as the speakers, stays lit in both. The stage has no box shadow.
+- **Reset:** the selection clears on a click on empty art, a click outside the desk block, Escape, or a second click on the selected item or its chip. When focus is inside the block, Escape moves focus to the item's control, so focus does not fall to the page top.
 - **Button order:** buttons render in item order, first box first, so Tab and reading order follow the item list. Each box's `z-index` comes from its area rank, so a smaller box drawn over a larger one stays on top.
 - **Hit area:** at the `mobile-up` breakpoint and wider, each box's hit area grows to at least 24 × 24 px around its center. What it draws does not change.
-- **Hover and focus:** hover draws a blue outline ring on the box, matching the mockup. The selected item keeps the blue ring. Keyboard focus draws a white ring with a wider offset, so focus and selection look different.
+- **Hover and focus:** hover draws a fainter outline ring around the whole item. The selected item keeps the full blue ring. Keyboard focus draws a white ring with a wider offset, so focus and selection look different.
 - **Discoverability:** a small dot sits at the top center of the first box of each item that is not selected. The dot pulses twice, about 5 seconds in all, then stays still. It does not pulse under `prefers-reduced-motion`.
 - **Details card:** category label, name, description, an optional "Product page →" link (the arrow is hidden from screen readers), and the optional `specs` grid. Swapping the content cross-fades with Framer Motion. The fade is instant under reduced motion, through `lib/motion-preference.js`.
-- **Small screens:** a phone shrinks the boxes below a 44 px touch target. Below the site's mobile breakpoint, and on any touch screen, a row of item chips appears under the details card, and each chip selects its item. The boxes stay active. (Builder's call: the mockup has no chips. They are the accessible fallback.)
+- **Small screens:** a phone shrinks the boxes below a 44 px touch target. Below the site's mobile breakpoint, and on any touch screen, a row of item chips appears under the details card, and each chip selects its item. The boxes stay clickable, but while the chips show they leave the Tab order and the accessibility tree, so each item has one control. (Builder's call: the mockup has no chips. They are the accessible fallback.)
 
 - **Blank fields:** an empty `description`, `link` or `specs` is left out of the card, never shown as an empty row. Validation requires only `name` and at least one box.
 - **Intro line:** the block has an optional `intro` text field, shown above the image. Starting value: "Click anything on the desk."
@@ -173,7 +174,7 @@ The about page ends with a callout that links to the uses page. The admin lists 
     image: { src: /images/pages/about/blocks/3/value/image/src.svg, alt: '' }
 ```
 
-The whole card is one link. The image is decorative, so its alt text is empty, and the arrow after the label is hidden from screen readers.
+The whole card is clickable, but the link is on the heading, so its name is the title. The heading link stretches over the card. The image is decorative, so its alt text is empty, and the arrow after the label is hidden from screen readers.
 
 ## Hardware content
 

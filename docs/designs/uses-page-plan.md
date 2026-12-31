@@ -14,7 +14,8 @@ This plan is the record of how the uses page was built in PR #19. Its tasks are 
 
 - **Chips:** the chips show below the `mobile-up` breakpoint and on any touch screen (`any-pointer: coarse`), not only below the breakpoint.
 - **Card heading:** the item name in the details card is an `h3`, not an `h2`.
-- **Spotlight:** the selected item is lit by an SVG mask with one hole per box, not by a box shadow on its first box.
+- **Selection:** nothing is selected on load, and the card shows a hint, not the first item. The selection clears on a click on empty art, a click outside the block, Escape, or a second click on the item or chip.
+- **Spotlight:** the dim fades in on a pick. An SVG mask cuts one merged hole per item, and one merged outline ring follows it (`outlinePath`). Hover draws a fainter ring. Nothing uses a box shadow, on the boxes or on the stage.
 - **Content:** `content/pages/about/uses.yaml` is edited in place. The `docs/designs/uses-page-content.yaml` fixture that Task 2 copies was removed.
 - **Software logos:** software items have an optional `logo` image, and `validateSoftware` fails the build on a logo path that is not root-relative or does not exist.
 - **Callout:** a `callout` block on the about page, titled "My desk and setup", links to the uses page.
