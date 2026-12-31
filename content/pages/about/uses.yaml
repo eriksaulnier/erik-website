@@ -15,7 +15,7 @@ blocks:
           description: "My gaming and dev machine, in an NZXT H5 Flow under the desk. Windows 11, with WSL2 for development."
           link: ""
           boxes:
-            - { x: 71.5, y: 70.91, width: 8.67, height: 20.0 }
+            - { x: 72.46, y: 57.62, width: 9.51, height: 29.49 }
           specs:
             - { label: "CPU", value: "AMD Ryzen 9 5900X" }
             - { label: "GPU", value: "NVIDIA GeForce RTX 4080 SUPER" }
@@ -31,120 +31,146 @@ blocks:
           description: '38" curved IPS, 3840 × 1600, 144 Hz. The main screen.'
           link: "https://www.dell.com/en-us/shop/alienware-38-curved-gaming-monitor-aw3821dw/apd/210-axvg/monitors-monitor-accessories"
           boxes:
-            - { x: 26.67, y: 21.21, width: 46.67, height: 26.06 }
+            - { x: 27.86, y: 8.3, width: 47.72, height: 25.49 }
           specs: []
         - name: "ASUS TUF Gaming VG27BQ"
           category: "Display"
           description: '27", 2560 × 1440, 165 Hz, turned vertical on an arm.'
           link: "https://www.asus.com/us/Monitors/TUF-Gaming-VG27BQ/"
           boxes:
-            - { x: 12.33, y: 11.82, width: 12.83, height: 38.48 }
+            - { x: 13.48, y: 1.46, width: 13.67, height: 35.16 }
           specs: []
         - name: "Logitech C922x"
           category: "Camera and light"
           description: "1080p webcam on top of the ultrawide."
           link: "https://www.logitech.com/en-us/products/webcams/c922-pro-stream-webcam.html"
           boxes:
-            - { x: 47.33, y: 19.7, width: 5.33, height: 3.64 }
+            - { x: 46.74, y: 6.25, width: 6.32, height: 3.13 }
           specs: []
         - name: "Logitech light"
           category: "Camera and light"
           description: ""
           link: ""
           boxes:
-            - { x: 23.67, y: 11.82, width: 15.17, height: 5.15 }
+            - { x: 28.71, y: 3.42, width: 19.86, height: 2.15 }
           specs: []
         - name: "RØDE PodMic"
           category: "Audio"
           description: "Dynamic broadcast mic."
           link: "https://rode.com/en/microphones/broadcast/podmic"
           boxes:
-            - { x: 79.33, y: 41.21, width: 6.67, height: 7.27 }
+            - { x: 76.63, y: 20.41, width: 8.53, height: 6.93 }
           specs: []
         - name: "RØDE mic arm"
           category: "Audio"
           description: "Low-profile arm that tucks the mic in under the monitor."
           link: ""
           boxes:
-            - { x: 70.0, y: 44.85, width: 9.17, height: 15.15 }
+            - { x: 52.99, y: 35.55, width: 2.21, height: 6.54 }
+            - { x: 53.06, y: 33.69, width: 8.66, height: 4.1 }
+            - { x: 60.55, y: 31.15, width: 19.47, height: 6.64 }
+            - { x: 78.71, y: 26.66, width: 1.69, height: 6.93 }
           specs: []
         - name: "Elgato Wave XLR"
           category: "Audio"
           description: "XLR interface with a digital mixer."
           link: "https://www.elgato.com/en/wave-xlr"
           boxes:
-            - { x: 73.0, y: 55.15, width: 5.5, height: 4.85 }
+            - { x: 63.48, y: 35.94, width: 6.32, height: 6.64 }
           specs: []
         - name: "Vanatoo Transparent Zero"
           category: "Audio"
           description: "Powered desktop speakers."
           link: "https://vanatoo.com"
           boxes:
-            - { x: 29.67, y: 48.48, width: 5.17, height: 11.52 }
-            - { x: 65.17, y: 48.48, width: 5.17, height: 11.52 }
+            - { x: 30.14, y: 33.59, width: 5.73, height: 9.57 }
+            - { x: 70.25, y: 33.59, width: 5.34, height: 9.57 }
           specs: []
-        - name: "Headphones"
+        - name: "Qudelix-5K"
           category: "Audio"
-          description: ""
+          description: "Bluetooth DAC and headphone amp."
           link: ""
           boxes:
-            - { x: 87.5, y: 69.39, width: 5.67, height: 12.12 }
+            - { x: 9.38, y: 45.31, width: 3.97, height: 1.95 }
+          specs: []
+        - name: "SIMGOT SuperMix 4"
+          category: "Audio"
+          description: "In-ear monitors, from Linsoul."
+          link: ""
+          boxes:
+            - { x: 7.49, y: 45.51, width: 1.89, height: 5.86 }
+            - { x: 9.24, y: 47.46, width: 11.39, height: 3.91 }
+            - { x: 20.18, y: 42.68, width: 8.66, height: 6.64 }
+            - { x: 20.18, y: 46.97, width: 6.64, height: 4.1 }
           specs: []
         - name: "Keychron K3 Pro"
           category: "Input"
           description: "Low profile, Gateron Brown, NuPhy nSA shine-through keycaps."
           link: "https://www.keychron.com/products/keychron-k3-pro-qmk-via-wireless-custom-mechanical-keyboard"
           boxes:
-            - { x: 34.83, y: 60.91, width: 15.33, height: 6.06 }
+            - { x: 37.96, y: 44.34, width: 17.51, height: 6.74 }
           specs: []
         - name: "Logitech MX Vertical"
           category: "Input"
           description: "Ergonomic vertical mouse."
           link: "https://www.logitech.com/en-us/products/mice/mx-vertical-ergonomic-mouse.910-005447.html"
           boxes:
-            - { x: 54.0, y: 59.7, width: 4.17, height: 5.76 }
+            - { x: 58.98, y: 45.12, width: 3.65, height: 6.35 }
           specs: []
         - name: "Logitech G Pro X Superlight"
           category: "Input"
           description: "Lightweight wireless mouse."
           link: "https://www.logitechg.com/en-us/products/gaming-mice/pro-x-superlight-wireless-mouse.html"
           boxes:
-            - { x: 58.83, y: 59.7, width: 2.67, height: 3.33 }
+            - { x: 66.41, y: 46.39, width: 3.52, height: 4.59 }
           specs: []
         - name: "Glorious Stitch Cloth XXL"
           category: "Input"
           description: "Extended cloth mousepad."
           link: "https://www.pcgamingrace.com/products/glorious-xxl-extended-18x36-stealth-edition"
           boxes:
-            - { x: 27.5, y: 59.39, width: 43.33, height: 7.58 }
+            - { x: 29.43, y: 43.55, width: 49.54, height: 9.18 }
           specs: []
         - name: "Autonomous SmartDesk 2 Premium"
           category: "Furniture"
           description: "Standing desk."
           link: "https://www.autonomous.ai/standing-desks/smartdesk-2-business"
           boxes:
-            - { x: 8.33, y: 67.27, width: 83.33, height: 3.94 }
+            - { x: 2.21, y: 52.54, width: 95.44, height: 2.73 }
+            - { x: 7.16, y: 54.98, width: 7.94, height: 42.48 }
+            - { x: 85.16, y: 54.98, width: 7.75, height: 42.58 }
           specs: []
         - name: "Herman Miller Embody Gaming"
           category: "Furniture"
           description: "Chair."
           link: "https://store.hermanmiller.com/gaming-chairs/embody-gaming-chair/2517590.html"
           boxes:
-            - { x: 19.33, y: 70.0, width: 14.17, height: 29.39 }
+            - { x: 23.5, y: 61.82, width: 21.35, height: 36.52 }
           specs: []
-        - name: "APC battery backup"
+        - name: "MacBook"
           category: "Computer"
-          description: ""
+          description: "My work machine."
           link: ""
           boxes:
-            - { x: 67.83, y: 78.79, width: 3.33, height: 12.12 }
+            - { x: 9.44, y: 27.64, width: 4.1, height: 14.36 }
+            - { x: 12.76, y: 36.62, width: 11.72, height: 6.15 }
           specs: []
-        - name: "Yrsa"
-          category: "Supervisor"
-          description: "My cat. She is on the desk more often than not."
+        - name: "VIVO PC mount"
+          category: "Furniture"
+          description: "Holds the PC up under the desk."
           link: ""
           boxes:
-            - { x: 78.67, y: 52.12, width: 7.67, height: 9.7 }
+            - { x: 70.38, y: 55.08, width: 13.28, height: 1.95 }
+            - { x: 71.42, y: 57.52, width: 1.43, height: 12.3 }
+            - { x: 70.96, y: 86.88, width: 12.11, height: 1.59 }
+            - { x: 82.23, y: 56.64, width: 0.85, height: 30.24 }
+          specs: []
+        - name: "Atlas Headrest"
+          category: "Furniture"
+          description: "Headrest for the Embody."
+          link: ""
+          boxes:
+            - { x: 28.65, y: 51.27, width: 11.2, height: 10.16 }
           specs: []
   - discriminant: software
     value:

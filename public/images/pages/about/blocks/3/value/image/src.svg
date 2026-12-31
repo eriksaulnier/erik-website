@@ -1,127 +1,1234 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660">
-<defs>
-<pattern id="bricks" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 1H80M0 21H80M1 1V21M41 21V41" style="fill: none; stroke: #292c2f; stroke-width: 2"></path></pattern>
-<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" style="fill: #9aa1a8"></circle></pattern>
-</defs>
-<rect x="0" y="0" width="1200" height="600" style="fill: #1f2224"></rect>
-<rect x="0" y="0" width="1200" height="600" style="fill: url(#bricks)"></rect>
-<rect x="0" y="600" width="1200" height="60" style="fill: #151718"></rect>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M226 320 L246 130 L300 100" style="fill: none; stroke-width: 5"></path>
-<rect x="292" y="84" width="170" height="14" rx="7" transform="rotate(-6 377 91)" style="fill: #dfe3e7"></rect>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="218" y="320" width="14" height="70" style="fill: #2b2e31"></rect>
-<rect x="150" y="80" width="150" height="250" rx="6" style="fill: #2b2e31"></rect>
-<rect x="158" y="88" width="134" height="234" rx="2" style="fill: #0f3557; stroke: none"></rect>
-<path d="M170 106H240M170 120H270M182 134H250M182 148H230M170 162H262M182 176H220M170 204H250M182 218H276M182 232H236M170 246H258M182 260H244M170 288H232" style="fill: none; stroke: #3f7fc0; stroke-width: 4; stroke-linecap: round"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="580" y="300" width="40" height="90" style="fill: #2b2e31"></rect>
-<path d="M320 160 Q600 140 880 160 L880 312 Q600 296 320 312 Z" style="fill: #2b2e31"></path>
-<path d="M330 169 Q600 150 870 169 L870 303 Q600 288 330 303 Z" style="fill: #0f3557; stroke: none"></path>
-<path d="M600 297 L600 236 Q640 214 668 232 Q700 206 736 226 Q772 204 806 222 Q840 208 870 220 L870 303 Q735 290 600 297 Z" style="fill: #c4693e; stroke: none"></path>
-<rect x="352" y="184" width="214" height="100" rx="4" style="fill: #1d4f80; stroke: none"></rect>
-<path d="M366 200H440M366 214H520M366 228H480M366 242H500M366 256H460" style="fill: none; stroke: #3f7fc0; stroke-width: 4; stroke-linecap: round"></path>
-<circle cx="650" cy="190" r="2.5" style="fill: #ffffff; stroke: none"></circle>
-<circle cx="760" cy="178" r="3" style="fill: #ffffff; stroke: none"></circle>
-<circle cx="830" cy="196" r="2" style="fill: #ffffff; stroke: none"></circle>
-<circle cx="702" cy="174" r="1.8" style="fill: #ffffff; stroke: none"></circle>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="574" y="134" width="52" height="16" rx="8" style="fill: #2b2e31"></rect>
-<circle cx="600" cy="142" r="4" style="fill: #151618"></circle>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="188" y="458" width="18" height="136" style="fill: #2b2e31"></rect>
-<rect x="1010" y="458" width="18" height="136" style="fill: #2b2e31"></rect>
-<rect x="146" y="590" width="104" height="10" rx="5" style="fill: #2b2e31"></rect>
-<rect x="968" y="590" width="104" height="10" rx="5" style="fill: #2b2e31"></rect>
-<path d="M100 446 L1100 446 L1070 386 L130 386 Z" style="fill: #4e3122"></path>
-<rect x="100" y="446" width="1000" height="14" rx="4" style="fill: #3d2619"></rect>
-<rect x="958" y="450" width="44" height="7" rx="2" style="fill: #2b2e31"></rect>
-</g>
-<rect x="560" y="580" width="150" height="18" rx="8" style="fill: #2b2e31; stroke: #5c636a; stroke-width: 2"></rect>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="358" y="322" width="58" height="72" rx="6" style="fill: #2b2e31"></rect>
-<circle cx="387" cy="368" r="15" style="fill: #151618"></circle>
-<circle cx="387" cy="337" r="6" style="fill: #151618"></circle>
-<rect x="784" y="322" width="58" height="72" rx="6" style="fill: #2b2e31"></rect>
-<circle cx="813" cy="368" r="15" style="fill: #151618"></circle>
-<circle cx="813" cy="337" r="6" style="fill: #151618"></circle>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M330 440 L850 440 L838 396 L344 396 Z" style="fill: #121314"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M420 428 L600 428 L596 404 L424 404 Z" style="fill: #2b2e31"></path>
-<path d="M432 410H588M430 416H590M428 422H592" style="fill: none; stroke: #3f7fc0; stroke-width: 3; stroke-dasharray: 6 3"></path>
-<rect x="470" y="420" width="40" height="5" rx="1" style="fill: #fcc419; stroke: none"></rect>
-<rect x="572" y="407" width="12" height="5" rx="1" style="fill: #f76707; stroke: none"></rect>
-<rect x="432" y="407" width="9" height="5" rx="1" style="fill: #3bc9db; stroke: none"></rect>
-<path d="M424 440 L598 440 L597 432 L425 432 Z" style="fill: #8a5a36"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M652 430 Q652 400 674 397 Q694 398 694 430 Z" style="fill: #2b2e31"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<ellipse cx="722" cy="405" rx="13" ry="8" style="fill: #dfe3e7"></ellipse>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="842" y="386" width="18" height="8" rx="2" style="fill: #2b2e31"></rect>
-<path d="M851 388 L851 350 L930 308 L962 304" style="fill: none; stroke-width: 6; stroke-linejoin: round"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="878" y="368" width="62" height="26" rx="5" style="fill: #2b2e31"></rect>
-<circle cx="909" cy="381" r="8" style="fill: #151618; stroke: #3bc9db"></circle>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<g transform="rotate(-14 990 303)">
-<rect x="958" y="288" width="64" height="30" rx="13" style="fill: #2b2e31"></rect>
-<path d="M968 293V313M976 291V315M984 290V316" style="fill: none; stroke: #3f7fc0; stroke-width: 2"></path>
-</g>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<ellipse cx="992" cy="390" rx="42" ry="12" style="fill: #e9e3d8"></ellipse>
-<path d="M962 390 Q966 362 994 360 Q1020 362 1024 390 Z" style="fill: #8b7560"></path>
-<circle cx="972" cy="376" r="12" style="fill: #8b7560"></circle>
-<path d="M961 371 L963 357 L971 366 Z" style="fill: #8b7560"></path>
-<path d="M974 365 L980 354 L985 367 Z" style="fill: #8b7560"></path>
-<path d="M965 377 q3 2 6 0 M975 377 q3 2 6 0" style="fill: none; stroke: #151618; stroke-width: 1.5"></path>
-<path d="M950 389 Q992 408 1034 389 Q1034 403 992 405 Q950 403 950 389 Z" style="fill: #e9e3d8"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M1066 354 Q1040 300 1052 270 Q1070 310 1066 354 Z" style="fill: #2f9e44"></path>
-<path d="M1066 354 Q1092 298 1114 292 Q1100 332 1066 354 Z" style="fill: #2f9e44"></path>
-<path d="M1066 354 Q1066 300 1080 262 Q1086 312 1066 354 Z" style="fill: #2f9e44"></path>
-<path d="M1046 394 L1088 394 L1084 352 L1050 352 Z" style="fill: #e9e3d8"></path>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="860" y="470" width="100" height="128" rx="4" style="fill: #dfe3e7"></rect>
-<rect x="872" y="486" width="76" height="100" rx="2" style="fill: url(#dots); stroke: none"></rect>
-<rect x="876" y="476" width="22" height="3" rx="1" style="fill: #2b2e31; stroke: none"></rect>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="816" y="522" width="36" height="76" rx="3" style="fill: #2b2e31"></rect>
-<circle cx="834" cy="534" r="2.5" style="fill: #3bc9db; stroke: none"></circle>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<path d="M1084 460 L1084 474" style="fill: none; stroke-width: 4"></path>
-<path d="M1062 512 Q1062 474 1084 474 Q1106 474 1106 512" style="fill: none; stroke-width: 6"></path>
-<rect x="1054" y="506" width="16" height="28" rx="6" style="fill: #2b2e31"></rect>
-<rect x="1098" y="506" width="16" height="28" rx="6" style="fill: #2b2e31"></rect>
-</g>
-<g style="stroke: #5c636a; stroke-width: 2">
-<rect x="286" y="436" width="62" height="24" rx="10" style="fill: #2b2e31"></rect>
-<path d="M270 606 Q252 524 264 470 Q317 456 370 470 Q382 524 364 606 Z" style="fill: #2b2e31"></path>
-<path d="M317 472 V600" style="fill: none; stroke: #3b6ea5; stroke-width: 6"></path>
-<path d="M286 500H348M282 524H352M284 548H350M288 572H346" style="fill: none; stroke: #3b6ea5; stroke-width: 3"></path>
-<rect x="236" y="566" width="30" height="10" rx="4" style="fill: #2b2e31"></rect>
-<rect x="368" y="566" width="30" height="10" rx="4" style="fill: #2b2e31"></rect>
-<rect x="311" y="606" width="12" height="24" rx="2" style="fill: #2b2e31"></rect>
-<path d="M252 644 L317 628 L382 644" style="fill: none; stroke-width: 6"></path>
-<circle cx="252" cy="648" r="6" style="fill: #2b2e31"></circle>
-<circle cx="382" cy="648" r="6" style="fill: #2b2e31"></circle>
-<circle cx="317" cy="651" r="6" style="fill: #2b2e31"></circle>
-</g>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1536" height="1024" viewBox="0 0 1536 1024" version="1.1" role="img" aria-labelledby="desk-title desk-description">
+  <title id="desk-title">Desk setup — editable layered illustration</title>
+  <desc id="desk-description">Straight-on standing desk with two monitors, microphone, two speakers, keyboard, two mice, connected in-ear monitors, a closed laptop, plant, a suspended white PC and a graphite/cyan chair with Atlas headrest. Every object is drawn with native vector shapes in named editable layers.</desc>
+  <metadata id="desk-metadata">{"version": 1, "canvas": {"width": 1536, "height": 1024}, "background": "#1E2021", "hotspotSpecs": [{"name": "Desktop PC", "refs": [{"id": "desktop-pc"}]}, {"name": "Alienware AW3821DW", "refs": [{"id": "ultrawide-monitor"}]}, {"name": "ASUS TUF Gaming VG27BQ", "refs": [{"id": "portrait-monitor"}]}, {"name": "Logitech C922x", "refs": [{"id": "webcam"}]}, {"name": "Logitech light", "refs": [{"id": "light-body"}]}, {"name": "RØDE PodMic", "refs": [{"id": "podmic-body"}]}, {"name": "RØDE mic arm", "refs": [{"id": "mic-arm-clamp"}, {"id": "mic-arm-left-section"}, {"id": "mic-arm-right-section"}, {"id": "mic-arm-end"}]}, {"name": "Elgato Wave XLR", "refs": [{"id": "wave-xlr"}]}, {"name": "Vanatoo Transparent Zero", "refs": [{"id": "left-speaker-click-area"}, {"id": "right-speaker-click-area"}]}, {"name": "Qudelix-5K", "refs": [{"id": "qudelix"}]}, {"name": "SIMGOT SuperMix 4", "refs": [{"id": "iems-left-loop-click-area"}, {"id": "iems-trunk-click-area"}, {"id": "iems-upper-click-area"}, {"id": "iems-lower-click-area"}]}, {"name": "Keychron K3 Pro", "refs": [{"id": "keyboard"}]}, {"name": "Logitech MX Vertical", "refs": [{"id": "mx-vertical"}]}, {"name": "Logitech G Pro X Superlight", "refs": [{"id": "superlight"}]}, {"name": "Glorious Stitch Cloth XXL", "refs": [{"id": "mousepad-shape"}]}, {"name": "Autonomous SmartDesk 2 Premium", "refs": [{"id": "desk-front-apron"}, {"id": "desk-left-leg"}, {"id": "desk-right-leg"}]}, {"name": "Herman Miller Embody Gaming", "refs": [{"id": "embody-chair"}]}, {"name": "MacBook", "additional": true, "refs": [{"id": "macbook-left-click-area"}, {"id": "macbook-bottom-click-area"}]}, {"name": "Plant", "additional": true, "refs": [{"id": "plant"}]}, {"name": "VIVO PC mount", "additional": true, "refs": [{"id": "pc-underdesk-plate"}, {"id": "pc-inner-left-retainer"}, {"id": "pc-lower-cradle", "region": [0, 0.95, 1, 0.05]}, {"id": "pc-lower-cradle", "region": [0.93, 0, 0.07, 0.95]}]}, {"name": "Atlas Headrest", "additional": true, "refs": [{"id": "atlas-cushion"}]}], "notes": ["UPS removed at user's request.", "Yrsa is not drawn because no reference was supplied."]}</metadata>
+  <defs>
+    <clipPath id="scene-ultrawide-clip">
+      <path d="M441 97H1148V329Q797 307 441 332Z" />
+    </clipPath>
+    <clipPath id="scene-portrait-clip">
+      <path d="M219 26H404V341L219 360Z" />
+    </clipPath>
+  </defs>
+  <g id="background" data-label="Background" stroke="none" inkscape:groupmode="layer" inkscape:label="Background" data-layer-key="background">
+    <rect id="page-background" x="0" y="0" width="1536" height="1024" fill="#1e2021" />
+  </g>
+  <g id="desk-frame" data-label="Standing desk · frame" data-item="Autonomous SmartDesk 2 Premium" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Standing desk · frame" data-layer-key="desk-frame">
+    <g id="desk-left-leg">
+      <path d="M155 880H231V899L179 982H112Z" fill="#34363c" />
+      <path d="M112 982H179V997H117Q111 997 111 991Z" fill="#16181c" />
+      <rect x="139" y="564" width="76" height="21" rx="4" fill="#303237" />
+      <path d="M155 585H201V919H155Z" fill="#303238" />
+      <path d="M192 585H201V919H192Z" fill="#272a2f" stroke="none" />
+      <path d="M157 756H199" fill="none" stroke="#202327" stroke-width="1.5" />
+    </g>
+    <g id="desk-right-leg">
+      <path d="M1309 880H1351L1426 982H1359Z" fill="#34363c" />
+      <path d="M1359 982H1426V992Q1426 998 1420 998H1361Z" fill="#16181c" />
+      <rect x="1322" y="564" width="76" height="21" rx="4" fill="#303237" />
+      <path d="M1337 585H1381V920H1337Z" fill="#303238" />
+      <path d="M1337 585H1345V920H1337Z" fill="#272a2f" stroke="none" />
+      <path d="M1339 756H1379" fill="none" stroke="#202327" stroke-width="1.5" />
+    </g>
+  </g>
+  <g id="pc-mount-back" data-item="VIVO PC mount" aria-label="VIVO PC mount, rear structure" inkscape:groupmode="layer" inkscape:label="VIVO mount · rear rails and lower cradle" data-layer-key="pc-mount-back" data-label="VIVO mount · rear rails and lower cradle">
+    <path id="pc-lower-cradle" d="M 1261.5 581 H 1275 V 876          C 1275 894 1265 905 1247 905          H 1120 C 1102 905 1091 894 1091 876          V 852 C 1091 848.4 1093.9 845.5 1097.5 845.5          C 1101.1 845.5 1104 848.4 1104 852          V 876 C 1104 885.8 1110.2 891 1120 891          H 1247 C 1256.8 891 1261.5 885.8 1261.5 876 Z" fill="#35383E" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect id="pc-bottom-contact-padding" x="1118" y="889.5" width="132" height="5.5" rx="2.5" fill="#202226" stroke="none" />
+    <path id="pc-underdesk-plate" d="M 1082 565 H 1284 V 579          Q 1284 583 1280 583 H 1086 Q 1082 583 1082 579 Z" fill="#35383E" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect id="pc-left-plate-connector" x="1094" y="583" width="22" height="9" rx="2" fill="#35383E" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" />
+    <rect id="pc-right-plate-connector" x="1258" y="583" width="17" height="10" rx="2" fill="#35383E" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+  <g id="desktop-pc" data-item="Desktop PC" aria-label="Desktop PC" inkscape:groupmode="layer" inkscape:label="Desktop PC · white NZXT case" data-layer-key="desktop-pc" data-label="Desktop PC · white NZXT case">
+    <g id="pc-body">
+      <path id="pc-front-body" d="M 1114 633 H 1258 V 876            Q 1258 891 1243 891 H 1129 Q 1114 891 1114 876 Z" fill="#F2F2EF" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path id="pc-top-body" d="M 1122 591 H 1250 Q 1258 591 1258 599 V 633 H 1114 V 599 Q 1114 591 1122 591 Z" fill="#F2F2EF" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="pc-front-fans" stroke="#BFD7EE" stroke-width="2">
+      <circle cx="1186" cy="715" r="54" fill="#D6E8F7" />
+      <circle cx="1186" cy="715" r="20" fill="#C4DCF1" />
+      <circle cx="1186" cy="825" r="54" fill="#D6E8F7" />
+      <circle cx="1186" cy="825" r="20" fill="#C4DCF1" />
+    </g>
+    <g id="pc-front-vents" aria-label="Regular front ventilation holes">
+      <circle id="pc-front-hole-r01-c01" cx="1131.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c02" cx="1141.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c03" cx="1151.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c04" cx="1161.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c05" cx="1171.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c06" cx="1181.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c07" cx="1191.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c08" cx="1201.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c09" cx="1211.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c10" cx="1221.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c11" cx="1231.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r01-c12" cx="1241.0" cy="650.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c01" cx="1131.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c02" cx="1141.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c03" cx="1151.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c04" cx="1161.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c05" cx="1171.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c06" cx="1181.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c07" cx="1191.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c08" cx="1201.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c09" cx="1211.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c10" cx="1221.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c11" cx="1231.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r02-c12" cx="1241.0" cy="659.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c01" cx="1131.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c02" cx="1141.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c03" cx="1151.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c04" cx="1161.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c05" cx="1171.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c06" cx="1181.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c07" cx="1191.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c08" cx="1201.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c09" cx="1211.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c10" cx="1221.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c11" cx="1231.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r03-c12" cx="1241.0" cy="668.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c01" cx="1131.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c02" cx="1141.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c03" cx="1151.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c04" cx="1161.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c05" cx="1171.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c06" cx="1181.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c07" cx="1191.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c08" cx="1201.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c09" cx="1211.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c10" cx="1221.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c11" cx="1231.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r04-c12" cx="1241.0" cy="677.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c01" cx="1131.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c02" cx="1141.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c03" cx="1151.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c04" cx="1161.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c05" cx="1171.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c06" cx="1181.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c07" cx="1191.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c08" cx="1201.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c09" cx="1211.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c10" cx="1221.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c11" cx="1231.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r05-c12" cx="1241.0" cy="687.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c01" cx="1131.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c02" cx="1141.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c03" cx="1151.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c04" cx="1161.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c05" cx="1171.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c06" cx="1181.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c07" cx="1191.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c08" cx="1201.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c09" cx="1211.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c10" cx="1221.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c11" cx="1231.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r06-c12" cx="1241.0" cy="696.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c01" cx="1131.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c02" cx="1141.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c03" cx="1151.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c04" cx="1161.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c05" cx="1171.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c06" cx="1181.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c07" cx="1191.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c08" cx="1201.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c09" cx="1211.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c10" cx="1221.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c11" cx="1231.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r07-c12" cx="1241.0" cy="705.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c01" cx="1131.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c02" cx="1141.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c03" cx="1151.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c04" cx="1161.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c05" cx="1171.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c06" cx="1181.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c07" cx="1191.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c08" cx="1201.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c09" cx="1211.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c10" cx="1221.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c11" cx="1231.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r08-c12" cx="1241.0" cy="715.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c01" cx="1131.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c02" cx="1141.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c03" cx="1151.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c04" cx="1161.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c05" cx="1171.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c06" cx="1181.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c07" cx="1191.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c08" cx="1201.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c09" cx="1211.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c10" cx="1221.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c11" cx="1231.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r09-c12" cx="1241.0" cy="724.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c01" cx="1131.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c02" cx="1141.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c03" cx="1151.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c04" cx="1161.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c05" cx="1171.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c06" cx="1181.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c07" cx="1191.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c08" cx="1201.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c09" cx="1211.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c10" cx="1221.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c11" cx="1231.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r10-c12" cx="1241.0" cy="733.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c01" cx="1131.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c02" cx="1141.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c03" cx="1151.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c04" cx="1161.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c05" cx="1171.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c06" cx="1181.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c07" cx="1191.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c08" cx="1201.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c09" cx="1211.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c10" cx="1221.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c11" cx="1231.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r11-c12" cx="1241.0" cy="743.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c01" cx="1131.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c02" cx="1141.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c03" cx="1151.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c04" cx="1161.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c05" cx="1171.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c06" cx="1181.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c07" cx="1191.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c08" cx="1201.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c09" cx="1211.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c10" cx="1221.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c11" cx="1231.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r12-c12" cx="1241.0" cy="752.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c01" cx="1131.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c02" cx="1141.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c03" cx="1151.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c04" cx="1161.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c05" cx="1171.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c06" cx="1181.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c07" cx="1191.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c08" cx="1201.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c09" cx="1211.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c10" cx="1221.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c11" cx="1231.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r13-c12" cx="1241.0" cy="761.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c01" cx="1131.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c02" cx="1141.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c03" cx="1151.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c04" cx="1161.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c05" cx="1171.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c06" cx="1181.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c07" cx="1191.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c08" cx="1201.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c09" cx="1211.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c10" cx="1221.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c11" cx="1231.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r14-c12" cx="1241.0" cy="770.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c01" cx="1131.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c02" cx="1141.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c03" cx="1151.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c04" cx="1161.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c05" cx="1171.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c06" cx="1181.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c07" cx="1191.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c08" cx="1201.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c09" cx="1211.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c10" cx="1221.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c11" cx="1231.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r15-c12" cx="1241.0" cy="780.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c01" cx="1131.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c02" cx="1141.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c03" cx="1151.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c04" cx="1161.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c05" cx="1171.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c06" cx="1181.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c07" cx="1191.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c08" cx="1201.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c09" cx="1211.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c10" cx="1221.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c11" cx="1231.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r16-c12" cx="1241.0" cy="789.5" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c01" cx="1131.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c02" cx="1141.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c03" cx="1151.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c04" cx="1161.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c05" cx="1171.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c06" cx="1181.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c07" cx="1191.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c08" cx="1201.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c09" cx="1211.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c10" cx="1221.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c11" cx="1231.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r17-c12" cx="1241.0" cy="798.8" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c01" cx="1131.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c02" cx="1141.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c03" cx="1151.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c04" cx="1161.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c05" cx="1171.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c06" cx="1181.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c07" cx="1191.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c08" cx="1201.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c09" cx="1211.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c10" cx="1221.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c11" cx="1231.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r18-c12" cx="1241.0" cy="808.1" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c01" cx="1131.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c02" cx="1141.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c03" cx="1151.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c04" cx="1161.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c05" cx="1171.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c06" cx="1181.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c07" cx="1191.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c08" cx="1201.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c09" cx="1211.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c10" cx="1221.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c11" cx="1231.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r19-c12" cx="1241.0" cy="817.4" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c01" cx="1131.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c02" cx="1141.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c03" cx="1151.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c04" cx="1161.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c05" cx="1171.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c06" cx="1181.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c07" cx="1191.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c08" cx="1201.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c09" cx="1211.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c10" cx="1221.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c11" cx="1231.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r20-c12" cx="1241.0" cy="826.7" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c01" cx="1131.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c02" cx="1141.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c03" cx="1151.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c04" cx="1161.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c05" cx="1171.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c06" cx="1181.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c07" cx="1191.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c08" cx="1201.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c09" cx="1211.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c10" cx="1221.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c11" cx="1231.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r21-c12" cx="1241.0" cy="836.0" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c01" cx="1131.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c02" cx="1141.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c03" cx="1151.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c04" cx="1161.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c05" cx="1171.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c06" cx="1181.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c07" cx="1191.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c08" cx="1201.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c09" cx="1211.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c10" cx="1221.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c11" cx="1231.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r22-c12" cx="1241.0" cy="845.3" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c01" cx="1131.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c02" cx="1141.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c03" cx="1151.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c04" cx="1161.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c05" cx="1171.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c06" cx="1181.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c07" cx="1191.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c08" cx="1201.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c09" cx="1211.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c10" cx="1221.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c11" cx="1231.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r23-c12" cx="1241.0" cy="854.6" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c01" cx="1131.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c02" cx="1141.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c03" cx="1151.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c04" cx="1161.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c05" cx="1171.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c06" cx="1181.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c07" cx="1191.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c08" cx="1201.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c09" cx="1211.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c10" cx="1221.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c11" cx="1231.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r24-c12" cx="1241.0" cy="863.9" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c01" cx="1131.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c02" cx="1141.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c03" cx="1151.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c04" cx="1161.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c05" cx="1171.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c06" cx="1181.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c07" cx="1191.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c08" cx="1201.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c09" cx="1211.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c10" cx="1221.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c11" cx="1231.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+      <circle id="pc-front-hole-r25-c12" cx="1241.0" cy="873.2" r="2.5" fill="#666A70" stroke="none" />
+    </g>
+    <g id="pc-top-vents" aria-label="Regular top ventilation holes">
+      <circle id="pc-top-hole-r01-c01" cx="1134.00" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c02" cx="1143.45" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c03" cx="1152.91" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c04" cx="1162.36" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c05" cx="1171.82" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c06" cx="1181.27" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c07" cx="1190.73" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c08" cx="1200.18" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c09" cx="1209.64" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c10" cx="1219.09" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c11" cx="1228.55" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r01-c12" cx="1238.00" cy="596.0" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c01" cx="1133.20" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c02" cx="1142.80" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c03" cx="1152.40" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c04" cx="1162.00" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c05" cx="1171.60" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c06" cx="1181.20" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c07" cx="1190.80" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c08" cx="1200.40" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c09" cx="1210.00" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c10" cx="1219.60" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c11" cx="1229.20" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r02-c12" cx="1238.80" cy="599.8" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c01" cx="1132.40" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c02" cx="1142.15" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c03" cx="1151.89" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c04" cx="1161.64" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c05" cx="1171.38" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c06" cx="1181.13" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c07" cx="1190.87" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c08" cx="1200.62" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c09" cx="1210.36" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c10" cx="1220.11" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c11" cx="1229.85" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r03-c12" cx="1239.60" cy="603.6" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c01" cx="1131.60" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c02" cx="1141.49" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c03" cx="1151.38" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c04" cx="1161.27" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c05" cx="1171.16" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c06" cx="1181.05" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c07" cx="1190.95" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c08" cx="1200.84" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c09" cx="1210.73" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c10" cx="1220.62" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c11" cx="1230.51" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r04-c12" cx="1240.40" cy="607.4" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c01" cx="1130.80" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c02" cx="1140.84" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c03" cx="1150.87" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c04" cx="1160.91" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c05" cx="1170.95" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c06" cx="1180.98" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c07" cx="1191.02" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c08" cx="1201.05" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c09" cx="1211.09" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c10" cx="1221.13" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c11" cx="1231.16" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+      <circle id="pc-top-hole-r05-c12" cx="1241.20" cy="611.2" r="1.2" fill="#666A70" stroke="none" />
+    </g>
+    <g id="pc-top-ports" aria-label="Small top ports">
+      <rect id="pc-usb-a-port" x="1176.5" y="620" width="5.5" height="2.5" rx="0.5" fill="#4A4E54" stroke="none" />
+      <rect id="pc-usb-c-port" x="1187.5" y="620" width="4" height="2.5" rx="1.25" fill="#4A4E54" stroke="none" />
+      <circle id="pc-audio-port" cx="1200" cy="621.25" r="1.45" fill="#4A4E54" stroke="none" />
+    </g>
+    <g id="pc-power-button" aria-label="White power button with gray outline">
+      <path id="pc-power-button-outline" d="M 1224.5 622            C 1224.5 619.2 1229 617 1234.5 617            C 1240 617 1244.5 619.2 1244.5 622            C 1244.5 624.8 1240 627 1234.5 627            C 1229 627 1224.5 624.8 1224.5 622 Z" fill="#FFFFFF" stroke="#72777C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="pc-mount-front" data-item="VIVO PC mount" aria-label="VIVO PC mount, inner side retainer" inkscape:groupmode="layer" inkscape:label="VIVO mount · short inner retainer" data-layer-key="pc-mount-front" data-label="VIVO mount · short inner retainer">
+    <path id="pc-inner-left-retainer" d="M 1117.5 590.5          C 1105 590.5 1098 598.5 1098 611          V 714 H 1111 V 611          C 1111 605.5 1113 603.5 1117.5 603.5 Z" fill="#35383E" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect id="pc-inner-left-retainer-contact" x="1097" y="707" width="15" height="20" rx="7.5" fill="#41454B" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+  <g id="desktop" data-label="Standing desk · tabletop" data-item="Autonomous SmartDesk 2 Premium" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Standing desk · tabletop" data-layer-key="desktop">
+    <path id="desk-front-apron" d="M36 539H1499V553Q1499 565 1486 565H49Q35 565 35 552Z" fill="#493027" />
+    <path id="desk-top" d="M113 410H1424Q1436 410 1443 426L1496 532Q1503 545 1488 546H48Q32 546 39 532L96 425Q102 410 113 410Z" fill="#624235" />
+    <path d="M49 547H1487" fill="none" stroke="#805543" stroke-width="1.2" />
+    <g id="desk-controller" transform="translate(1393 564)">
+      <path d="M0 0H69V13Q69 17 65 17H5Q0 17 0 13Z" fill="#202226" />
+      <path d="M10 7l3-3 3 3M24 4l3 3 3-3" fill="none" stroke="#71767b" stroke-width="1.1" />
+      <circle cx="43" cy="7" r="1.2" fill="#71767b" stroke="none" />
+      <circle cx="51" cy="7" r="1.2" fill="#71767b" stroke="none" />
+      <circle cx="59" cy="7" r="1.2" fill="#71767b" stroke="none" />
+    </g>
+  </g>
+  <g id="macbook" data-label="Closed silver MacBook" data-item="MacBook" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Closed silver MacBook" data-layer-key="macbook">
+    <rect id="macbook-lid" x="145" y="282" width="231" height="148" rx="7" fill="#b6b8bf" />
+    <path d="M152 285H368" fill="none" stroke="#d3d5da" stroke-width="1.6" />
+    <path d="M197 410H332Q337 410 337 415V435H320V417H211V437H196V415Q196 410 197 410Z" fill="#9b9fa7" />
+    <path d="M212 413H319" fill="none" stroke="#d4d5d9" stroke-width="1.5" />
+    <rect id="macbook-left-click-area" x="145" y="283" width="63" height="147" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+    <rect id="macbook-bottom-click-area" x="196" y="375" width="180" height="63" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+  </g>
+  <g id="monitor-support" data-label="Monitor support · left of speaker" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Monitor support · left of speaker" data-layer-key="monitor-support">
+    <path d="M425 294H464L518 273H636" stroke="#121519" stroke-width="14" fill="none" />
+    <path d="M424 281H397L371 259" stroke="#121519" stroke-width="12" fill="none" />
+    <rect x="417" y="289" width="18" height="125" rx="4" fill="#2d3035" />
+    <path d="M411 407H442Q448 407 448 413V423H405V413Q405 407 411 407Z" fill="#303238" />
+    <path d="M408 420H445" fill="none" stroke="#53575e" stroke-width="1.3" />
+  </g>
+  <g id="left-speaker" data-label="Vanatoo speaker · left" data-item="Vanatoo Transparent Zero" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Vanatoo speaker · left" data-layer-key="left-speaker">
+    <path d="M463 302Q463 297 468 297H548Q553 297 553 302V435Q553 442 547 442H468Q461 442 461 435Z" fill="#25282d" />
+    <path d="M468 306H547V431Q547 436 542 436H473Q467 436 467 431Z" fill="#292c32" stroke="#202328" stroke-width="1.5" />
+    <path d="M469 438H546" fill="none" stroke="#44484f" stroke-width="1.3" />
+    <g id="left-speaker-drivers">
+      <path d="M470 348H544V428Q544 432 540 432H474Q470 432 470 428Z" fill="#363a41" stroke="#202328" stroke-width="1.5" />
+      <circle cx="507" cy="360" r="6.5" fill="#1c1f23" stroke="#111315" stroke-width="2" />
+      <circle cx="507" cy="401" r="23" fill="#1c1f23" stroke="#111315" stroke-width="2.5" />
+      <circle cx="507" cy="401" r="15" fill="#2a2e34" stroke="#3f444b" stroke-width="1.5" />
+      <circle cx="507" cy="401" r="5.5" fill="#3a3f46" stroke="none" />
+    </g>
+    <rect id="left-speaker-click-area" x="463" y="344" width="88" height="98" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+  </g>
+  <g id="right-speaker" data-label="Vanatoo speaker · right" data-item="Vanatoo Transparent Zero" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Vanatoo speaker · right" data-layer-key="right-speaker">
+    <path d="M1077 301Q1077 296 1083 296H1157Q1163 296 1163 302V435Q1163 442 1157 442H1083Q1076 442 1076 435Z" fill="#25282d" />
+    <path d="M1082 306H1157V431Q1157 436 1152 436H1087Q1081 436 1081 431Z" fill="#292c32" stroke="#202328" stroke-width="1.5" />
+    <path d="M1084 438H1155" fill="none" stroke="#44484f" stroke-width="1.3" />
+    <g id="right-speaker-drivers">
+      <path d="M1082 348H1156V428Q1156 432 1152 432H1086Q1082 432 1082 428Z" fill="#363a41" stroke="#202328" stroke-width="1.5" />
+      <circle cx="1119" cy="360" r="6.5" fill="#1c1f23" stroke="#111315" stroke-width="2" />
+      <circle cx="1119" cy="401" r="23" fill="#1c1f23" stroke="#111315" stroke-width="2.5" />
+      <circle cx="1119" cy="401" r="15" fill="#2a2e34" stroke="#3f444b" stroke-width="1.5" />
+      <circle cx="1119" cy="401" r="5.5" fill="#3a3f46" stroke="none" />
+    </g>
+    <rect id="right-speaker-click-area" x="1079" y="344" width="82" height="98" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+  </g>
+  <g id="plant" data-label="Plant · right desk corner" data-item="Plant" transform="translate(145 14)" stroke-linecap="round" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Plant · right desk corner" data-layer-key="plant">
+    <g id="plant-pot" stroke="#111315" stroke-width="2.5">
+      <ellipse cx="1249" cy="423" rx="46" ry="14" fill="#a65c34" />
+      <ellipse cx="1249" cy="420" rx="42" ry="9" fill="#c47a44" />
+      <path d="M1208 358L1218 417Q1248 430 1280 417L1290 358Z" fill="#b86b3b" />
+      <ellipse cx="1249" cy="347" rx="47" ry="10" fill="#8b4829" />
+      <ellipse cx="1249" cy="347" rx="40" ry="6.5" fill="#272520" stroke="none" />
+    </g>
+    <g id="plant-stems" fill="none" stroke="#8c6746" stroke-width="4">
+      <path d="M1250 356C1245 316 1258 277 1253 238C1250 211 1265 188 1251 166" />
+      <path d="M1252 321C1229 286 1212 270 1186 266M1252 303C1277 276 1296 260 1323 253M1254 276C1264 245 1291 232 1306 227M1254 248C1235 218 1223 209 1207 207M1256 212C1266 195 1286 188 1305 189" />
+    </g>
+    <g id="plant-leaves" stroke="#111315" stroke-width="2">
+      <path d="M1251.0 166.0Q1254.0 144.0 1234.1 134.2Q1231.1 156.2 1251.0 166.0Z" fill="#548c37" />
+      <path d="M1251.0 166.0Q1271.8 156.0 1270.0 133.1Q1249.2 143.0 1251.0 166.0Z" fill="#578f38" />
+      <path d="M1186.0 266.0Q1166.6 246.5 1141.0 256.4Q1160.4 275.9 1186.0 266.0Z" fill="#3e7735" />
+      <path d="M1222.0 283.0Q1200.4 283.5 1192.5 303.6Q1214.1 303.2 1222.0 283.0Z" fill="#447b36" />
+      <path d="M1206.0 270.0Q1207.2 252.0 1191.0 244.0Q1189.8 262.0 1206.0 270.0Z" fill="#478239" />
+      <path d="M1323.0 253.0Q1349.8 263.7 1370.0 243.0Q1343.1 232.4 1323.0 253.0Z" fill="#4d8838" />
+      <path d="M1290.0 274.0Q1296.2 296.2 1319.1 298.4Q1312.9 276.3 1290.0 274.0Z" fill="#4b8437" />
+      <path d="M1306.0 227.0Q1332.5 224.3 1339.7 198.7Q1313.2 201.4 1306.0 227.0Z" fill="#538f37" />
+      <path d="M1282.0 238.0Q1289.2 221.5 1276.8 208.5Q1269.5 225.0 1282.0 238.0Z" fill="#4c873b" />
+      <path d="M1207.0 207.0Q1193.4 184.1 1167.1 188.4Q1180.7 211.3 1207.0 207.0Z" fill="#407a38" />
+      <path d="M1232.0 224.0Q1213.2 219.1 1201.9 234.9Q1220.7 239.8 1232.0 224.0Z" fill="#478239" />
+      <path d="M1222.0 213.0Q1225.1 196.1 1210.2 187.6Q1207.0 204.5 1222.0 213.0Z" fill="#3e7735" />
+      <path d="M1305.0 189.0Q1329.7 194.1 1343.9 173.3Q1319.2 168.2 1305.0 189.0Z" fill="#548b3b" />
+      <path d="M1280.0 194.0Q1288.7 179.2 1277.6 166.1Q1268.8 180.9 1280.0 194.0Z" fill="#578f38" />
+      <path d="M1251.0 316.0Q1269.8 320.9 1281.1 305.1Q1262.3 300.2 1251.0 316.0Z" fill="#4c873b" />
+      <path d="M1250.0 326.0Q1239.3 311.5 1221.8 315.7Q1232.5 330.3 1250.0 326.0Z" fill="#3c7536" />
+    </g>
+    <g id="plant-pot-front" stroke="#111315" stroke-width="2.5">
+      <path d="M1203 348V361Q1248 375 1295 361V348Q1248 362 1203 348Z" fill="#cb804a" />
+    </g>
+  </g>
+  <g id="portrait-monitor" data-label="ASUS portrait monitor" data-item="ASUS TUF Gaming VG27BQ" stroke="#111315" stroke-width="3" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="ASUS portrait monitor" data-layer-key="portrait-monitor">
+    <path id="portrait-bezel" d="M217 16H406Q415 16 415 25V348Q415 354 408 356L218 373Q209 374 209 365V26Q209 16 217 16Z" fill="#303239" />
+    <path d="M216 23H408V346L216 366Z" fill="#090c10" stroke="none" />
+    <g id="portrait-wallpaper" clip-path="url(#scene-portrait-clip)" stroke="none">
+      <rect x="217" y="25" width="192" height="342" fill="#145b9c" />
+      <path d="M216 182C237 173 251 160 269 161S294 167 308 137S333 114 347 99S373 64 406 54V369H216Z" fill="#1279be" />
+      <path d="M216 213C242 214 249 186 270 184S306 182 321 153S346 148 362 116S381 95 408 90V369H216Z" fill="#259ee4" />
+      <path d="M215 206C242 193 261 160 280 168S294 184 307 192S333 191 350 213S371 215 382 227S400 217 411 232V372H214Z" fill="#d28d9f" />
+      <path d="M215 212C239 209 252 174 276 184S280 202 305 213S329 206 347 226S375 229 386 247S401 239 412 242V372H215Z" fill="#f2aa8b" />
+      <path d="M214 246C240 210 264 215 282 240S304 249 324 259S350 250 371 272S397 272 413 266V373H214Z" fill="#f38d74" />
+      <path d="M214 264C245 233 267 247 280 261S301 279 323 289S353 283 370 308S393 289 413 296V374H214Z" fill="#af7794" />
+      <path d="M214 298C235 282 245 252 266 252S288 282 308 298S333 292 351 319S387 314 413 306V373H214Z" fill="#93658a" />
+      <path d="M214 333C239 308 251 294 272 308S298 322 316 331S347 328 368 342S396 330 413 329V374H214Z" fill="#c08097" />
+    </g>
+    <g id="portrait-stars" fill="#a8e0fc" stroke="none">
+      <path d="M258 48L260 65L274 69L260 72L258 89L256 72L243 69L256 65Z" />
+      <circle cx="315" cy="45" r="1.6" />
+      <circle cx="335" cy="91" r="1.7" />
+      <circle cx="273" cy="104" r="1.6" />
+      <circle cx="369" cy="151" r="1.7" />
+    </g>
+  </g>
+  <g id="ultrawide-monitor" data-label="Alienware ultrawide monitor" data-item="Alienware AW3821DW" stroke="#111315" stroke-width="3" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Alienware ultrawide monitor" data-layer-key="ultrawide-monitor">
+    <path id="ultrawide-bezel" d="M439 86H1150Q1159 86 1159 96V332Q1159 341 1151 340Q797 319 439 344Q430 345 430 335V96Q430 86 439 86Z" fill="#303239" />
+    <path d="M437 94H1151V334Q798 312 437 337Z" fill="#090c10" stroke="none" />
+    <g id="ultrawide-wallpaper" clip-path="url(#scene-ultrawide-clip)" stroke="none">
+      <rect x="439" y="95" width="714" height="242" fill="#145b9c" />
+      <path d="M439 230C513 209 559 240 611 219S697 221 739 195S793 184 817 162S847 163 870 136S913 126 943 108S1005 103 1036 94H1153V340H439Z" fill="#147bc0" />
+      <path d="M439 258C497 243 536 272 580 245S663 270 716 224S786 234 826 205S899 215 932 173S1006 191 1043 153S1092 155 1114 122S1142 105 1154 92V342H439Z" fill="#249fe9" />
+      <path d="M439 165C464 164 477 143 501 153S522 174 542 178S555 208 579 209S598 234 618 239S652 229 676 252S708 225 735 223S757 199 782 211S822 231 842 224S864 248 885 242S917 264 940 250S968 230 991 224S1027 231 1047 215S1085 209 1104 184S1128 145 1155 145V345H439Z" fill="#cc91a8" />
+      <path d="M439 178C465 170 478 151 499 163S519 181 538 185S542 220 563 220S584 247 603 251S638 243 663 268S696 238 721 234S759 214 786 224S821 241 842 235S866 262 888 253S915 277 940 264S965 243 990 238S1033 243 1050 229S1086 222 1107 201S1127 167 1154 157V345H439Z" fill="#f2ac89" />
+      <path d="M439 191C462 182 482 173 501 184S520 190 524 212S557 228 568 244S603 269 627 264S657 286 676 283S707 252 731 257S760 234 784 244S810 262 838 252S872 275 889 266S919 290 942 280S969 254 994 252S1028 259 1053 241S1082 242 1107 213S1129 184 1153 175V345H439Z" fill="#f28b75" />
+      <path d="M439 207C466 198 492 193 514 208S530 242 553 244S583 275 604 278S635 263 656 285S687 292 713 272S745 271 766 260S803 280 827 268S859 288 884 280S912 310 940 291S974 284 997 278S1035 276 1063 255S1100 258 1120 229S1144 215 1155 212V347H439Z" fill="#bd7d99" />
+      <path d="M439 240C465 209 485 227 495 245S520 266 538 262S567 278 588 298S617 287 641 307S683 300 707 283S735 303 758 286S787 293 812 307S839 287 861 301S886 311 910 319S944 306 966 313S997 295 1020 300S1055 284 1074 290S1110 262 1154 269V348H439Z" fill="#95678b" />
+      <path d="M439 294C476 284 496 274 520 292S550 305 578 308S615 321 641 318S674 307 698 321S735 306 759 315S788 329 816 324S847 318 876 331S913 319 941 325S978 309 1007 312S1049 296 1081 298S1125 275 1154 277V350H439Z" fill="#ba829e" />
+    </g>
+    <g id="ultrawide-stars" fill="#b0e8ff" stroke="none">
+      <path d="M696 113L699 128L714 131L699 134L696 150L693 134L679 131L693 128Z" />
+      <path d="M1050 107L1052 116L1061 118L1052 120L1050 130L1048 120L1039 118L1048 116Z" />
+      <circle cx="825" cy="120" r="2" />
+      <circle cx="613" cy="158" r="2.4" />
+      <circle cx="660" cy="193" r="1.9" />
+      <circle cx="1008" cy="169" r="1.6" />
+    </g>
+  </g>
+  <g id="light-bar" data-label="Logitech light bar" data-item="Logitech light" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Logitech light bar" data-layer-key="light-bar">
+    <path id="light-support" d="M536 54H557V86H536Z" fill="#2b2e33" />
+    <rect id="light-body" x="442" y="36" width="303" height="20" rx="10" fill="#ece9e4" />
+  </g>
+  <g id="webcam" data-label="Logitech C922x webcam" data-item="Logitech C922x" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Logitech C922x webcam" data-layer-key="webcam">
+    <path d="M747 86H785V95H747Z" fill="#171a1e" />
+    <rect x="719" y="65" width="95" height="25" rx="12" fill="#34363d" />
+    <rect x="726" y="70" width="21" height="14" rx="6" fill="#282b31" stroke="none" />
+    <rect x="785" y="70" width="21" height="14" rx="6" fill="#282b31" stroke="none" />
+    <circle cx="766.5" cy="77.5" r="7.2" fill="#181b20" />
+    <circle cx="766.5" cy="77.5" r="3.1" fill="#303944" stroke="#101318" stroke-width="1.3" />
+    <circle cx="768" cy="76" r="1" fill="#748899" stroke="none" />
+  </g>
+  <g id="mousepad" data-label="Glorious XXL mousepad" data-item="Glorious Stitch Cloth XXL" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Glorious XXL mousepad" data-layer-key="mousepad">
+    <path id="mousepad-shape" d="M500 447H1149Q1160 447 1168 461L1209 526Q1217 539 1201 539H464Q448 539 455 525L487 460Q492 447 500 447Z" fill="#282b31" />
+    <path d="M498 452H1150M461 534H1205" fill="none" stroke="#33373e" stroke-width="1.2" />
+  </g>
+  <g id="qudelix" data-item="Qudelix-5K" aria-label="Qudelix-5K" inkscape:groupmode="layer" inkscape:label="Qudelix-5K" data-layer-key="qudelix" data-label="Qudelix-5K">
+    <title>Qudelix-5K</title>
+    <path d="M 159 480.2 H 202.7 V 483.5 H 159 Z" fill="#151A1E" stroke="#111315" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" id="qudelix-clip" />
+    <rect id="qudelix-body" x="157" y="464.7" width="47.2" height="18.1" rx="2.1" fill="#282D33" stroke="#111315" stroke-width="2.1" />
+    <path d="M 158.7 478.5 H 202.3" fill="none" stroke="#3C444D" stroke-width=".85" stroke-linecap="round" stroke-linejoin="round" />
+    <rect id="qudelix-plug" x="145.1" y="466.8" width="12.1" height="6.3" rx="1.1" fill="#C6C9CA" stroke="#111315" stroke-width="1.3" />
+    <path d="M 149.7 467.5 V 472.3 M 154.3 467.5 V 472.3" fill="none" stroke="#747B83" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round" />
+    <circle id="qudelix-status" cx="198.2" cy="469" r=".78" fill="#3D6B8A" />
+  </g>
+  <g id="iems" data-item="SIMGOT SuperMix 4" aria-label="SIMGOT SuperMix 4" inkscape:groupmode="layer" inkscape:label="SIMGOT SuperMix 4 · cable and earpieces" data-layer-key="iems" data-label="SIMGOT SuperMix 4 · cable and earpieces">
+    <title>SIMGOT SuperMix 4</title>
+    <rect id="iems-left-loop-click-area" x="114.98" y="466.37" width="29.47" height="59.52" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+    <rect id="iems-trunk-click-area" x="142.45" y="486.08" width="174.53" height="39.81" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+    <rect id="iems-upper-click-area" x="310.27" y="436.72" width="132.47" height="67.81" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+    <rect id="iems-lower-click-area" x="310.27" y="481.03" width="101.28" height="42.46" fill="#1971c2" opacity="0" stroke="none" pointer-events="none" />
+    <g id="iems-main-cable">
+      <path d="M 144.8 469.9 C 120.9 469.2 112.2 483 123.1 498.5 C 134 515.3 155.6 524.7 178.9 521.9 C 209.8 518.2 242.9 503.9 269.7 502.1 C 279.8 501.4 287.4 501.5 295.5 502" fill="none" stroke="#A6ADB2" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 144.8 469.9 C 120.9 469.2 112.2 483 123.1 498.5 C 134 515.3 155.6 524.7 178.9 521.9 C 209.8 518.2 242.9 503.9 269.7 502.1 C 279.8 501.4 287.4 501.5 295.5 502" fill="none" stroke="#D7DADB" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="iems-upper-lead">
+      <path d="M 313.5 501.3 C 340.8 490.9 365.9 457.8 393.9 445.4 C 411.8 437.3 432.4 437.4 438.1 451.4 C 441.8 459.7 437.9 467.7 431 470.6" fill="none" stroke="#A6ADB2" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 313.5 501.3 C 340.8 490.9 365.9 457.8 393.9 445.4 C 411.8 437.3 432.4 437.4 438.1 451.4 C 441.8 459.7 437.9 467.7 431 470.6" fill="none" stroke="#D7DADB" stroke-width="1.1025" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="iems-lower-lead">
+      <path d="M 313.5 503.2 C 339.6 505 364.5 485.8 382.8 484.5 C 397.3 482.8 409.7 490.3 408.2 500.8 C 407.4 506.8 403.9 511.8 399.4 513.5" fill="none" stroke="#A6ADB2" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 313.5 503.2 C 339.6 505 364.5 485.8 382.8 484.5 C 397.3 482.8 409.7 490.3 408.2 500.8 C 407.4 506.8 403.9 511.8 399.4 513.5" fill="none" stroke="#D7DADB" stroke-width="1.1025" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <rect id="iems-y-splitter" x="294.6" y="498.1" width="19.8" height="8.0" rx="1.05" fill="#C6CBCD" stroke="#171B1F" stroke-width="1.15" />
+    <path d="M 297.1 499.8 H 311.8" fill="none" stroke="#EDF0F0" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" />
+    <g id="iems-upper-earpiece">
+      <title>Upper SuperMix 4 earpiece</title>
+      <path d="M 423 460.9 C 429 460.2 434.7 465.2 434.3 470.7 C 434 476.2 428.5 479.8 423.3 477.6 L 416.6 473.8 Q 413.8 469.8 417.7 464.8 Q 420 461.7 423 460.9 Z" fill="#242A30" stroke="#101418" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 423.8 463.4 C 427.8 463.7 431.2 466.3 431 469.7 Q 429 473.8 424.3 472.7 L 419.1 469.7 Z" fill="#3A4148" stroke="#171C21" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="411.4" cy="465.3" rx="6.8" ry="7.5" transform="rotate(24 411.4 465.3)" fill="#A7AFB7" stroke="#11161B" stroke-width="1.5" />
+      <path d="M 432.1 468.6 L 434.9 467.6" fill="none" stroke="#A8B3BC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <g id="iems-lower-earpiece">
+      <title>Lower SuperMix 4 earpiece</title>
+      <path d="M 391.4 502.3 C 397.3 501.7 403.5 507.1 403.1 513.2 C 402.7 519.1 396.7 522.1 391.7 520 L 385.5 516.5 Q 381.5 513.4 385 507.7 Q 387.5 503.3 391.4 502.3 Z" fill="#242A30" stroke="#101418" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 392.3 505 C 396.2 504.9 400.3 508.2 399.8 511.8 Q 397.8 515.7 393.5 514.8 L 387.4 511.6 Z" fill="#3A4148" stroke="#171C21" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="380.3" cy="507.2" rx="6.9" ry="7.5" transform="rotate(22 380.3 507.2)" fill="#A7AFB7" stroke="#11161B" stroke-width="1.5" />
+      <path d="M 400.2 511.4 L 403.3 509.8" fill="none" stroke="#A8B3BC" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+  <g id="keyboard" data-item="Keychron K3 Pro" aria-label="Keychron K3 Pro" inkscape:groupmode="layer" inkscape:label="Keychron K3 Pro · dark nSA keycaps" data-layer-key="keyboard" data-label="Keychron K3 Pro · dark nSA keycaps">
+    <title>Keychron K3 Pro</title>
+    <path d="M 595 455.5 L 836.5 455.5 Q 840.5 455.5 841.4 459.3 L 851 516.3 Q 852 522 846 522 L 589 522 Q 583.8 522 584.6 516.5 L 591.6 459.2 Q 592.1 455.5 595 455.5 Z" fill="#0B0E11" stroke="#111315" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" id="keyboard-chassis" />
+    <path d="M 585.2 514.5 Q 717.5 517 850.5 514.5 L 850.4 518 Q 850.2 521.4 846.3 521.4 L 589.2 521.4 Q 585 521.4 585.2 518 Z" fill="#161B20" stroke="#111315" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" id="keyboard-front-edge" />
+    <g id="keyboard-row-1">
+      <g id="keyboard-escape">
+        <path d="M 593.69 465.01 L 606.171 465.01 Q 606.621 465.01 606.621 465.46 L 606.621 466.21 Q 606.621 466.66 606.171 466.66 L 593.69 466.66 Q 593.24 466.66 593.24 466.21 L 593.24 465.46 Q 593.24 465.01 593.69 465.01 Z" fill="#2498A2" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 594.559 458.9 L 606.729 458.9 Q 607.279 458.9 607.22 459.447 L 606.679 464.464 Q 606.621 465.01 606.071 465.01 L 593.79 465.01 Q 593.24 465.01 593.309 464.465 L 593.94 459.446 Q 594.009 458.9 594.559 458.9 Z" fill="#39D3D6" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-2">
+        <path d="M 609.105 465.01 L 621.586 465.01 Q 622.036 465.01 622.036 465.46 L 622.036 466.21 Q 622.036 466.66 621.586 466.66 L 609.105 466.66 Q 608.655 466.66 608.655 466.21 L 608.655 465.46 Q 608.655 465.01 609.105 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 609.846 458.9 L 622.016 458.9 Q 622.566 458.9 622.518 459.448 L 622.083 464.462 Q 622.036 465.01 621.486 465.01 L 609.205 465.01 Q 608.655 465.01 608.713 464.463 L 609.239 459.447 Q 609.296 458.9 609.846 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 611.925 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-3">
+        <path d="M 624.521 465.01 L 637.001 465.01 Q 637.451 465.01 637.451 465.46 L 637.451 466.21 Q 637.451 466.66 637.001 466.66 L 624.521 466.66 Q 624.071 466.66 624.071 466.21 L 624.071 465.46 Q 624.071 465.01 624.521 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 625.134 458.9 L 637.304 458.9 Q 637.854 458.9 637.817 459.449 L 637.487 464.462 Q 637.451 465.01 636.901 465.01 L 624.621 465.01 Q 624.071 465.01 624.117 464.462 L 624.538 459.448 Q 624.584 458.9 625.134 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 627.251 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-4">
+        <path d="M 639.936 465.01 L 652.416 465.01 Q 652.866 465.01 652.866 465.46 L 652.866 466.21 Q 652.866 466.66 652.416 466.66 L 639.936 466.66 Q 639.486 466.66 639.486 466.21 L 639.486 465.46 Q 639.486 465.01 639.936 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 640.421 458.9 L 652.591 458.9 Q 653.141 458.9 653.116 459.449 L 652.891 464.461 Q 652.866 465.01 652.316 465.01 L 640.036 465.01 Q 639.486 465.01 639.521 464.461 L 639.837 459.449 Q 639.871 458.9 640.421 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 642.576 460.724 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-5">
+        <path d="M 655.351 465.01 L 667.831 465.01 Q 668.281 465.01 668.281 465.46 L 668.281 466.21 Q 668.281 466.66 667.831 466.66 L 655.351 466.66 Q 654.901 466.66 654.901 466.21 L 654.901 465.46 Q 654.901 465.01 655.351 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 655.709 458.9 L 667.879 458.9 Q 668.429 458.9 668.415 459.45 L 668.295 464.461 Q 668.281 465.01 667.731 465.01 L 655.451 465.01 Q 654.901 465.01 654.924 464.461 L 655.136 459.45 Q 655.159 458.9 655.709 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 657.902 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-6">
+        <path d="M 670.766 465.01 L 683.247 465.01 Q 683.697 465.01 683.697 465.46 L 683.697 466.21 Q 683.697 466.66 683.247 466.66 L 670.766 466.66 Q 670.316 466.66 670.316 466.21 L 670.316 465.46 Q 670.316 465.01 670.766 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 670.996 458.9 L 683.166 458.9 Q 683.716 458.9 683.714 459.45 L 683.698 464.46 Q 683.697 465.01 683.147 465.01 L 670.866 465.01 Q 670.316 465.01 670.328 464.461 L 670.435 459.45 Q 670.446 458.9 670.996 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-7">
+        <path d="M 686.182 465.01 L 698.662 465.01 Q 699.112 465.01 699.112 465.46 L 699.112 466.21 Q 699.112 466.66 698.662 466.66 L 686.182 466.66 Q 685.732 466.66 685.732 466.21 L 685.732 465.46 Q 685.732 465.01 686.182 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 686.284 458.9 L 698.454 458.9 Q 699.004 458.9 699.013 459.45 L 699.102 464.46 Q 699.112 465.01 698.562 465.01 L 686.282 465.01 Q 685.732 465.01 685.732 464.46 L 685.734 459.45 Q 685.734 458.9 686.284 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 688.553 460.724 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-8">
+        <path d="M 701.597 465.01 L 714.077 465.01 Q 714.527 465.01 714.527 465.46 L 714.527 466.21 Q 714.527 466.66 714.077 466.66 L 701.597 466.66 Q 701.147 466.66 701.147 466.21 L 701.147 465.46 Q 701.147 465.01 701.597 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 701.571 458.9 L 713.741 458.9 Q 714.291 458.9 714.312 459.45 L 714.506 464.461 Q 714.527 465.01 713.977 465.01 L 701.697 465.01 Q 701.147 465.01 701.135 464.461 L 701.033 459.45 Q 701.021 458.9 701.571 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 703.879 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-9">
+        <path d="M 717.012 465.01 L 729.492 465.01 Q 729.942 465.01 729.942 465.46 L 729.942 466.21 Q 729.942 466.66 729.492 466.66 L 717.012 466.66 Q 716.562 466.66 716.562 466.21 L 716.562 465.46 Q 716.562 465.01 717.012 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 716.859 458.9 L 729.029 458.9 Q 729.579 458.9 729.611 459.449 L 729.91 464.461 Q 729.942 465.01 729.392 465.01 L 717.112 465.01 Q 716.562 465.01 716.539 464.461 L 716.332 459.45 Q 716.309 458.9 716.859 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 719.204 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-10">
+        <path d="M 732.427 465.01 L 744.908 465.01 Q 745.358 465.01 745.358 465.46 L 745.358 466.21 Q 745.358 466.66 744.908 466.66 L 732.427 466.66 Q 731.977 466.66 731.977 466.21 L 731.977 465.46 Q 731.977 465.01 732.427 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 732.146 458.9 L 744.316 458.9 Q 744.866 458.9 744.91 459.448 L 745.313 464.462 Q 745.358 465.01 744.808 465.01 L 732.527 465.01 Q 731.977 465.01 731.943 464.461 L 731.631 459.449 Q 731.596 458.9 732.146 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 734.53 460.724 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-11">
+        <path d="M 747.842 465.01 L 760.323 465.01 Q 760.773 465.01 760.773 465.46 L 760.773 466.21 Q 760.773 466.66 760.323 466.66 L 747.842 466.66 Q 747.392 466.66 747.392 466.21 L 747.392 465.46 Q 747.392 465.01 747.842 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 747.434 458.9 L 759.604 458.9 Q 760.154 458.9 760.209 459.447 L 760.717 464.463 Q 760.773 465.01 760.223 465.01 L 747.942 465.01 Q 747.392 465.01 747.347 464.462 L 746.93 459.448 Q 746.884 458.9 747.434 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-12">
+        <path d="M 763.258 465.01 L 775.738 465.01 Q 776.188 465.01 776.188 465.46 L 776.188 466.21 Q 776.188 466.66 775.738 466.66 L 763.258 466.66 Q 762.808 466.66 762.808 466.21 L 762.808 465.46 Q 762.808 465.01 763.258 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 762.721 458.9 L 774.891 458.9 Q 775.441 458.9 775.508 459.446 L 776.121 464.464 Q 776.188 465.01 775.638 465.01 L 763.358 465.01 Q 762.808 465.01 762.751 464.463 L 762.228 459.447 Q 762.171 458.9 762.721 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 765.181 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-13">
+        <path d="M 778.673 465.01 L 791.153 465.01 Q 791.603 465.01 791.603 465.46 L 791.603 466.21 Q 791.603 466.66 791.153 466.66 L 778.673 466.66 Q 778.223 466.66 778.223 466.21 L 778.223 465.46 Q 778.223 465.01 778.673 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 778.009 458.9 L 790.179 458.9 Q 790.729 458.9 790.806 459.444 L 791.525 464.466 Q 791.603 465.01 791.053 465.01 L 778.773 465.01 Q 778.223 465.01 778.155 464.465 L 777.527 459.446 Q 777.459 458.9 778.009 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 780.507 460.724 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-14">
+        <path d="M 794.088 465.01 L 806.568 465.01 Q 807.018 465.01 807.018 465.46 L 807.018 466.21 Q 807.018 466.66 806.568 466.66 L 794.088 466.66 Q 793.638 466.66 793.638 466.21 L 793.638 465.46 Q 793.638 465.01 794.088 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 793.296 458.9 L 805.466 458.9 Q 806.016 458.9 806.105 459.443 L 806.929 464.468 Q 807.018 465.01 806.468 465.01 L 794.188 465.01 Q 793.638 465.01 793.559 464.466 L 792.826 459.444 Q 792.746 458.9 793.296 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 795.833 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-15">
+        <path d="M 809.503 465.01 L 821.984 465.01 Q 822.434 465.01 822.434 465.46 L 822.434 466.21 Q 822.434 466.66 821.984 466.66 L 809.503 466.66 Q 809.053 466.66 809.053 466.21 L 809.053 465.46 Q 809.053 465.01 809.503 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 808.584 458.9 L 820.754 458.9 Q 821.304 458.9 821.404 459.441 L 822.334 464.47 Q 822.434 465.01 821.884 465.01 L 809.603 465.01 Q 809.053 465.01 808.963 464.468 L 808.124 459.443 Q 808.034 458.9 808.584 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 811.158 460.724 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-1-16">
+        <path d="M 824.918 465.01 L 837.399 465.01 Q 837.849 465.01 837.849 465.46 L 837.849 466.21 Q 837.849 466.66 837.399 466.66 L 824.918 466.66 Q 824.468 466.66 824.468 466.21 L 824.468 465.46 Q 824.468 465.01 824.918 465.01 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 823.871 458.9 L 836.041 458.9 Q 836.591 458.9 836.702 459.439 L 837.738 464.472 Q 837.849 465.01 837.299 465.01 L 825.018 465.01 Q 824.468 465.01 824.367 464.47 L 823.423 459.441 Q 823.321 458.9 823.871 458.9 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    <g id="keyboard-row-2">
+      <g id="keyboard-key-2-1">
+        <path d="M 592.485 474.586 L 605.14 474.586 Q 605.59 474.586 605.59 475.036 L 605.59 475.786 Q 605.59 476.236 605.14 476.236 L 592.485 476.236 Q 592.035 476.236 592.035 475.786 L 592.035 475.036 Q 592.035 474.586 592.485 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 593.412 468.02 L 605.747 468.02 Q 606.297 468.02 606.238 468.567 L 605.648 474.04 Q 605.59 474.586 605.04 474.586 L 592.585 474.586 Q 592.035 474.586 592.104 474.041 L 592.793 468.566 Q 592.862 468.02 593.412 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 595.487 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-2">
+        <path d="M 608.101 474.586 L 620.755 474.586 Q 621.205 474.586 621.205 475.036 L 621.205 475.786 Q 621.205 476.236 620.755 476.236 L 608.101 476.236 Q 607.651 476.236 607.651 475.786 L 607.651 475.036 Q 607.651 474.586 608.101 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 608.89 468.02 L 621.225 468.02 Q 621.775 468.02 621.727 468.568 L 621.252 474.038 Q 621.205 474.586 620.655 474.586 L 608.201 474.586 Q 607.651 474.586 607.708 474.039 L 608.282 468.567 Q 608.34 468.02 608.89 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 611.003 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-3">
+        <path d="M 623.716 474.586 L 636.37 474.586 Q 636.82 474.586 636.82 475.036 L 636.82 475.786 Q 636.82 476.236 636.37 476.236 L 623.716 476.236 Q 623.266 476.236 623.266 475.786 L 623.266 475.036 Q 623.266 474.586 623.716 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 624.368 468.02 L 636.703 468.02 Q 637.253 468.02 637.217 468.569 L 636.856 474.038 Q 636.82 474.586 636.27 474.586 L 623.816 474.586 Q 623.266 474.586 623.312 474.038 L 623.772 468.568 Q 623.818 468.02 624.368 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 626.52 469.844 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-4">
+        <path d="M 639.332 474.586 L 651.986 474.586 Q 652.436 474.586 652.436 475.036 L 652.436 475.786 Q 652.436 476.236 651.986 476.236 L 639.332 476.236 Q 638.882 476.236 638.882 475.786 L 638.882 475.036 Q 638.882 474.586 639.332 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 639.846 468.02 L 652.181 468.02 Q 652.731 468.02 652.706 468.569 L 652.46 474.037 Q 652.436 474.586 651.886 474.586 L 639.432 474.586 Q 638.882 474.586 638.916 474.037 L 639.261 468.569 Q 639.296 468.02 639.846 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 642.036 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-5">
+        <path d="M 654.947 474.586 L 667.601 474.586 Q 668.051 474.586 668.051 475.036 L 668.051 475.786 Q 668.051 476.236 667.601 476.236 L 654.947 476.236 Q 654.497 476.236 654.497 475.786 L 654.497 475.036 Q 654.497 474.586 654.947 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 655.324 468.02 L 667.659 468.02 Q 668.209 468.02 668.196 468.57 L 668.064 474.037 Q 668.051 474.586 667.501 474.586 L 655.047 474.586 Q 654.497 474.586 654.52 474.037 L 654.751 468.57 Q 654.774 468.02 655.324 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-6">
+        <path d="M 670.562 474.586 L 683.216 474.586 Q 683.666 474.586 683.666 475.036 L 683.666 475.786 Q 683.666 476.236 683.216 476.236 L 670.562 476.236 Q 670.112 476.236 670.112 475.786 L 670.112 475.036 Q 670.112 474.586 670.562 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 670.802 468.02 L 683.137 468.02 Q 683.687 468.02 683.685 468.57 L 683.668 474.036 Q 683.666 474.586 683.116 474.586 L 670.662 474.586 Q 670.112 474.586 670.124 474.037 L 670.24 468.57 Q 670.252 468.02 670.802 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 673.068 469.844 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-7">
+        <path d="M 686.178 474.586 L 698.832 474.586 Q 699.282 474.586 699.282 475.036 L 699.282 475.786 Q 699.282 476.236 698.832 476.236 L 686.178 476.236 Q 685.728 476.236 685.728 475.786 L 685.728 475.036 Q 685.728 474.586 686.178 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 686.28 468.02 L 698.615 468.02 Q 699.165 468.02 699.175 468.57 L 699.272 474.036 Q 699.282 474.586 698.732 474.586 L 686.278 474.586 Q 685.728 474.586 685.728 474.036 L 685.73 468.57 Q 685.73 468.02 686.28 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 688.585 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-8">
+        <path d="M 701.793 474.586 L 714.447 474.586 Q 714.897 474.586 714.897 475.036 L 714.897 475.786 Q 714.897 476.236 714.447 476.236 L 701.793 476.236 Q 701.343 476.236 701.343 475.786 L 701.343 475.036 Q 701.343 474.586 701.793 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 701.758 468.02 L 714.093 468.02 Q 714.643 468.02 714.665 468.57 L 714.876 474.037 Q 714.897 474.586 714.347 474.586 L 701.893 474.586 Q 701.343 474.586 701.332 474.037 L 701.22 468.57 Q 701.208 468.02 701.758 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 704.101 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-9">
+        <path d="M 717.408 474.586 L 730.063 474.586 Q 730.513 474.586 730.513 475.036 L 730.513 475.786 Q 730.513 476.236 730.063 476.236 L 717.408 476.236 Q 716.958 476.236 716.958 475.786 L 716.958 475.036 Q 716.958 474.586 717.408 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 717.237 468.02 L 729.572 468.02 Q 730.122 468.02 730.154 468.569 L 730.48 474.037 Q 730.513 474.586 729.963 474.586 L 717.508 474.586 Q 716.958 474.586 716.936 474.037 L 716.709 468.57 Q 716.687 468.02 717.237 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 719.617 469.844 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-10">
+        <path d="M 733.024 474.586 L 745.678 474.586 Q 746.128 474.586 746.128 475.036 L 746.128 475.786 Q 746.128 476.236 745.678 476.236 L 733.024 476.236 Q 732.574 476.236 732.574 475.786 L 732.574 475.036 Q 732.574 474.586 733.024 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 732.715 468.02 L 745.05 468.02 Q 745.6 468.02 745.644 468.568 L 746.084 474.038 Q 746.128 474.586 745.578 474.586 L 733.124 474.586 Q 732.574 474.586 732.54 474.037 L 732.199 468.569 Q 732.165 468.02 732.715 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-11">
+        <path d="M 748.639 474.586 L 761.293 474.586 Q 761.743 474.586 761.743 475.036 L 761.743 475.786 Q 761.743 476.236 761.293 476.236 L 748.639 476.236 Q 748.189 476.236 748.189 475.786 L 748.189 475.036 Q 748.189 474.586 748.639 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 748.193 468.02 L 760.528 468.02 Q 761.078 468.02 761.133 468.567 L 761.688 474.039 Q 761.743 474.586 761.193 474.586 L 748.739 474.586 Q 748.189 474.586 748.144 474.038 L 747.688 468.568 Q 747.643 468.02 748.193 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 750.65 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-12">
+        <path d="M 764.255 474.586 L 776.909 474.586 Q 777.359 474.586 777.359 475.036 L 777.359 475.786 Q 777.359 476.236 776.909 476.236 L 764.255 476.236 Q 763.805 476.236 763.805 475.786 L 763.805 475.036 Q 763.805 474.586 764.255 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 763.671 468.02 L 776.006 468.02 Q 776.556 468.02 776.623 468.566 L 777.292 474.04 Q 777.359 474.586 776.809 474.586 L 764.355 474.586 Q 763.805 474.586 763.748 474.039 L 763.178 468.567 Q 763.121 468.02 763.671 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 766.166 469.844 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-13">
+        <path d="M 779.87 474.586 L 792.524 474.586 Q 792.974 474.586 792.974 475.036 L 792.974 475.786 Q 792.974 476.236 792.524 476.236 L 779.87 476.236 Q 779.42 476.236 779.42 475.786 L 779.42 475.036 Q 779.42 474.586 779.87 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 779.149 468.02 L 791.484 468.02 Q 792.034 468.02 792.112 468.564 L 792.896 474.042 Q 792.974 474.586 792.424 474.586 L 779.97 474.586 Q 779.42 474.586 779.352 474.041 L 778.667 468.566 Q 778.599 468.02 779.149 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 781.682 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-14">
+        <path d="M 795.485 474.586 L 823.755 474.586 Q 824.205 474.586 824.205 475.036 L 824.205 475.786 Q 824.205 476.236 823.755 476.236 L 795.485 476.236 Q 795.035 476.236 795.035 475.786 L 795.035 475.036 Q 795.035 474.586 795.485 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 794.627 468.02 L 822.44 468.02 Q 822.99 468.02 823.09 468.561 L 824.105 474.046 Q 824.205 474.586 823.655 474.586 L 795.585 474.586 Q 795.035 474.586 794.956 474.042 L 794.157 468.564 Q 794.077 468.02 794.627 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 797.198 469.844 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-2-15">
+        <path d="M 826.716 474.586 L 839.37 474.586 Q 839.82 474.586 839.82 475.036 L 839.82 475.786 Q 839.82 476.236 839.37 476.236 L 826.716 476.236 Q 826.266 476.236 826.266 475.786 L 826.266 475.036 Q 826.266 474.586 826.716 474.586 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 825.583 468.02 L 837.918 468.02 Q 838.468 468.02 838.579 468.559 L 839.709 474.048 Q 839.82 474.586 839.27 474.586 L 826.816 474.586 Q 826.266 474.586 826.165 474.046 L 825.135 468.561 Q 825.033 468.02 825.583 468.02 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    <g id="keyboard-row-3">
+      <g id="keyboard-key-3-1">
+        <path d="M 591.338 483.706 L 612.061 483.706 Q 612.511 483.706 612.511 484.156 L 612.511 484.906 Q 612.511 485.356 612.061 485.356 L 591.338 485.356 Q 590.888 485.356 590.888 484.906 L 590.888 484.156 Q 590.888 483.706 591.338 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 592.264 477.14 L 612.599 477.14 Q 613.149 477.14 613.096 477.687 L 612.564 483.159 Q 612.511 483.706 611.961 483.706 L 591.438 483.706 Q 590.888 483.706 590.957 483.161 L 591.645 477.686 Q 591.714 477.14 592.264 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 594.375 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-2">
+        <path d="M 615.047 483.706 L 627.867 483.706 Q 628.317 483.706 628.317 484.156 L 628.317 484.906 Q 628.317 485.356 627.867 485.356 L 615.047 485.356 Q 614.597 485.356 614.597 484.906 L 614.597 484.156 Q 614.597 483.706 615.047 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 615.767 477.14 L 628.268 477.14 Q 628.818 477.14 628.776 477.688 L 628.358 483.158 Q 628.317 483.706 627.767 483.706 L 615.147 483.706 Q 614.597 483.706 614.649 483.159 L 615.166 477.688 Q 615.217 477.14 615.767 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 617.935 478.964 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-3">
+        <path d="M 630.853 483.706 L 643.673 483.706 Q 644.123 483.706 644.123 484.156 L 644.123 484.906 Q 644.123 485.356 643.673 485.356 L 630.853 485.356 Q 630.403 485.356 630.403 484.906 L 630.403 484.156 Q 630.403 483.706 630.853 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 631.436 477.14 L 643.936 477.14 Q 644.486 477.14 644.456 477.689 L 644.153 483.157 Q 644.123 483.706 643.573 483.706 L 630.953 483.706 Q 630.403 483.706 630.443 483.158 L 630.846 477.689 Q 630.886 477.14 631.436 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 633.642 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-4">
+        <path d="M 646.659 483.706 L 659.479 483.706 Q 659.929 483.706 659.929 484.156 L 659.929 484.906 Q 659.929 485.356 659.479 485.356 L 646.659 485.356 Q 646.209 485.356 646.209 484.906 L 646.209 484.156 Q 646.209 483.706 646.659 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 647.105 477.14 L 659.605 477.14 Q 660.155 477.14 660.136 477.69 L 659.948 483.157 Q 659.929 483.706 659.379 483.706 L 646.759 483.706 Q 646.209 483.706 646.238 483.157 L 646.526 477.689 Q 646.555 477.14 647.105 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-5">
+        <path d="M 662.465 483.706 L 675.285 483.706 Q 675.735 483.706 675.735 484.156 L 675.735 484.906 Q 675.735 485.356 675.285 485.356 L 662.465 485.356 Q 662.015 485.356 662.015 484.906 L 662.015 484.156 Q 662.015 483.706 662.465 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 662.774 477.14 L 675.274 477.14 Q 675.824 477.14 675.817 477.69 L 675.742 483.156 Q 675.735 483.706 675.185 483.706 L 662.565 483.706 Q 662.015 483.706 662.032 483.157 L 662.206 477.69 Q 662.224 477.14 662.774 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 665.056 478.964 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-6">
+        <path d="M 678.271 483.706 L 691.091 483.706 Q 691.541 483.706 691.541 484.156 L 691.541 484.906 Q 691.541 485.356 691.091 485.356 L 678.271 485.356 Q 677.821 485.356 677.821 484.906 L 677.821 484.156 Q 677.821 483.706 678.271 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 678.442 477.14 L 690.943 477.14 Q 691.493 477.14 691.497 477.69 L 691.537 483.156 Q 691.541 483.706 690.991 483.706 L 678.371 483.706 Q 677.821 483.706 677.827 483.156 L 677.886 477.69 Q 677.892 477.14 678.442 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 680.763 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-7">
+        <path d="M 694.077 483.706 L 706.897 483.706 Q 707.347 483.706 707.347 484.156 L 707.347 484.906 Q 707.347 485.356 706.897 485.356 L 694.077 485.356 Q 693.627 485.356 693.627 484.906 L 693.627 484.156 Q 693.627 483.706 694.077 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 694.111 477.14 L 706.611 477.14 Q 707.161 477.14 707.177 477.69 L 707.331 483.157 Q 707.347 483.706 706.797 483.706 L 694.177 483.706 Q 693.627 483.706 693.621 483.156 L 693.567 477.69 Q 693.561 477.14 694.111 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 696.469 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-8">
+        <path d="M 709.883 483.706 L 722.703 483.706 Q 723.153 483.706 723.153 484.156 L 723.153 484.906 Q 723.153 485.356 722.703 485.356 L 709.883 485.356 Q 709.433 485.356 709.433 484.906 L 709.433 484.156 Q 709.433 483.706 709.883 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 709.78 477.14 L 722.28 477.14 Q 722.83 477.14 722.857 477.689 L 723.126 483.157 Q 723.153 483.706 722.603 483.706 L 709.983 483.706 Q 709.433 483.706 709.416 483.157 L 709.247 477.69 Q 709.23 477.14 709.78 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 712.176 478.964 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-9">
+        <path d="M 725.689 483.706 L 738.509 483.706 Q 738.959 483.706 738.959 484.156 L 738.959 484.906 Q 738.959 485.356 738.509 485.356 L 725.689 485.356 Q 725.239 485.356 725.239 484.906 L 725.239 484.156 Q 725.239 483.706 725.689 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 725.449 477.14 L 737.949 477.14 Q 738.499 477.14 738.537 477.689 L 738.92 483.158 Q 738.959 483.706 738.409 483.706 L 725.789 483.706 Q 725.239 483.706 725.211 483.157 L 724.927 477.689 Q 724.899 477.14 725.449 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-10">
+        <path d="M 741.495 483.706 L 754.315 483.706 Q 754.765 483.706 754.765 484.156 L 754.765 484.906 Q 754.765 485.356 754.315 485.356 L 741.495 485.356 Q 741.045 485.356 741.045 484.906 L 741.045 484.156 Q 741.045 483.706 741.495 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 741.117 477.14 L 753.618 477.14 Q 754.168 477.14 754.218 477.688 L 754.715 483.159 Q 754.765 483.706 754.215 483.706 L 741.595 483.706 Q 741.045 483.706 741.005 483.158 L 740.607 477.689 Q 740.567 477.14 741.117 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 743.59 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-11">
+        <path d="M 757.301 483.706 L 770.121 483.706 Q 770.571 483.706 770.571 484.156 L 770.571 484.906 Q 770.571 485.356 770.121 485.356 L 757.301 485.356 Q 756.851 485.356 756.851 484.906 L 756.851 484.156 Q 756.851 483.706 757.301 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 756.786 477.14 L 769.286 477.14 Q 769.836 477.14 769.898 477.687 L 770.509 483.16 Q 770.571 483.706 770.021 483.706 L 757.401 483.706 Q 756.851 483.706 756.8 483.159 L 756.287 477.688 Q 756.236 477.14 756.786 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 759.297 478.964 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-12">
+        <path d="M 773.107 483.706 L 785.927 483.706 Q 786.377 483.706 786.377 484.156 L 786.377 484.906 Q 786.377 485.356 785.927 485.356 L 773.107 485.356 Q 772.657 485.356 772.657 484.906 L 772.657 484.156 Q 772.657 483.706 773.107 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 772.455 477.14 L 784.955 477.14 Q 785.505 477.14 785.578 477.685 L 786.304 483.161 Q 786.377 483.706 785.827 483.706 L 773.207 483.706 Q 772.657 483.706 772.594 483.16 L 771.967 477.686 Q 771.905 477.14 772.455 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 775.004 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-13">
+        <path d="M 788.913 483.706 L 801.733 483.706 Q 802.183 483.706 802.183 484.156 L 802.183 484.906 Q 802.183 485.356 801.733 485.356 L 788.913 485.356 Q 788.463 485.356 788.463 484.906 L 788.463 484.156 Q 788.463 483.706 788.913 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 788.124 477.14 L 800.624 477.14 Q 801.174 477.14 801.257 477.684 L 802.099 483.163 Q 802.183 483.706 801.633 483.706 L 789.013 483.706 Q 788.463 483.706 788.389 483.161 L 787.647 477.685 Q 787.574 477.14 788.124 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 790.711 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-14">
+        <path d="M 804.719 483.706 L 825.442 483.706 Q 825.892 483.706 825.892 484.156 L 825.892 484.906 Q 825.892 485.356 825.442 485.356 L 804.719 485.356 Q 804.269 485.356 804.269 484.906 L 804.269 484.156 Q 804.269 483.706 804.719 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 803.792 477.14 L 824.127 477.14 Q 824.677 477.14 824.777 477.681 L 825.792 483.166 Q 825.892 483.706 825.342 483.706 L 804.819 483.706 Q 804.269 483.706 804.184 483.163 L 803.327 477.683 Q 803.242 477.14 803.792 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-3-15">
+        <path d="M 828.428 483.706 L 841.248 483.706 Q 841.698 483.706 841.698 484.156 L 841.698 484.906 Q 841.698 485.356 841.248 485.356 L 828.428 485.356 Q 827.978 485.356 827.978 484.906 L 827.978 484.156 Q 827.978 483.706 828.428 483.706 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 827.295 477.14 L 839.796 477.14 Q 840.346 477.14 840.457 477.679 L 841.587 483.168 Q 841.698 483.706 841.148 483.706 L 828.528 483.706 Q 827.978 483.706 827.877 483.166 L 826.847 477.681 Q 826.745 477.14 827.295 477.14 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 829.978 478.964 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    <g id="keyboard-row-4">
+      <g id="keyboard-key-4-1">
+        <path d="M 590.191 492.826 L 615.173 492.826 Q 615.623 492.826 615.623 493.276 L 615.623 494.026 Q 615.623 494.476 615.173 494.476 L 590.191 494.476 Q 589.741 494.476 589.741 494.026 L 589.741 493.276 Q 589.741 492.826 590.191 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 591.117 486.26 L 615.677 486.26 Q 616.227 486.26 616.177 486.808 L 615.674 492.279 Q 615.623 492.826 615.073 492.826 L 590.291 492.826 Q 589.741 492.826 589.809 492.281 L 590.498 486.806 Q 590.567 486.26 591.117 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 593.262 488.084 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-2">
+        <path d="M 618.185 492.826 L 631.17 492.826 Q 631.62 492.826 631.62 493.276 L 631.62 494.026 Q 631.62 494.476 631.17 494.476 L 618.185 494.476 Q 617.735 494.476 617.735 494.026 L 617.735 493.276 Q 617.735 492.826 618.185 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 618.871 486.26 L 631.537 486.26 Q 632.087 486.26 632.048 486.809 L 631.659 492.278 Q 631.62 492.826 631.07 492.826 L 618.285 492.826 Q 617.735 492.826 617.784 492.279 L 618.272 486.808 Q 618.321 486.26 618.871 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 621.083 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-3">
+        <path d="M 634.181 492.826 L 647.166 492.826 Q 647.616 492.826 647.616 493.276 L 647.616 494.026 Q 647.616 494.476 647.166 494.476 L 634.181 494.476 Q 633.731 494.476 633.731 494.026 L 633.731 493.276 Q 633.731 492.826 634.181 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 634.73 486.26 L 647.396 486.26 Q 647.946 486.26 647.918 486.809 L 647.644 492.277 Q 647.616 492.826 647.066 492.826 L 634.281 492.826 Q 633.731 492.826 633.769 492.278 L 634.143 486.809 Q 634.18 486.26 634.73 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-4">
+        <path d="M 650.178 492.826 L 663.163 492.826 Q 663.613 492.826 663.613 493.276 L 663.613 494.026 Q 663.613 494.476 663.163 494.476 L 650.178 494.476 Q 649.728 494.476 649.728 494.026 L 649.728 493.276 Q 649.728 492.826 650.178 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 650.589 486.26 L 663.255 486.26 Q 663.805 486.26 663.789 486.81 L 663.629 492.277 Q 663.613 492.826 663.063 492.826 L 650.278 492.826 Q 649.728 492.826 649.754 492.277 L 650.013 486.809 Q 650.039 486.26 650.589 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 652.878 488.084 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-5">
+        <path d="M 666.175 492.826 L 679.16 492.826 Q 679.61 492.826 679.61 493.276 L 679.61 494.026 Q 679.61 494.476 679.16 494.476 L 666.175 494.476 Q 665.725 494.476 665.725 494.026 L 665.725 493.276 Q 665.725 492.826 666.175 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 666.449 486.26 L 679.115 486.26 Q 679.665 486.26 679.66 486.81 L 679.614 492.276 Q 679.61 492.826 679.06 492.826 L 666.275 492.826 Q 665.725 492.826 665.739 492.277 L 665.884 486.81 Q 665.899 486.26 666.449 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 668.775 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-6">
+        <path d="M 682.171 492.826 L 695.156 492.826 Q 695.606 492.826 695.606 493.276 L 695.606 494.026 Q 695.606 494.476 695.156 494.476 L 682.171 494.476 Q 681.721 494.476 681.721 494.026 L 681.721 493.276 Q 681.721 492.826 682.171 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 682.308 486.26 L 694.974 486.26 Q 695.524 486.26 695.531 486.81 L 695.599 492.276 Q 695.606 492.826 695.056 492.826 L 682.271 492.826 Q 681.721 492.826 681.724 492.276 L 681.755 486.81 Q 681.758 486.26 682.308 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 684.673 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-7">
+        <path d="M 698.168 492.826 L 711.153 492.826 Q 711.603 492.826 711.603 493.276 L 711.603 494.026 Q 711.603 494.476 711.153 494.476 L 698.168 494.476 Q 697.718 494.476 697.718 494.026 L 697.718 493.276 Q 697.718 492.826 698.168 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 698.167 486.26 L 710.833 486.26 Q 711.383 486.26 711.402 486.81 L 711.584 492.277 Q 711.603 492.826 711.053 492.826 L 698.268 492.826 Q 697.718 492.826 697.709 492.276 L 697.626 486.81 Q 697.617 486.26 698.167 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 700.571 488.084 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-8">
+        <path d="M 714.164 492.826 L 727.149 492.826 Q 727.599 492.826 727.599 493.276 L 727.599 494.026 Q 727.599 494.476 727.149 494.476 L 714.164 494.476 Q 713.714 494.476 713.714 494.026 L 713.714 493.276 Q 713.714 492.826 714.164 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 714.027 486.26 L 726.693 486.26 Q 727.243 486.26 727.273 486.809 L 727.57 492.277 Q 727.599 492.826 727.049 492.826 L 714.264 492.826 Q 713.714 492.826 713.695 492.277 L 713.497 486.81 Q 713.477 486.26 714.027 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-9">
+        <path d="M 730.161 492.826 L 743.146 492.826 Q 743.596 492.826 743.596 493.276 L 743.596 494.026 Q 743.596 494.476 743.146 494.476 L 730.161 494.476 Q 729.711 494.476 729.711 494.026 L 729.711 493.276 Q 729.711 492.826 730.161 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 729.886 486.26 L 742.552 486.26 Q 743.102 486.26 743.143 486.808 L 743.555 492.278 Q 743.596 492.826 743.046 492.826 L 730.261 492.826 Q 729.711 492.826 729.68 492.277 L 729.368 486.809 Q 729.336 486.26 729.886 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 732.365 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-10">
+        <path d="M 746.158 492.826 L 759.143 492.826 Q 759.593 492.826 759.593 493.276 L 759.593 494.026 Q 759.593 494.476 759.143 494.476 L 746.158 494.476 Q 745.708 494.476 745.708 494.026 L 745.708 493.276 Q 745.708 492.826 746.158 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 745.746 486.26 L 758.412 486.26 Q 758.962 486.26 759.014 486.807 L 759.54 492.279 Q 759.593 492.826 759.043 492.826 L 746.258 492.826 Q 745.708 492.826 745.665 492.278 L 745.238 486.808 Q 745.196 486.26 745.746 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 748.263 488.084 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-11">
+        <path d="M 762.154 492.826 L 775.139 492.826 Q 775.589 492.826 775.589 493.276 L 775.589 494.026 Q 775.589 494.476 775.139 494.476 L 762.154 494.476 Q 761.704 494.476 761.704 494.026 L 761.704 493.276 Q 761.704 492.826 762.154 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 761.605 486.26 L 774.271 486.26 Q 774.821 486.26 774.885 486.806 L 775.525 492.28 Q 775.589 492.826 775.039 492.826 L 762.254 492.826 Q 761.704 492.826 761.65 492.279 L 761.109 486.807 Q 761.055 486.26 761.605 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 764.16 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-12">
+        <path d="M 778.151 492.826 L 791.136 492.826 Q 791.586 492.826 791.586 493.276 L 791.586 494.026 Q 791.586 494.476 791.136 494.476 L 778.151 494.476 Q 777.701 494.476 777.701 494.026 L 777.701 493.276 Q 777.701 492.826 778.151 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 777.464 486.26 L 790.13 486.26 Q 790.68 486.26 790.755 486.805 L 791.511 492.282 Q 791.586 492.826 791.036 492.826 L 778.251 492.826 Q 777.701 492.826 777.636 492.28 L 776.98 486.806 Q 776.914 486.26 777.464 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 780.058 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-enter">
+        <path d="M 794.148 492.826 L 827.128 492.826 Q 827.578 492.826 827.578 493.276 L 827.578 494.026 Q 827.578 494.476 827.128 494.476 L 794.148 494.476 Q 793.698 494.476 793.698 494.026 L 793.698 493.276 Q 793.698 492.826 794.148 492.826 Z" fill="#BB4924" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 793.324 486.26 L 825.814 486.26 Q 826.364 486.26 826.464 486.801 L 827.478 492.286 Q 827.578 492.826 827.028 492.826 L 794.248 492.826 Q 793.698 492.826 793.621 492.282 L 792.85 486.805 Q 792.774 486.26 793.324 486.26 Z" fill="#F37035" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-4-14">
+        <path d="M 830.14 492.826 L 843.125 492.826 Q 843.575 492.826 843.575 493.276 L 843.575 494.026 Q 843.575 494.476 843.125 494.476 L 830.14 494.476 Q 829.69 494.476 829.69 494.026 L 829.69 493.276 Q 829.69 492.826 830.14 492.826 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 829.007 486.26 L 841.673 486.26 Q 842.223 486.26 842.334 486.799 L 843.464 492.288 Q 843.575 492.826 843.025 492.826 L 830.24 492.826 Q 829.69 492.826 829.588 492.286 L 828.559 486.801 Q 828.457 486.26 829.007 486.26 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 831.725 488.084 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    <g id="keyboard-row-5">
+      <g id="keyboard-key-5-1">
+        <path d="M 589.043 501.946 L 622.428 501.946 Q 622.878 501.946 622.878 502.396 L 622.878 503.146 Q 622.878 503.596 622.428 503.596 L 589.043 503.596 Q 588.593 503.596 588.593 503.146 L 588.593 502.396 Q 588.593 501.946 589.043 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 589.969 495.38 L 622.863 495.38 Q 623.413 495.38 623.368 495.928 L 622.922 501.398 Q 622.878 501.946 622.328 501.946 L 589.143 501.946 Q 588.593 501.946 588.662 501.401 L 589.351 495.926 Q 589.419 495.38 589.969 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 592.15 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-2">
+        <path d="M 625.464 501.946 L 638.615 501.946 Q 639.065 501.946 639.065 502.396 L 639.065 503.146 Q 639.065 503.596 638.615 503.596 L 625.464 503.596 Q 625.014 503.596 625.014 503.146 L 625.014 502.396 Q 625.014 501.946 625.464 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 626.082 495.38 L 638.913 495.38 Q 639.463 495.38 639.43 495.929 L 639.098 501.397 Q 639.065 501.946 638.515 501.946 L 625.564 501.946 Q 625.014 501.946 625.058 501.398 L 625.489 495.928 Q 625.532 495.38 626.082 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-3">
+        <path d="M 641.652 501.946 L 654.802 501.946 Q 655.252 501.946 655.252 502.396 L 655.252 503.146 Q 655.252 503.596 654.802 503.596 L 641.652 503.596 Q 641.202 503.596 641.202 503.146 L 641.202 502.396 Q 641.202 501.946 641.652 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 642.132 495.38 L 654.963 495.38 Q 655.513 495.38 655.491 495.93 L 655.274 501.397 Q 655.252 501.946 654.702 501.946 L 641.752 501.946 Q 641.202 501.946 641.234 501.397 L 641.55 495.929 Q 641.582 495.38 642.132 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 644.436 497.204 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-4">
+        <path d="M 657.839 501.946 L 670.99 501.946 Q 671.44 501.946 671.44 502.396 L 671.44 503.146 Q 671.44 503.596 670.99 503.596 L 657.839 503.596 Q 657.389 503.596 657.389 503.146 L 657.389 502.396 Q 657.389 501.946 657.839 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 658.182 495.38 L 671.013 495.38 Q 671.563 495.38 671.553 495.93 L 671.45 501.396 Q 671.44 501.946 670.89 501.946 L 657.939 501.946 Q 657.389 501.946 657.409 501.397 L 657.611 495.93 Q 657.632 495.38 658.182 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 660.525 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-5">
+        <path d="M 674.026 501.946 L 687.177 501.946 Q 687.627 501.946 687.627 502.396 L 687.627 503.146 Q 687.627 503.596 687.177 503.596 L 674.026 503.596 Q 673.576 503.596 673.576 503.146 L 673.576 502.396 Q 673.576 501.946 674.026 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 674.232 495.38 L 687.063 495.38 Q 687.613 495.38 687.614 495.93 L 687.626 501.396 Q 687.627 501.946 687.077 501.946 L 674.126 501.946 Q 673.576 501.946 673.585 501.396 L 673.673 495.93 Q 673.682 495.38 674.232 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 676.613 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-6">
+        <path d="M 690.213 501.946 L 703.364 501.946 Q 703.814 501.946 703.814 502.396 L 703.814 503.146 Q 703.814 503.596 703.364 503.596 L 690.213 503.596 Q 689.763 503.596 689.763 503.146 L 689.763 502.396 Q 689.763 501.946 690.213 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 690.282 495.38 L 703.113 495.38 Q 703.663 495.38 703.676 495.93 L 703.801 501.397 Q 703.814 501.946 703.264 501.946 L 690.313 501.946 Q 689.763 501.946 689.761 501.396 L 689.734 495.93 Q 689.732 495.38 690.282 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 692.701 497.204 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-7">
+        <path d="M 706.401 501.946 L 719.551 501.946 Q 720.001 501.946 720.001 502.396 L 720.001 503.146 Q 720.001 503.596 719.551 503.596 L 706.401 503.596 Q 705.951 503.596 705.951 503.146 L 705.951 502.396 Q 705.951 501.946 706.401 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 706.332 495.38 L 719.163 495.38 Q 719.713 495.38 719.737 495.929 L 719.977 501.397 Q 720.001 501.946 719.451 501.946 L 706.501 501.946 Q 705.951 501.946 705.937 501.397 L 705.796 495.93 Q 705.782 495.38 706.332 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-8">
+        <path d="M 722.588 501.946 L 735.739 501.946 Q 736.189 501.946 736.189 502.396 L 736.189 503.146 Q 736.189 503.596 735.739 503.596 L 722.588 503.596 Q 722.138 503.596 722.138 503.146 L 722.138 502.396 Q 722.138 501.946 722.588 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 722.382 495.38 L 735.213 495.38 Q 735.763 495.38 735.799 495.929 L 736.153 501.398 Q 736.189 501.946 735.639 501.946 L 722.688 501.946 Q 722.138 501.946 722.112 501.397 L 721.857 495.929 Q 721.832 495.38 722.382 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 724.877 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-9">
+        <path d="M 738.775 501.946 L 751.926 501.946 Q 752.376 501.946 752.376 502.396 L 752.376 503.146 Q 752.376 503.596 751.926 503.596 L 738.775 503.596 Q 738.325 503.596 738.325 503.146 L 738.325 502.396 Q 738.325 501.946 738.775 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 738.432 495.38 L 751.263 495.38 Q 751.813 495.38 751.86 495.928 L 752.329 501.398 Q 752.376 501.946 751.826 501.946 L 738.875 501.946 Q 738.325 501.946 738.288 501.398 L 737.919 495.929 Q 737.882 495.38 738.432 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 740.965 497.204 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-10">
+        <path d="M 754.962 501.946 L 768.113 501.946 Q 768.563 501.946 768.563 502.396 L 768.563 503.146 Q 768.563 503.596 768.113 503.596 L 754.962 503.596 Q 754.512 503.596 754.512 503.146 L 754.512 502.396 Q 754.512 501.946 754.962 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 754.482 495.38 L 767.313 495.38 Q 767.863 495.38 767.921 495.927 L 768.505 501.399 Q 768.563 501.946 768.013 501.946 L 755.062 501.946 Q 754.512 501.946 754.464 501.399 L 753.98 495.928 Q 753.932 495.38 754.482 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 757.053 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-11">
+        <path d="M 771.15 501.946 L 784.3 501.946 Q 784.75 501.946 784.75 502.396 L 784.75 503.146 Q 784.75 503.596 784.3 503.596 L 771.15 503.596 Q 770.7 503.596 770.7 503.146 L 770.7 502.396 Q 770.7 501.946 771.15 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 770.532 495.38 L 783.363 495.38 Q 783.913 495.38 783.983 495.926 L 784.681 501.401 Q 784.75 501.946 784.2 501.946 L 771.25 501.946 Q 770.7 501.946 770.64 501.4 L 770.042 495.927 Q 769.982 495.38 770.532 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 773.141 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-12">
+        <path d="M 787.337 501.946 L 812.628 501.946 Q 813.078 501.946 813.078 502.396 L 813.078 503.146 Q 813.078 503.596 812.628 503.596 L 787.337 503.596 Q 786.887 503.596 786.887 503.146 L 786.887 502.396 Q 786.887 501.946 787.337 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 786.582 495.38 L 811.451 495.38 Q 812.001 495.38 812.09 495.923 L 812.989 501.404 Q 813.078 501.946 812.528 501.946 L 787.437 501.946 Q 786.887 501.946 786.816 501.401 L 786.103 495.925 Q 786.032 495.38 786.582 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-13">
+        <path d="M 815.665 501.946 L 828.815 501.946 Q 829.265 501.946 829.265 502.396 L 829.265 503.146 Q 829.265 503.596 828.815 503.596 L 815.665 503.596 Q 815.215 503.596 815.215 503.146 L 815.215 502.396 Q 815.215 501.946 815.665 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 814.669 495.38 L 827.501 495.38 Q 828.051 495.38 828.151 495.921 L 829.165 501.406 Q 829.265 501.946 828.715 501.946 L 815.765 501.946 Q 815.215 501.946 815.124 501.404 L 814.21 495.923 Q 814.119 495.38 814.669 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 817.384 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-5-14">
+        <path d="M 831.852 501.946 L 845.002 501.946 Q 845.452 501.946 845.452 502.396 L 845.452 503.146 Q 845.452 503.596 845.002 503.596 L 831.852 503.596 Q 831.402 503.596 831.402 503.146 L 831.402 502.396 Q 831.402 501.946 831.852 501.946 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 830.719 495.38 L 843.551 495.38 Q 844.101 495.38 844.212 495.919 L 845.342 501.408 Q 845.452 501.946 844.902 501.946 L 831.952 501.946 Q 831.402 501.946 831.3 501.406 L 830.271 495.921 Q 830.169 495.38 830.719 495.38 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 833.472 497.204 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+    <g id="keyboard-row-6">
+      <g id="keyboard-key-6-1">
+        <path d="M 587.896 511.066 L 605.306 511.066 Q 605.756 511.066 605.756 511.516 L 605.756 512.266 Q 605.756 512.716 605.306 512.716 L 587.896 512.716 Q 587.446 512.716 587.446 512.266 L 587.446 511.516 Q 587.446 511.066 587.896 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 588.822 504.5 L 605.879 504.5 Q 606.429 504.5 606.373 505.047 L 605.812 510.519 Q 605.756 511.066 605.206 511.066 L 587.996 511.066 Q 587.446 511.066 587.514 510.521 L 588.203 505.046 Q 588.272 504.5 588.822 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-2">
+        <path d="M 608.368 511.066 L 625.779 511.066 Q 626.229 511.066 626.229 511.516 L 626.229 512.266 Q 626.229 512.716 625.779 512.716 L 608.368 512.716 Q 607.918 512.716 607.918 512.266 L 607.918 511.516 Q 607.918 511.066 608.368 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 609.123 504.5 L 626.18 504.5 Q 626.73 504.5 626.688 505.048 L 626.27 510.518 Q 626.229 511.066 625.679 511.066 L 608.468 511.066 Q 607.918 511.066 607.973 510.519 L 608.518 505.047 Q 608.573 504.5 609.123 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 611.386 506.324 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-3">
+        <path d="M 628.84 511.066 L 646.251 511.066 Q 646.701 511.066 646.701 511.516 L 646.701 512.266 Q 646.701 512.716 646.251 512.716 L 628.84 512.716 Q 628.39 512.716 628.39 512.266 L 628.39 511.516 Q 628.39 511.066 628.84 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 629.423 504.5 L 646.48 504.5 Q 647.03 504.5 647.003 505.049 L 646.728 510.517 Q 646.701 511.066 646.151 511.066 L 628.94 511.066 Q 628.39 511.066 628.431 510.518 L 628.833 505.049 Q 628.873 504.5 629.423 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 631.735 506.324 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-spacebar">
+        <path d="M 649.313 511.066 L 744.518 511.066 Q 744.968 511.066 744.968 511.516 L 744.968 512.266 Q 744.968 512.716 744.518 512.716 L 649.313 512.716 Q 648.863 512.716 648.863 512.266 L 648.863 511.516 Q 648.863 511.066 649.313 511.066 Z" fill="#BE941F" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 649.724 504.5 L 743.924 504.5 Q 744.474 504.5 744.515 505.048 L 744.927 510.518 Q 744.968 511.066 744.418 511.066 L 649.413 511.066 Q 648.863 511.066 648.889 510.517 L 649.148 505.049 Q 649.174 504.5 649.724 504.5 Z" fill="#F3CA42" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-5">
+        <path d="M 747.58 511.066 L 760.896 511.066 Q 761.346 511.066 761.346 511.516 L 761.346 512.266 Q 761.346 512.716 760.896 512.716 L 747.58 512.716 Q 747.13 512.716 747.13 512.266 L 747.13 511.516 Q 747.13 511.066 747.58 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 747.168 504.5 L 760.165 504.5 Q 760.715 504.5 760.767 505.047 L 761.293 510.519 Q 761.346 511.066 760.796 511.066 L 747.68 511.066 Q 747.13 511.066 747.087 510.518 L 746.661 505.048 Q 746.618 504.5 747.168 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 749.755 506.324 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-6">
+        <path d="M 763.958 511.066 L 777.274 511.066 Q 777.724 511.066 777.724 511.516 L 777.724 512.266 Q 777.724 512.716 777.274 512.716 L 763.958 512.716 Q 763.508 512.716 763.508 512.266 L 763.508 511.516 Q 763.508 511.066 763.958 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 763.409 504.5 L 776.405 504.5 Q 776.955 504.5 777.019 505.046 L 777.66 510.52 Q 777.724 511.066 777.174 511.066 L 764.058 511.066 Q 763.508 511.066 763.454 510.519 L 762.913 505.047 Q 762.859 504.5 763.409 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-7">
+        <path d="M 780.336 511.066 L 793.652 511.066 Q 794.102 511.066 794.102 511.516 L 794.102 512.266 Q 794.102 512.716 793.652 512.716 L 780.336 512.716 Q 779.886 512.716 779.886 512.266 L 779.886 511.516 Q 779.886 511.066 780.336 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 779.649 504.5 L 792.646 504.5 Q 793.196 504.5 793.271 505.045 L 794.027 510.522 Q 794.102 511.066 793.552 511.066 L 780.436 511.066 Q 779.886 511.066 779.82 510.52 L 779.165 505.046 Q 779.099 504.5 779.649 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 782.313 506.324 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-8">
+        <path d="M 796.714 511.066 L 810.03 511.066 Q 810.48 511.066 810.48 511.516 L 810.48 512.266 Q 810.48 512.716 810.03 512.716 L 796.714 512.716 Q 796.264 512.716 796.264 512.266 L 796.264 511.516 Q 796.264 511.066 796.714 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 795.89 504.5 L 808.887 504.5 Q 809.437 504.5 809.523 505.043 L 810.393 510.523 Q 810.48 511.066 809.93 511.066 L 796.814 511.066 Q 796.264 511.066 796.187 510.522 L 795.416 505.045 Q 795.34 504.5 795.89 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 798.592 506.324 h 1.65" fill="none" stroke="#2E739E" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-9">
+        <path d="M 813.092 511.066 L 830.502 511.066 Q 830.952 511.066 830.952 511.516 L 830.952 512.266 Q 830.952 512.716 830.502 512.716 L 813.092 512.716 Q 812.642 512.716 812.642 512.266 L 812.642 511.516 Q 812.642 511.066 813.092 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 812.13 504.5 L 829.187 504.5 Q 829.737 504.5 829.838 505.041 L 830.852 510.526 Q 830.952 511.066 830.402 511.066 L 813.192 511.066 Q 812.642 511.066 812.554 510.523 L 811.668 505.043 Q 811.58 504.5 812.13 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 814.87 506.324 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <g id="keyboard-key-6-10">
+        <path d="M 833.564 511.066 L 846.88 511.066 Q 847.33 511.066 847.33 511.516 L 847.33 512.266 Q 847.33 512.716 846.88 512.716 L 833.564 512.716 Q 833.114 512.716 833.114 512.266 L 833.114 511.516 Q 833.114 511.066 833.564 511.066 Z" fill="#080B0D" stroke="#030608" stroke-width="0.68" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 832.431 504.5 L 845.428 504.5 Q 845.978 504.5 846.089 505.039 L 847.219 510.528 Q 847.33 511.066 846.78 511.066 L 833.664 511.066 Q 833.114 511.066 833.012 510.526 L 831.983 505.041 Q 831.881 504.5 832.431 504.5 Z" fill="#101417" stroke="#06090C" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 835.219 506.324 h 1.65" fill="none" stroke="#245A80" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </g>
+  <g id="wave-xlr" data-item="Elgato Wave XLR" aria-label="Elgato Wave XLR" inkscape:groupmode="layer" inkscape:label="Elgato Wave XLR" data-layer-key="wave-xlr" data-label="Elgato Wave XLR">
+    <title>Elgato Wave XLR</title>
+    <path d="M 981.3 369.5 H 1066.4 Q 1070.5 369.5 1070.5 375 L 1070.5 430.3 Q 1070.5 435 1066.2 435 H 980.8 Q 976 435 976 430.3 V 376.2 Q 976 369.5 981.3 369.5 Z" fill="#242A2F" stroke="#111315" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" id="wave-xlr-housing" />
+    <path d="M 980.2 374.1 H 1067 V 428.9 Q 1067 431.9 1064.3 431.9 H 982.4 Q 979.2 431.9 979.2 428.5 V 376.5 Q 979.2 374.1 980.2 374.1 Z" fill="#363C42" stroke="#2C3137" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round" id="wave-xlr-faceplate" />
+    <g id="wave-xlr-level-arc">
+      <circle cx="1010.7" cy="424.924" r="1.32" fill="#47B8CD" />
+      <circle cx="1006.438" cy="421.827" r="1.32" fill="#47B8CD" />
+      <circle cx="1002.913" cy="417.912" r="1.32" fill="#47B8CD" />
+      <circle cx="1000.279" cy="413.35" r="1.32" fill="#47B8CD" />
+      <circle cx="998.651" cy="408.339" r="1.32" fill="#47B8CD" />
+      <circle cx="998.1" cy="403.1" r="1.32" fill="#47B8CD" />
+      <circle cx="998.651" cy="397.861" r="1.32" fill="#47B8CD" />
+      <circle cx="1000.279" cy="392.85" r="1.32" fill="#47B8CD" />
+      <circle cx="1002.913" cy="388.288" r="1.32" fill="#47B8CD" />
+      <circle cx="1006.438" cy="384.373" r="1.32" fill="#47B8CD" />
+      <circle cx="1010.7" cy="381.276" r="1.32" fill="#47B8CD" />
+      <circle cx="1015.513" cy="379.133" r="1.32" fill="#47B8CD" />
+      <circle cx="1020.666" cy="378.038" r="1.32" fill="#47B8CD" />
+      <circle cx="1025.934" cy="378.038" r="1.32" fill="#47B8CD" />
+      <circle cx="1031.087" cy="379.133" r="1.32" fill="#47B8CD" />
+      <circle cx="1035.9" cy="381.276" r="1.32" fill="#47B8CD" />
+    </g>
+    <circle id="wave-xlr-dial-rim" cx="1023.3" cy="403.1" r="20.35" fill="#1E252C" stroke="#11161B" stroke-width="1.9" />
+    <circle id="wave-xlr-dial" cx="1023.3" cy="403.1" r="18.5" fill="#444B54" stroke="#535B64" stroke-width=".75" />
+    <circle id="wave-xlr-status-1" cx="985.4" cy="426.3" r="1.38" fill="#2F7189" />
+    <circle id="wave-xlr-status-2" cx="994.3" cy="426.3" r="1.38" fill="#377B94" />
+    <circle id="wave-xlr-phantom-status" cx="1060.9" cy="426.3" r=".85" fill="#7C8894" />
+  </g>
+  <g id="mic-arm" data-label="RØDE low-profile mic arm" data-item="RØDE mic arm" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" inkscape:groupmode="layer" inkscape:label="RØDE low-profile mic arm" data-layer-key="mic-arm">
+    <g id="mic-arm-clamp">
+      <ellipse cx="831" cy="424" rx="16" ry="6" fill="#2b2e33" />
+      <rect x="821" y="365" width="18" height="59" rx="5" fill="#292c31" />
+    </g>
+    <g id="mic-arm-left-section">
+      <path d="M830.4 346.1L946.4 358.1L943.6 385.9L827.6 373.9A14 14 0 0 1 830.4 346.1Z" fill="#33373e" />
+      <path d="M833 351.4L932 361.6" fill="none" stroke="#484d55" stroke-width="2" />
+    </g>
+    <g id="mic-arm-right-section">
+      <path d="M943 357L1210 320Q1226 318 1228 332Q1229 341 1215 344L948 385Z" fill="#34383f" />
+      <path d="M956 361L1206 325" fill="none" stroke="#4c5159" stroke-width="2" />
+      <circle cx="945" cy="372" r="14.2" fill="#3b3f46" />
+      <path d="M940 360Q952 357 956 370Q959 380 948 385" fill="none" stroke="#535961" stroke-width="1.3" />
+    </g>
+    <g id="mic-arm-end">
+      <path d="M1216 274H1231V317Q1231 326 1224 326H1216Z" fill="#25292e" />
+      <circle cx="1222" cy="331" r="12" fill="#3a3e45" />
+      <path d="M1218 277H1228V296H1218Z" fill="#30343b" />
+    </g>
+  </g>
+  <g id="podmic" data-label="RØDE PodMic" data-item="RØDE PodMic" stroke="#111315" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" inkscape:groupmode="layer" inkscape:label="RØDE PodMic" data-layer-key="podmic">
+    <path id="podmic-cable" d="M1182 260.6C1150 268 1156 296 1172 309Q1186 321 1211 330" fill="none" stroke="#101317" stroke-width="5" />
+    <path d="M1182 259.6C1151 267 1157 295 1173 308Q1187 319 1210 328" fill="none" stroke="#74777e" stroke-width="2" />
+    <g id="podmic-body" transform="rotate(-13 1248 244)">
+      <path d="M1178 238H1203V253H1178Z" fill="#292d33" />
+      <path d="M1177 240H1186V251H1177Z" fill="#41464e" />
+      <rect x="1197" y="220" width="108" height="51" rx="14" fill="#25292e" />
+      <path d="M1200 222Q1212 232 1212 246T1200 269" fill="#32363c" />
+      <path d="M1232 224H1246V242H1232ZM1253 224H1267V242H1253ZM1274 224H1288V242H1274ZM1232 249H1246V266H1232ZM1253 249H1267V266H1253ZM1274 249H1288V266H1274Z" fill="#b1b2b5" stroke="#171b20" stroke-width="1.6" />
+      <path d="M1294 224Q1305 244 1294 267" fill="none" stroke="#444951" stroke-width="2" />
+    </g>
+  </g>
+  <g id="mx-vertical" data-item="Logitech MX Vertical" aria-label="Logitech MX Vertical" inkscape:groupmode="layer" inkscape:label="Logitech MX Vertical" data-layer-key="mx-vertical" data-label="Logitech MX Vertical">
+    <title>Logitech MX Vertical</title>
+    <path d="M 909 513 C 917 519.5 946 522.7 958.1 512.8 L 957.7 518 C 948.5 527.4 920.6 528.8 909.2 520.2 Q 905.7 517.1 909 513 Z" fill="#24282E" stroke="#111315" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-bottom-rim" />
+    <path d="M 930.2 464.5 C 936.9 460.7 944.3 463.2 950 472.1 C 956.5 482.5 961.5 493 960.7 503.3 C 960 516.5 950.7 522 938.5 523.7 C 924.6 525.8 911.8 522.4 908.1 515.5 C 904 507.8 910.1 496.6 915.7 488.5 C 918.1 485.1 918.4 480.7 922 475.5 C 924.6 471.2 927.5 467.1 930.2 464.5 Z" fill="#393D44" stroke="#111315" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-body" />
+    <path d="M 929.3 478.5 C 921.8 486.1 919.3 489.3 917.6 495 C 915.4 503.2 920.2 514.5 926.7 521.6 C 916.4 520.2 909.9 516.8 909.2 510.6 C 908.7 504.8 914.1 495.1 918 489.5 C 920 486.4 920.2 482.7 923.9 478.8 Z" fill="#32363C" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-thumb-recess" />
+    <path d="M 939.3 465.3 C 945.6 467.4 951.5 478.2 955.5 488.9 L 945.8 499.2 Q 944.1 501 941.9 497.9 L 931.1 482.1 Z" fill="#41464E" stroke="#24282E" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-button-face" />
+    <path d="M 933.4 464.2 C 936.2 462.6 940.4 465 940.6 467.6 Q 940.8 469.2 939 472 L 927 492.5 C 925.2 495.5 921.7 496.8 919.9 494.2 Q 918.6 492.2 920.1 489.6 L 930.9 467.6 Q 932 465.2 933.4 464.2 Z" fill="#B9BDC2" stroke="#22262C" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-ridge" />
+    <ellipse id="mx-vertical-ridge-button" cx="923.3" cy="489.5" rx="1.7" ry="3.1" fill="#ACB2B9" stroke="#646B73" stroke-width=".7" transform="rotate(28 923.3 489.5)" />
+    <path d="M 946.3 473.7 C 948.1 474.5 947.7 478.1 946.1 480.4 C 945.1 481.8 943.6 481.7 943.1 480.6 Q 942.7 478.6 944.1 475.7 Q 945.1 473.8 946.3 473.7 Z" fill="#A9B0B7" stroke="#1B2026" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-scroll-wheel" />
+    <path d="M 948.6 469.8 Q 952.2 479 946.5 486.4" fill="none" stroke="#272C33" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-button-seam" />
+    <path d="M 915 496.5 Q 918.3 501.2 923.7 504" fill="none" stroke="#4A4F57" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-grip-line-1" />
+    <path d="M 912.8 503.3 Q 917.1 509.7 923.8 511.7" fill="none" stroke="#4A4F57" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-grip-line-2" />
+    <path d="M 912.6 510.6 Q 918.4 517.6 926.7 518.9" fill="none" stroke="#4A4F57" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" id="mx-vertical-grip-line-3" />
+  </g>
+  <g id="superlight" data-item="Logitech G Pro X Superlight" aria-label="Logitech G Pro X Superlight" inkscape:groupmode="layer" inkscape:label="Logitech G Pro X Superlight" data-layer-key="superlight" data-label="Logitech G Pro X Superlight">
+    <title>Logitech G Pro X Superlight</title>
+    <path d="M 1022.3 505 C 1033.42 510.6 1060.06 511.2 1071.42 504.8 L 1072.46 510.8 C 1071.58 517.5 1062.38 521.1 1047.1 521.1 C 1031.82 521.1 1022.78 517.3 1021.26 511.4 Z" fill="#B6BBC1" stroke="#111315" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="superlight-bottom-rim" />
+    <path d="M 1027.5 482.8 C 1029.58 477.9 1037.02 476.4 1047.1 476.4 C 1057.42 476.4 1065.74 478.9 1068.14 483.4 C 1070.54 487.6 1072.7 500.9 1072.62 506.2 C 1072.54 514 1063.1 518.7 1047.1 518.7 C 1032.46 518.7 1022.22 514 1021.58 507 C 1021.02 500.4 1025.1 487.1 1027.5 482.8 Z" fill="#E9EBEE" stroke="#111315" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" id="superlight-body" />
+    <path d="M 1027.5 482.8 C 1029.58 477.9 1037.02 476.4 1047.1 476.4 C 1057.42 476.4 1065.74 478.9 1068.14 483.4 L 1070.06 491.3 Q 1047.42 497 1024.46 491.3 Z" fill="#F6F6F5" stroke="#7C8289" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" id="superlight-buttons" />
+    <path d="M 1047.18 476.7 V 494.1" fill="none" stroke="#737980" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" id="superlight-button-seam" />
+    <rect id="superlight-scroll-wheel" x="1045.5" y="479.2" width="3.36" height="7.2" rx="1.24" fill="#90979E" stroke="#4D545B" stroke-width=".9" ry="1.55" />
+    <path d="M 1047.1 480.9 V 484.5" fill="none" stroke="#C4C9CE" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="embody-chair" data-item="Herman Miller Embody Gaming" fill="none" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Herman Miller Embody Gaming · chair" data-layer-key="embody-chair" data-label="Herman Miller Embody Gaming · chair">
+    <title>Herman Miller Embody Gaming chair, viewed from behind</title>
+    <g id="chair-base">
+      <path id="chair-star-left-rear" d="M515 914 Q484 921 456 928 L393 944 Q384 946 383 954 L381 970 L399 972 L402 957 L493 938 L521 929 Z" fill="#4A4D53" />
+      <path id="chair-star-right-rear" d="M536 914 Q568 921 596 928 L658 944 Q668 946 669 954 L671 970 L652 972 L649 957 L559 938 L532 929 Z" fill="#4A4D53" />
+      <g id="chair-left-rear-caster">
+        <path d="M381 955 Q390 949 399 955 L402 974 L378 974 Z" fill="#30343A" />
+        <ellipse cx="382" cy="975" rx="12" ry="17" fill="#30343A" />
+        <ellipse cx="393" cy="975" rx="15" ry="17" fill="#4A4D53" />
+      </g>
+      <g id="chair-right-rear-caster">
+        <path d="M651 955 Q660 949 669 955 L672 974 L648 974 Z" fill="#30343A" />
+        <ellipse cx="668" cy="975" rx="12" ry="17" fill="#30343A" />
+        <ellipse cx="657" cy="975" rx="15" ry="17" fill="#4A4D53" />
+      </g>
+      <path id="chair-star-left-front" d="M513 924 L452 964 Q446 968 446 975 L446 988 L463 991 L466 979 L522 941 Z" fill="#505359" />
+      <path id="chair-star-right-front" d="M538 924 L599 964 Q605 968 605 975 L605 988 L588 991 L585 979 L529 941 Z" fill="#505359" />
+      <g id="chair-left-front-caster">
+        <path d="M446 974 Q455 968 464 974 L466 991 L442 991 Z" fill="#30343A" />
+        <ellipse cx="446" cy="990" rx="12" ry="16" fill="#30343A" />
+        <ellipse cx="457" cy="990" rx="15" ry="16" fill="#505359" />
+      </g>
+      <g id="chair-right-front-caster">
+        <path d="M588 974 Q597 968 606 974 L610 991 L586 991 Z" fill="#30343A" />
+        <ellipse cx="606" cy="990" rx="12" ry="16" fill="#30343A" />
+        <ellipse cx="595" cy="990" rx="15" ry="16" fill="#505359" />
+      </g>
+      <g id="chair-gas-lift">
+        <path d="M511 858 L539 858 L539 912 Q537 919 525 919 Q513 919 511 912 Z" fill="#565A61" />
+        <path d="M512 907 Q525 913 538 907 L542 927 L537 941 L538 959 Q526 966 513 959 L514 941 L509 927 Z" fill="#41454B" />
+        <path d="M514 870 Q526 874 537 870" stroke="#2B2F34" />
+      </g>
+      <g id="chair-rear-caster">
+        <path id="chair-rear-caster-fork" d="M514 958 Q525 951 536 958 L538 972 L512 972 Z" fill="#30343A" />
+        <ellipse id="chair-rear-caster-left" cx="519" cy="976" rx="12" ry="17" fill="#34373D" />
+        <ellipse id="chair-rear-caster-right" cx="531" cy="976" rx="14" ry="17" fill="#4A4D53" />
+      </g>
+    </g>
+    <g id="chair-seat" transform="translate(0 -23)">
+      <path id="chair-seat-underframe" d="M432 854 Q525 842 619 854 L629 881 Q580 899 526 899 Q472 899 421 881 Z" fill="#292D33" />
+      <path id="chair-seat-cushion" d="M432 852 Q525 846 618 852 Q627 853 627 862 L622 879 Q574 889 525 889 Q476 889 427 879 L423 863 Q422 854 432 852 Z" fill="#45484E" />
+    </g>
+    <g id="chair-arms">
+      <g id="chair-left-arm">
+        <path id="chair-left-arm-post" d="M381 746 L400 746 L405 808 L390 814 Q384 788 381 746 Z" fill="#45494F" />
+        <path id="chair-left-arm-sleeve" d="M390 806 Q398 801 406 806 L414 827 Q419 835 432 842 L428 856 Q405 857 396 845 Q389 831 385 816 Q384 809 390 806 Z" fill="#50545B" />
+        <path id="chair-left-arm-pad" d="M376 719 L408 720 Q417 720 420 728 L422 741 Q422 749 414 751 L369 751 Q361 750 362 742 L365 730 Q367 721 376 719 Z" fill="#505359" />
+      </g>
+      <g id="chair-right-arm">
+        <path id="chair-right-arm-post" d="M650 746 L669 746 Q666 788 660 814 L645 808 Z" fill="#45494F" />
+        <path id="chair-right-arm-sleeve" d="M650 806 Q658 801 666 806 Q672 809 671 816 Q667 831 660 845 Q651 857 628 856 L624 842 Q637 835 642 827 Z" fill="#50545B" />
+        <path id="chair-right-arm-pad" d="M642 720 L674 719 Q683 721 685 730 L688 742 Q689 750 681 751 L636 751 Q628 749 628 741 L630 728 Q633 720 642 720 Z" fill="#505359" />
+      </g>
+    </g>
+    <g id="chair-main-back">
+      <path id="chair-back-frame" d="M431 634 Q526 644 621 634 Q631 634 630 644 C623 674 615 704 612 727.802 C610 750.604 618 774.283 624 797.086 L635 837.428 Q639 855.845 626 861.107 Q577 869 526 869 Q475 869 426 861.107 Q413 855.845 417 837.428 L428 797.086 C434 774.283 442 750.604 440 727.802 C437 704 429 674 422 644 Q421 634 431 634 Z" fill="#45494F" />
+      <path id="chair-cyan-back-shell" d="M434 651 Q526 665 618 651 C611 679 603 706.754 601 728.679 C599 752.358 606 776.914 613 799.717 L624 837.428 Q628 847.952 618 852.337 Q573 858.476 526 858.476 Q479 858.476 434 852.337 Q424 847.952 428 837.428 L439 799.717 C446 776.914 453 752.358 451 728.679 C449 706.754 441 679 434 651 Z" fill="#24B6D2" />
+      <path id="chair-shell-left-recess" d="M437 664 C445 692 453 717.278 454 736.572 C454 758.497 447 781.299 441 803.225 L432 838.305 Q430 844.444 435 846.198 L442 847.075 L452 802.348 C458 778.668 464 754.112 462 733.064 C460 710.262 451 683 445 663 Z" fill="#1971C2" stroke="none" />
+      <path id="chair-shell-right-recess" d="M615 664 C607 692 599 717.278 598 736.572 C598 758.497 605 781.299 611 803.225 L620 838.305 Q622 844.444 617 846.198 L610 847.075 L600 802.348 C594 778.668 588 754.112 590 733.064 C592 710.262 601 683 607 663 Z" fill="#1971C2" stroke="none" />
+      <g id="chair-rib-rails" fill="#4A4E55">
+        <path id="chair-left-rib-rail" d="M454 661 L464 662 C473 692 481 717.278 482 737.449 C484 762.005 474 784.807 468 805.856 L456 848.829 L446 847.075 L458 803.225 C464 782.176 474 759.374 472 737.449 C471 718.155 463 691 454 661 Z" />
+        <path id="chair-right-rib-rail" d="M588 662 L598 661 C589 691 581 718.155 580 737.449 C578 759.374 588 782.176 594 803.225 L606 847.075 L596 848.829 L584 805.856 C578 784.807 568 762.005 570 737.449 C571 717.278 579 692 588 662 Z" />
+      </g>
+      <g id="chair-ribs" fill="#50555C">
+        <path id="chair-rib-one" d="M451 684 C472 689 496 692 526 692 C556 692 580 689 601 684 Q606 683 607 689 Q608 694 601 696 C578 702 553 705 526 705 C499 705 474 702 451 696 Q444 694 445 689 Q446 683 451 684 Z" />
+        <path id="chair-rib-two" d="M456 714.647 C477 719.032 500 721.663 526 721.663 C552 721.663 575 719.032 596 714.647 Q601 713.77 603 719.032 Q604 723.417 597 725.171 C576 730.433 551 733.064 526 733.064 C501 733.064 476 730.433 455 725.171 Q448 723.417 449 719.032 Q451 713.77 456 714.647 Z" />
+        <path id="chair-rib-three" d="M456 742.711 C477 747.973 500 750.604 526 750.604 C552 750.604 575 747.973 596 742.711 Q602 741.834 603 747.096 Q604 751.481 598 753.235 C577 759.374 551 762.005 526 762.005 C501 762.005 475 759.374 454 753.235 Q448 751.481 449 747.096 Q450 741.834 456 742.711 Z" />
+        <path id="chair-rib-four" d="M451 770.775 C474 776.037 500 779.545 526 779.545 C552 779.545 578 776.037 601 770.775 Q607 769.898 608 775.16 Q609 779.545 602 781.299 C579 787.439 553 790.947 526 790.947 C499 790.947 473 787.439 450 781.299 Q443 779.545 444 775.16 Q445 769.898 451 770.775 Z" />
+        <path id="chair-rib-five" d="M444 797.963 C469 803.225 496 807.61 526 807.61 C556 807.61 583 803.225 608 797.963 Q614 797.086 615 802.348 Q616 806.733 609 808.487 C583 815.503 556 819.011 526 819.011 C496 819.011 469 815.503 443 808.487 Q436 806.733 437 802.348 Q438 797.086 444 797.963 Z" />
+        <path id="chair-rib-six" d="M438 826.027 C465 831.289 495 835.674 526 835.674 C557 835.674 587 831.289 614 826.027 Q620 825.15 621 830.412 Q622 834.797 615 836.551 C587 843.567 558 847.075 526 847.075 C494 847.075 465 843.567 437 836.551 Q430 834.797 431 830.412 Q432 825.15 438 826.027 Z" />
+      </g>
+      <path id="chair-shoulder-upholstery" d="M431 634 Q478 639 526 639 Q574 639 621 634 Q631 634 630 643 C613 667 590 685 559 695 Q526 707 493 695 C462 685 439 667 422 643 Q421 634 431 634 Z" fill="#4C4F55" />
+      <path id="chair-central-spine" d="M510 678 Q526 682 542 678 C539 708.508 537 736.572 539 761.128 C541 788.316 547 819.011 551 853.214 Q553 861.984 544 862.861 L508 862.861 Q499 861.984 501 853.214 C505 819.011 511 788.316 513 761.128 C515 736.572 513 708.508 510 678 Z" fill="#45494F" />
+      <path id="chair-lower-back-trim" d="M440 840.059 Q475 846.198 499 847.075 L500 861.107 Q470 861.107 437 856.722 L436 847.075 Q436 842.69 440 840.059 Z" fill="#3C4046" />
+      <path id="chair-lower-back-trim-right" d="M612 840.059 Q577 846.198 553 847.075 L552 861.107 Q582 861.107 615 856.722 L616 847.075 Q616 842.69 612 840.059 Z" fill="#3C4046" />
+    </g>
+  </g>
+  <g id="atlas-headrest" data-item="Atlas Headrest" fill="none" stroke="#111315" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" inkscape:groupmode="layer" inkscape:label="Atlas headrest · cushion and spine attachment" data-layer-key="atlas-headrest" data-label="Atlas headrest · cushion and spine attachment">
+    <title>Atlas Headrest, graphite Sync fabric with translucent cyan back and a spine-mounted adjustable arm</title>
+    <g id="atlas-spine-clamp">
+      <path id="atlas-clamp-body" d="M504 798 Q526 793 548 798 L551 825 Q548 837 539 840 L513 840 Q504 837 501 825 Z" fill="#353A40" />
+      <path id="atlas-clamp-left-ear" d="M498 803 L507 803 L507 826 L499 826 Q495 825 495 820 L495 809 Q495 805 498 803 Z" fill="#44494F" />
+      <path id="atlas-tension-knob-stem" d="M548 811 L558 811 L558 822 L548 822 Z" fill="#292E34" />
+      <path id="atlas-tension-knob" d="M558 806 Q564 805 565 811 L565 823 Q564 829 558 828 L553 825 L553 809 Z" fill="#4B5057" />
+    </g>
+    <g id="atlas-cushion">
+      <path id="atlas-upholstery-perimeter" d="M451 526 Q526 532 601 526 Q607 526 607 534 L605 563 L611 614 Q612 622 605 624 Q526 632 447 624 Q440 622 441 614 L447 563 L445 534 Q445 526 451 526 Z" fill="#4C4F55" />
+      <path id="atlas-cyan-shell" d="M453 540 Q526 552 599 540 L598 564 L604 614 Q604 617 600 618 Q526 625 452 618 Q448 617 448 614 L454 564 Z" fill="#24B6D2" />
+      <path id="atlas-shell-inner-left" d="M454 549 L460 551 L459 568 L454 613 L450 612 L455 565 Z" fill="#1971C2" stroke="none" />
+      <path id="atlas-shell-inner-right" d="M598 549 L592 551 L593 568 L598 613 L602 612 L597 565 Z" fill="#1971C2" stroke="none" />
+      <g id="atlas-cushion-ribs" fill="#4B5057">
+        <path id="atlas-left-rib" d="M463 553 L472 553 L472 608 L482 608 Q488 608 488 612 Q488 616 482 616 L456 614 Q451 614 451 610 Q451 606 456 606 L463 607 Z" />
+        <path id="atlas-right-rib" d="M580 553 L589 553 L589 607 L596 606 Q601 606 601 610 Q601 614 596 614 L570 616 Q564 616 564 612 Q564 608 570 608 L580 608 Z" />
+        <path id="atlas-top-left-rib" d="M458 553 L500 556 Q505 556 505 560 Q505 564 500 564 L458 561 Q453 561 453 557 Q453 553 458 553 Z" />
+        <path id="atlas-top-right-rib" d="M552 556 L594 553 Q599 553 599 557 Q599 561 594 561 L552 564 Q547 564 547 560 Q547 556 552 556 Z" />
+        <path id="atlas-middle-crossbar" d="M473 587 Q526 593 579 587 L579 594 Q526 601 473 594 Z" />
+      </g>
+      <path id="atlas-top-upholstery-wrap" d="M451 526 Q526 532 601 526 Q607 526 607 533 C588 544 559 556 526 558 C493 556 464 544 445 533 Q445 526 451 526 Z" fill="#4C4F55" />
+    </g>
+    <g id="atlas-arm">
+      <path id="atlas-t-yoke-and-inner-stalk" d="M480 576 Q526 580 572 576 L572 594 L552 594 Q543 595 542 604 L542 699 L510 699 L510 604 Q509 595 500 594 L480 594 Z" fill="#51565D" />
+      <circle id="atlas-left-yoke-fastener" cx="489" cy="586" r="4.5" fill="#30353B" />
+      <circle id="atlas-right-yoke-fastener" cx="563" cy="586" r="4.5" fill="#30353B" />
+      <path id="atlas-stalk-slot-left" d="M519 606 L519 683" stroke="#33383E" stroke-width="1.5" />
+      <path id="atlas-stalk-slot-right" d="M533 606 L533 683" stroke="#33383E" stroke-width="1.5" />
+      <path id="atlas-outer-sleeve" d="M506 666 Q526 661 546 666 L547 815 Q547 823 540 824 L512 824 Q505 823 505 815 Z" fill="#474C53" />
+      <path id="atlas-sleeve-top-rim" d="M506 666 Q526 671 546 666" stroke="#30353B" stroke-width="2" />
+    </g>
+  </g>
 </svg>

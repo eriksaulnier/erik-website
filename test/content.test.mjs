@@ -32,7 +32,7 @@ test('uses page loads a desk block and a software block', async () => {
     ['desk', 'software'],
   );
   const { items } = blocks[0].value;
-  assert.equal(items.length, 18);
+  assert.equal(items.length, 20);
   assert.equal(items[0].name, 'Desktop PC');
   assert.equal(
     items.find((i) => i.name === 'Vanatoo Transparent Zero').boxes.length,
