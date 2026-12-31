@@ -1,6 +1,6 @@
 # Desk graphic prompt
 
-The desk on `/about/uses` uses a stand-in SVG. These two prompts get a better graphic out of ChatGPT from a photo of the desk, and then the click boxes for it.
+The desk on `/about/uses` is a layered SVG, 1536 × 1024. Sections 1 and 2 are the record of how the art was made: ChatGPT drew it from these two prompts. ChatGPT is no longer used. The art is now edited by hand, and section 3 is the procedure for that.
 
 ## 1. The graphic
 
@@ -30,15 +30,14 @@ Include each of these, where it is in the photo:
 7. RØDE mic arm: a low-profile arm that tucks the mic under the monitor.
 8. Elgato Wave XLR: a small audio interface with a dial.
 9. Vanatoo Transparent Zero: two powered speakers, one on each side.
-10. Headphones.
-11. Keychron K3 Pro: a low-profile keyboard.
-12. Logitech MX Vertical: a vertical mouse.
-13. Logitech G Pro X Superlight: a small wireless mouse.
-14. Glorious Stitch Cloth XXL: a desk-wide mousepad.
-15. Autonomous SmartDesk 2 Premium: the standing desk itself.
-16. Herman Miller Embody Gaming: the chair, in front of the desk.
-17. APC battery backup: a small UPS box on the floor.
-18. Yrsa: my cat from the photo, lying on the desk. Keep her coloring.
+10. Qudelix-5K: a small Bluetooth DAC and headphone amp, on the desk.
+11. SIMGOT SuperMix 4: a pair of in-ear monitors, cabled to the Qudelix and lying next to it.
+12. Keychron K3 Pro: a low-profile keyboard.
+13. Logitech MX Vertical: a vertical mouse.
+14. Logitech G Pro X Superlight: a small wireless mouse.
+15. Glorious Stitch Cloth XXL: a desk-wide mousepad.
+16. Autonomous SmartDesk 2 Premium: the standing desk itself.
+17. Herman Miller Embody Gaming: the chair, in front of the desk.
 
 Leave out anything in the photo that is not on this list, such as cables and clutter.
 ```
@@ -59,14 +58,18 @@ For the illustration you just made, give me a bounding box for each item, as per
   boxes:
     - { x: 0, y: 0, width: 0, height: 0 }
 
-Names, in order: Desktop PC, Alienware AW3821DW, ASUS TUF Gaming VG27BQ, Logitech C922x, Logitech light, RØDE PodMic, RØDE mic arm, Elgato Wave XLR, Vanatoo Transparent Zero, Headphones, Keychron K3 Pro, Logitech MX Vertical, Logitech G Pro X Superlight, Glorious Stitch Cloth XXL, Autonomous SmartDesk 2 Premium, Herman Miller Embody Gaming, APC battery backup, Yrsa.
+Names, in order: Desktop PC, Alienware AW3821DW, ASUS TUF Gaming VG27BQ, Logitech C922x, Logitech light, RØDE PodMic, RØDE mic arm, Elgato Wave XLR, Vanatoo Transparent Zero, Qudelix-5K, SIMGOT SuperMix 4, Keychron K3 Pro, Logitech MX Vertical, Logitech G Pro X Superlight, Glorious Stitch Cloth XXL, Autonomous SmartDesk 2 Premium, Herman Miller Embody Gaming.
 ```
 
 Its boxes are a first guess. Expect to nudge a few.
 
-## 3. Put it on the site
+## 3. Edit the art
 
-1. In Keystatic, open Pages → about/uses → Desk, and upload the PNG as the image.
-2. Copy each item's boxes from the YAML into that item's click boxes. Alternatively, hand the YAML to an agent and have it update `content/pages/about/uses.yaml`.
-3. Open Pages → about → Callout, and upload the same PNG. The callout keeps its own copy.
-4. Run `pnpm dev`, click every item on `/about/uses`, and fix any box that misses. The build fails on a box that falls outside the image.
+The public `public/images/pages/about/uses/blocks/0/value/image/src.svg` is the master. Its `<metadata id="desk-metadata">` element holds `hotspotSpecs`, which lists the element ids of each item's parts. Each part also carries a `data-item` attribute with the item name. The plant is decoration, not an item.
+
+1. Edit `src.svg` in a vector editor or by hand. Keep every `data-item` attribute and every id that `hotspotSpecs` names. A new item needs a `hotspotSpecs` entry and a `data-item` attribute.
+2. Copy the file byte for byte to `public/images/pages/about/blocks/3/value/image/src.svg`. The about page's "My desk and setup" callout keeps its own copy.
+3. Run `mise exec -- node scripts/measure-desk.mjs`. It renders each part alone and prints its box in the `uses.yaml` format.
+4. Paste the boxes into the desk items in `content/pages/about/uses.yaml`, or into each item's click boxes in Keystatic under Pages → about/uses → Desk.
+5. Run `mise exec -- pnpm test`. It fails when the SVG item names and the YAML names differ, when a YAML box drifts more than 0.25 percentage points from the measured bounds, or when the two SVG copies differ.
+6. Run `mise exec -- pnpm dev` and click every item on `/about/uses`.

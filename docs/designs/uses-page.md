@@ -3,10 +3,10 @@
 ## At a glance
 
 - **Subject:** replace the `/about/uses` list page with an interactive desk and a software section split by platform. The layout is mockup A from the [mockup canvas](https://claude.ai/artifact/8U1WZGVDuBNj7tYxKh3pzi).
-- **Pick:** build now with the hand-drawn SVG as a stand-in graphic. The click areas are data, so a new graphic after the move needs no code change.
-- **Size:** two new page blocks, their Keystatic schemas, one helper module with tests, and new page content. About a day.
-- **Open:** seven hardware facts still need confirming (see Open facts). The page ships with those fields left blank, never with placeholder text.
-- **Decision asked:** approve this design. Implementation planning comes next.
+- **Pick:** an interactive desk over a layered SVG drawn with ChatGPT and now edited by hand. The click boxes are data in `uses.yaml`, measured from the SVG by `scripts/measure-desk.mjs`, so an art edit needs no code change.
+- **Size:** three page blocks (desk, software, and the about-page callout), their Keystatic schemas, two helper modules with tests, a measure script, and new page content. The desk has 20 items and 33 boxes.
+- **Open:** nine facts still need confirming (see Open facts). The page ships with those fields left blank, never with placeholder text.
+- **Decision asked:** none. This spec describes what ships. `docs/designs/uses-page-plan.md` is the record of the build.
 
 ## Why
 
@@ -21,7 +21,7 @@ The current page is three Markdoc blocks: a 2023 desk photo and two flat bullet 
 
 ## Non-goals
 
-- The final graphic. The owner will make a better one after the move, probably with ChatGPT. The stand-in only has to be clean and correct.
+- A tool that draws the art. The art is edited by hand, as `docs/designs/desk-graphic-prompt.md` section 3 describes.
 - A visual box editor in Keystatic. Boxes are four numbers per item.
 - Mockups B and C. The owner picked A.
 
@@ -36,18 +36,18 @@ The current page is three Markdoc blocks: a 2023 desk photo and two flat bullet 
 - Next 13.3 pages router, SCSS modules, Framer Motion 10, and react-icons, all already in the repo. No new dependencies.
 - Content lives in Keystatic YAML under `content/pages/about/uses.yaml` as `{discriminant, value}` blocks. Page rendering goes through `blockComponents` in `components/blocks/index.js`.
 - An image field MUST store its file inside the entry's own folder, or the admin deletes the reference on save (`docs/designs/keystatic-spike.md`, result 2).
-- `resolveImages` adds `width`, `height` and `blurDataURL` to every `{src: '/images/…'}` object through sharp. The stand-in is an SVG, so sharp must read SVG. librsvg in sharp's prebuilt binaries does, but the build is the check.
+- `resolveImages` adds `width`, `height` and `blurDataURL` to every `{src: '/images/…'}` object through sharp. The desk art is an SVG, so sharp must read SVG. librsvg in sharp's prebuilt binaries does, but the build is the check.
 - Prompt is Starship on both machines, not Powerlevel10k.
 
 ## Approaches
 
 | Approach | Trade-off | Verdict |
 |---|---|---|
-| Build now, and store click boxes as data over any image | The stand-in SVG becomes a flat image, so the highlight is an overlay rather than a recolored part | **Picked.** The graphic swap is content-only. |
+| Build now, and store click boxes as data over any image | The SVG loads as a flat `<img>`, so the highlight is an overlay rather than a recolored part | **Picked.** An art edit is content-only. |
 | Ship software and the hardware list now, and add the desk later | Nothing thrown away, but the page ships without its main feature | Rejected |
 | Wait for the new graphic | Nothing to build twice, nothing shipped | Rejected |
 
-The mockup drew highlights inside the SVG by recoloring parts. A generated raster image has no parts, so the shipped version draws every highlight as an overlay. The stand-in and the final graphic then behave the same.
+The mockup drew highlights inside the SVG by recoloring parts. The shipped art is an SVG loaded through `next/image` as an `<img>`, so the page cannot reach its parts, and every highlight is an overlay. The public `src.svg` is the master. `scripts/measure-desk.mjs` measures the boxes from it (see Desk graphic).
 
 ## How it fits together
 
@@ -57,11 +57,15 @@ flowchart LR
   Y --> G[getPage + resolveImages<br/>build time]
   G --> V[validateDesk<br/>lib/uses.mjs]
   V --> D[DeskBlock<br/>image, hotspot buttons, details card]
-  G --> S[SoftwareBlock<br/>platform filter, grouped cards]
+  G --> W[validateSoftware<br/>lib/uses.mjs]
+  W --> S[SoftwareBlock<br/>platform filter, grouped cards]
   S --> F[filterSoftware<br/>lib/uses.mjs]
+  G --> C[CalloutBlock<br/>about page, links to /about/uses]
+  A[src.svg<br/>hotspotSpecs + data-item] --> M[measure-desk.mjs<br/>lib/desk-art.mjs]
+  M -. boxes pasted into .-> Y
 ```
 
-`validateDesk` runs at build time and fails the build with a message that names the item. `filterSoftware` is a pure function, so it can be unit-tested.
+`validateDesk` and `validateSoftware` run at build time and fail the build with a message that names the item. `filterSoftware` is a pure function, so it can be unit-tested.
 
 ## Desk block (`discriminant: desk`)
 
@@ -70,16 +74,16 @@ flowchart LR
 ```yaml
 - discriminant: desk
   value:
-    title: Desk                      # optional heading
+    title: ''                        # optional heading; blank renders a visually hidden h2, "Desk"
     intro: Click anything on the desk.
-    image: { src: /images/pages/about/uses/blocks/0/value/image/src.svg, alt: "Illustration of the desk setup" }
+    image: { src: /images/pages/about/uses/blocks/0/value/image/src.svg, alt: "Illustration of my desk setup" }  # required
     items:
       - name: Desktop PC
         category: Computer           # free text, shown above the name
         description: NZXT H5 Flow, under the desk. Windows 11 with WSL2.
         link: ''                     # optional
         boxes:                       # one or more, percent of the image
-          - { x: 71.5, y: 70.9, width: 8.7, height: 20 }
+          - { x: 72.44, y: 57.59, width: 9.55, height: 29.54 }
         specs:                       # optional label/value rows
           - { label: CPU, value: AMD Ryzen 9 5900X }
 ```
@@ -90,9 +94,11 @@ The first item is selected on load. Order the list with that in mind. The builde
 
 - Each item renders as a `<button>` that sits absolutely over the image at each of its `boxes`. Each button has `aria-label` set to the name and `aria-pressed` set to its selected state. Selecting an item updates the details card under the image.
 - **Selected highlight:** a spotlight. An SVG mask over the image dims everything except the selected item's boxes, with one hole per box, and each box gets a soft outline ring. This works on any image, and an item with two boxes, such as the speakers, stays lit in both.
-- **Hover and focus:** an outline ring on the box, matching the mockup.
-- **Discoverability:** a small dot sits at the top center of the first box of each item that is not selected. The dot pulses, and the pulse stops under `prefers-reduced-motion`.
-- **Details card:** category label, name, description, an optional "Product page →" link, and the optional `specs` grid. Swapping the content cross-fades with Framer Motion. The fade is instant under reduced motion, through `lib/motion-preference.js`.
+- **Button order:** buttons render in item order, first box first, so Tab and reading order follow the item list. Each box's `z-index` comes from its area rank, so a smaller box drawn over a larger one stays on top.
+- **Hit area:** at the `mobile-up` breakpoint and wider, each box's hit area grows to at least 24 × 24 px around its center. What it draws does not change.
+- **Hover and focus:** hover draws a blue outline ring on the box, matching the mockup. The selected item keeps the blue ring. Keyboard focus draws a white ring with a wider offset, so focus and selection look different.
+- **Discoverability:** a small dot sits at the top center of the first box of each item that is not selected. The dot pulses twice, about 5 seconds in all, then stays still. It does not pulse under `prefers-reduced-motion`.
+- **Details card:** category label, name, description, an optional "Product page →" link (the arrow is hidden from screen readers), and the optional `specs` grid. Swapping the content cross-fades with Framer Motion. The fade is instant under reduced motion, through `lib/motion-preference.js`.
 - **Small screens:** a phone shrinks the boxes below a 44 px touch target. Below the site's mobile breakpoint, and on any touch screen, a row of item chips appears under the details card, and each chip selects its item. The boxes stay active. (Builder's call: the mockup has no chips. They are the accessible fallback.)
 
 - **Blank fields:** an empty `description`, `link` or `specs` is left out of the card, never shown as an empty row. Validation requires only `name` and at least one box.
@@ -102,35 +108,13 @@ The first item is selected on load. Order the list with that in mind. The builde
 
 The page `heading` ("Stuff that I use") stays. The desk is block 0 and software is block 1, so the image lives at `/images/pages/about/uses/blocks/0/value/image/src.svg`. The path follows the block index, per the spike's result 2. (Builder's call.)
 
-### Stand-in graphic
+### Desk graphic
 
-The stand-in is already in the repo at `public/images/pages/about/uses/blocks/0/value/image/src.svg` (1200 × 660). It was exported from the mockup's `Desk.dc.html` with the "solid" palette and no highlight state. sharp renders it at 1200 × 660, which `resolveImages` needs.
+The graphic is a layered SVG, 1536 × 1024, at `public/images/pages/about/uses/blocks/0/value/image/src.svg`. ChatGPT drew it, and it is now edited by hand. This public `src.svg` is the master. The about page's "My desk and setup" callout keeps a byte-identical copy at `public/images/pages/about/blocks/3/value/image/src.svg`.
 
-Every hardware item below gets a box. Values are in viewBox units, and the YAML stores percent: `x / 12`, `y / 6.6`, `width / 12`, `height / 6.6`.
+The SVG's `<metadata id="desk-metadata">` element holds JSON whose `hotspotSpecs` lists the element ids of each item's parts, and each part carries a `data-item` attribute. `scripts/measure-desk.mjs` renders each listed part alone with sharp, measures its bounds, and prints the boxes in the `uses.yaml` format. `content/pages/about/uses.yaml` holds the boxes the page uses. `docs/designs/desk-graphic-prompt.md` section 3 is the edit procedure.
 
-| Item | x | y | w | h |
-|---|---|---|---|---|
-| Alienware AW3821DW | 320 | 140 | 560 | 172 |
-| ASUS VG27BQ | 148 | 78 | 154 | 254 |
-| Logitech C922x | 568 | 130 | 64 | 24 |
-| Logitech light | 284 | 78 | 182 | 34 |
-| RØDE PodMic | 952 | 272 | 80 | 48 |
-| RØDE arm | 840 | 296 | 110 | 100 |
-| Elgato Wave XLR | 876 | 364 | 66 | 32 |
-| Vanatoo speakers (left) | 356 | 320 | 62 | 76 |
-| Vanatoo speakers (right) | 782 | 320 | 62 | 76 |
-| Headphones | 1050 | 458 | 68 | 80 |
-| Keychron K3 Pro | 418 | 402 | 184 | 40 |
-| MX Vertical | 648 | 394 | 50 | 38 |
-| G Pro X Superlight | 706 | 394 | 32 | 22 |
-| Glorious mousepad | 330 | 392 | 520 | 50 |
-| SmartDesk 2 | 100 | 444 | 1000 | 26 |
-| Embody | 232 | 462 | 170 | 194 |
-| Desktop PC | 858 | 468 | 104 | 132 |
-| APC UPS | 814 | 520 | 40 | 80 |
-| The cat | 944 | 344 | 92 | 64 |
-
-The speakers have two boxes, so `box` is a list: `boxes: [{x, y, width, height}, …]`, and most items have one. Boxes overlap where parts overlap. Buttons render largest box first, by area, so smaller parts sit on top of larger ones. The chair box starts below the desk edge, so the two do not overlap.
+The page has 20 items with 33 boxes. The plant is in the picture but is not an item. Boxes overlap where parts overlap, and the area-ranked `z-index` keeps smaller parts on top.
 
 ## Software block (`discriminant: software`)
 
@@ -145,7 +129,8 @@ The speakers have two boxes, so `box` is a list: `boxes: [{x, y, width, height},
         items:
           - name: Ghostty
             note: ''                 # optional one-liner
-            icon: SiGhostty          # optional react-icons name; monogram tile if blank or not found
+            icon: ''                 # optional react-icons name, for example SiDocker; monogram tile if blank or not found
+            logo: /images/pages/about/uses/blocks/1/value/categories/1/items/0/logo.svg  # optional; wins over icon
             link: https://ghostty.org
             platforms: [macos]       # macos, windows, or both
 ```
@@ -154,7 +139,9 @@ The speakers have two boxes, so `box` is a list: `boxes: [{x, y, width, height},
 
 - Filter pills **Both / macOS / Windows** are real buttons with `aria-pressed`. The default is Both.
 - `filterSoftware(categories, platform)` returns the categories with non-matching items removed, and drops categories that end up empty.
-- Each card shows the icon or a monogram tile, the name, macOS and Windows badges, and the note. The grid uses `repeat(auto-fill, minmax(330px, 1fr))`, as in the mockup.
+- Each card shows a tile, the name, macOS and Windows badges, and the note. The tile shows the `logo` if set, then the `icon`, then a monogram. The grid uses `repeat(auto-fill, minmax(330px, 1fr))`, as in the mockup.
+- A `logo` is a one-color SVG with a transparent background. It renders as a CSS mask, so it takes the tile's white, and the system text color in forced colors.
+- In forced colors, the pressed pill and the pressed desk chip use `Highlight` and `HighlightText`.
 
 ### Starting content
 
@@ -169,18 +156,39 @@ This comes from the dotfiles repo and this machine. The owner confirmed it in th
 | Environment | WSL2 Ubuntu (Windows), mise, chezmoi. Both. |
 | Browser | Zen. Both. |
 | Agents | Orca, Claude Code. Both. |
-| Apps | Obsidian, Docker Desktop. Windows (Mac use unconfirmed). |
+| Apps | Shottr (macOS). Obsidian, Flameshot, Docker Desktop (Windows; Mac use of Obsidian and Docker unconfirmed). macOS keeps the Apps card through Shottr. |
+
+## Callout block (`discriminant: callout`)
+
+The about page ends with a callout that links to the uses page. The admin lists it by its title, "My desk and setup".
+
+```yaml
+- discriminant: callout
+  value:
+    eyebrow: Uses                    # optional
+    title: My desk and setup         # required
+    body: Click around my desk to see the hardware, then the editor, terminal and apps I use on macOS and Windows.
+    link: /about/uses                # required, a path on this site
+    link_label: Take the tour        # optional; "Read more" if blank
+    image: { src: /images/pages/about/blocks/3/value/image/src.svg, alt: '' }
+```
+
+The whole card is one link. The image is decorative, so its alt text is empty, and the arrow after the label is hidden from screen readers.
 
 ## Hardware content
 
-| Category | Item |
+The desk has 20 items, in this order in `uses.yaml`. The categories are the ones `uses.yaml` uses.
+
+| Category | Items |
 |---|---|
-| Display | Alienware AW3821DW (center). ASUS TUF VG27BQ (vertical, left). Logitech C922x. Logitech light. |
-| Audio | RØDE PodMic on a RØDE low-profile arm. Elgato Wave XLR. Vanatoo Transparent Zero. Headphones. |
+| Computer | Desktop PC in an NZXT H5 Flow: Ryzen 9 5900X, RTX 4080 SUPER, 64 GB DDR4, NZXT N7 B550, WD_BLACK SN850X 2 TB + Samsung 980 PRO 2 TB. MacBook, the work machine. |
+| Display | Alienware AW3821DW (center). ASUS TUF Gaming VG27BQ (vertical, left). |
+| Camera and light | Logitech C922x. Logitech light. |
+| Audio | RØDE PodMic. RØDE mic arm (low profile). Elgato Wave XLR. Vanatoo Transparent Zero. Qudelix-5K. SIMGOT SuperMix 4 IEMs. |
 | Input | Keychron K3 Pro (Gateron Brown, NuPhy nSA keycaps). Logitech MX Vertical. Logitech G Pro X Superlight. Glorious Stitch Cloth XXL. |
-| Furniture | Autonomous SmartDesk 2 Premium. Herman Miller Embody Gaming. |
-| Computer | Desktop PC in an NZXT H5 Flow: Ryzen 9 5900X, RTX 4080 SUPER, 64 GB DDR4, NZXT N7 B550, WD_BLACK SN850X 2 TB + Samsung 980 PRO 2 TB. APC UPS. |
-| Other | The cat. |
+| Furniture | Autonomous SmartDesk 2 Premium. Herman Miller Embody Gaming. VIVO PC mount. Atlas Headrest. |
+
+The table lists the items by category. In `uses.yaml` the MacBook sits after the chair, and the VIVO PC mount and Atlas Headrest come last.
 
 Links carry over from the current `uses.yaml` where the product is unchanged. The 2023 photo and both old lists are removed.
 
@@ -190,15 +198,17 @@ These ship blank or are left out until the owner answers:
 
 1. The Logitech light model.
 2. The RØDE arm model.
-3. Whether the Arctis 7 and WH-1000XM3 are still the headphones.
-4. Whether the Kraken X63 cooler and C750 power supply are still in the build.
-5. The APC model.
-6. The cat's name.
-7. Whether Obsidian and Docker run on the Mac.
+3. Whether the Kraken X63 cooler and C750 power supply are still in the build.
+4. Whether Obsidian and Docker run on the Mac.
+5. The MacBook model and its link.
+6. The VIVO PC mount model and its link.
+7. The Atlas Headrest model and its link.
+8. The Qudelix-5K product link.
+9. The SIMGOT SuperMix 4 product link.
 
 ## Keystatic
 
-Add `desk` and `software` to the `blocks` field in `keystatic.config.mjs`, next to `content`, `technology` and `experience`. Use `fields.number` for the box values, with validation from 0 to 100. Use `fields.multiselect` for platforms. Item labels in the admin show the item name.
+Add `desk`, `software` and `callout` to the `blocks` field in `keystatic.config.mjs`, next to `content`, `technology` and `experience`. Use `fields.number` for the box values, with validation from 0 to 100 and `step: 0.01` to match the measured boxes. Use `fields.multiselect` for platforms. A software item's `logo` is a `fields.image` under `public/images/pages`. Item labels in the admin show the item name, and a callout shows its title.
 
 ## Validation and errors
 
@@ -207,6 +217,11 @@ Add `desk` and `software` to the `blocks` field in `keystatic.config.mjs`, next 
 - an item has no name
 - an item has no boxes, or a box value is missing or falls outside 0 to 100
 - `x + width` or `y + height` is over 100
+- the desk has no items
+- two items have the same name
+- the desk has no `image.src`
+
+`validateSoftware(block, label, exists)` MUST throw at build time when a `logo` does not start with `/`, or names a file that does not exist under `public/`.
 
 The message names the page and the item. This follows the fail-fast pattern that `resolveImages` already uses.
 
@@ -214,6 +229,8 @@ The message names the page and the item. This follows the fail-fast pattern that
 
 - `node --test` unit tests for `filterSoftware` and `validateDesk` in `test/uses.test.mjs`, written test-first.
 - Extend `test/content.test.mjs` so it checks that the uses page loads with both blocks.
+- `test/desk-art.test.mjs` checks that the SVG item names equal the `uses.yaml` names, that every box is within 0.25 percentage points of the measured bounds, and that the two SVG copies are byte-identical.
+- `test/icons.test.mjs` resolves every `icon` name in `content/` against react-icons. `test/markdoc.test.mjs` checks the Markdoc `image` tag output.
 - `pnpm build`, which runs `biome ci` and `next build`, MUST pass. Among other things, it proves sharp reads the SVG.
 - A browser check of `/about/uses` through Orca:
   1. Click each box.

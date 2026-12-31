@@ -8,8 +8,18 @@
 
 **Tech Stack:** Next 13.3 (pages router), React 18, SCSS modules, Framer Motion 10, react-icons 4.8, Keystatic 0.6.10, `node --test`.
 
-> [!NOTE]
-> This is the pre-build plan, kept as a record. It shipped in PR #19, and review fixes changed parts of it: the spotlight is an SVG mask, not a box shadow, and `content/pages/about/uses.yaml` replaced the content fixture this plan copied. The code and the spec are current. This plan is not.
+## Status: record of the build
+
+This plan is the record of how the uses page was built in PR #19. Its tasks are kept as written. The spec, `docs/designs/uses-page.md`, describes what ships, and this plan does not. The build diverged from it in these places:
+
+- **Chips:** the chips show below the `mobile-up` breakpoint and on any touch screen (`any-pointer: coarse`), not only below the breakpoint.
+- **Card heading:** the item name in the details card is an `h3`, not an `h2`.
+- **Spotlight:** the selected item is lit by an SVG mask with one hole per box, not by a box shadow on its first box.
+- **Content:** `content/pages/about/uses.yaml` is edited in place. The `docs/designs/uses-page-content.yaml` fixture that Task 2 copies was removed.
+- **Software logos:** software items have an optional `logo` image, and `validateSoftware` fails the build on a logo path that is not root-relative or does not exist.
+- **Callout:** a `callout` block on the about page, titled "My desk and setup", links to the uses page.
+- **Items:** the desk has 20 items, not 18.
+- **Art:** the desk graphic is a layered SVG with `data-item` attributes and `hotspotSpecs` metadata, edited by hand. `scripts/measure-desk.mjs` measures its click boxes.
 
 **Spec:** `docs/designs/uses-page.md`. Read it before starting. The mockup the spec calls "A" is described there in enough detail. You do not need the canvas.
 
@@ -160,7 +170,7 @@ git commit -m "feat: add desk and software blocks to the uses page content"
   2. Tab reaches every box, and Enter selects it.
   3. At 375 px wide the chips appear, and at 1280 px they are hidden.
   4. With reduced motion emulated, the dots are still and the card swap is instant.
-  5. A blank item, such as Logitech light or Headphones, shows only the category and the name.
+  5. A blank item, such as Logitech light, shows only the category and the name.
 - [ ] **Step 6: Commit**
 
 ```bash
